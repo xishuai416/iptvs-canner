@@ -85,9 +85,11 @@ type RepoSt struct {
 
 type Report struct {
 	GeneratedAt     string       `json:"generated_at"`
+	Probe           bool         `json:"probe"`
 	Repos           []RepoResult `json:"repos"`
 	RawEntries      int          `json:"raw_entries"`
 	UniqueURLs      int          `json:"unique_urls"`
+	AllChannels     int          `json:"all_channels"`
 	Channels        int          `json:"channels"`
 	ChangedRepos    []string     `json:"changed_repos"`
 	AddedChannels   int          `json:"added_channels"`
@@ -615,6 +617,27 @@ func main() {
 			candidates = candidates[:settings.MaxURLs]
 		}
 
+		// Unfiltered list: deduped merge of all upstream channels, no health/speed filtering
+		allByChannel := map[string]Entry{}
+		for _, e := range candidates {
+			k := normName(e.Display)
+			if k != "" {
+				if _, ok := allByChannel[k]; !ok {
+					allByChannel[k] = e
+				}
+			}
+		}
+		allEntries := make([]Entry, 0, len(allByChannel))
+		for _, e := range allByChannel {
+			allEntries = append(allEntries, e)
+		}
+		sort.Slice(allEntries, func(i, j int) bool {
+			if allEntries[i].Group != allEntries[j].Group {
+				return allEntries[i].Group < allEntries[j].Group
+			}
+			return allEntries[i].Display < allEntries[j].Display
+		})
+
 		var alive []Entry
 		if settings.Probe {
 			fmt.Printf("[2/4] Probing %d unique URLs with %d workers ...\n", len(candidates), settings.Workers)
@@ -671,7 +694,9 @@ func main() {
 		generated := time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05 +08:00")
 		_ = os.MkdirAll(*outDir, 0755)
 		_ = os.MkdirAll(*stateDir, 0755)
-		fmt.Printf("[3/4] Writing %d merged channels ...\n", len(entries))
+		fmt.Printf("[3/4] Writing %d all + %d filtered channels ...\n", len(allEntries), len(entries))
+		_ = writeM3U(filepath.Join(*outDir, "live_all.m3u"), allEntries, generated, settings.EPGURL)
+		_ = writeTXT(filepath.Join(*outDir, "live_all.txt"), allEntries, generated)
 		_ = writeM3U(filepath.Join(*outDir, "live.m3u"), entries, generated, settings.EPGURL)
 		_ = writeTXT(filepath.Join(*outDir, "live.txt"), entries, generated)
 
@@ -723,8 +748,8 @@ func main() {
 			rawTotal += r.RawEntries
 		}
 		report := Report{
-			GeneratedAt: generated, Repos: results, RawEntries: rawTotal,
-			UniqueURLs: len(candidates), Channels: len(entries),
+			GeneratedAt: generated, Probe: settings.Probe, Repos: results, RawEntries: rawTotal,
+			UniqueURLs: len(candidates), AllChannels: len(allEntries), Channels: len(entries),
 			ChangedRepos: changedRepos, AddedChannels: len(added), RemovedChannels: len(removed),
 		}
 		_ = writeJSON(filepath.Join(*outDir, "report.json"), report)

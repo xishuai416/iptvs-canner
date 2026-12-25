@@ -1,6 +1,11 @@
 # iptvs-canner (Go)
 
-从多个 GitHub 直播源仓库按 **git commit** 拉取近期更新的 M3U/M3U8/TXT 文件，解析、去重、合并成一个 `output/live.m3u`，并记录每个仓库的 commit SHA 与频道集合，实现动态增删。支持本地 Docker 逐条测速筛活（贴近实际观看网络）。
+从多个 GitHub 直播源仓库按 **git commit** 拉取近期更新的 M3U/M3U8/TXT 文件，解析、去重，同时输出两份订阅：
+
+- `output/live_all.m3u`：**未测速筛选**，仅合并去重（全量基准）
+- `output/live.m3u`：**测速筛选后**，只保留活着且延迟/速率最优的线路（本地 Docker 带 `-probe` 时生效；runner 用 `-no-probe` 时与 `live_all.m3u` 一致）
+
+另附 `live.txt` / `live_all.txt`、`changes.md`、`report.json`，并记录每个仓库的 commit SHA 与频道集合，实现动态增删。
 
 纯 Go 标准库实现，无第三方依赖；git 操作直接调用 `git` CLI（浅克隆 + `--filter=blob:none` 部分克隆 + 按需 restore）。
 
@@ -31,12 +36,13 @@ http://<Docker主机IP>:8080/...   # 也可直接把 ./output/live.m3u 挂到任
    - `repos`：只测某几个源，如 `vbskycn,ChinaIPTV`（留空为全部）
    - `max_urls`：限制测速 URL 数（如 `100`）
    - `depth`：浅克隆深度（默认 40）
-   - `release_tag`：二进制版本（默认 `v1.0.0`）
+   - `release_tag`：二进制版本（默认 `v1.0.1`）
    - `probe`：runner 上是否测速（默认关闭，建议留空）
-4. 若修改了 Go 代码并打 tag `v1.0.x`，`release.yml` 会自动交叉编译并上传新二进制到 Release；`merge.yml` 默认下载 `v1.0.0`，可在手动触发时通过 `release_tag` 指定其他版本。
-4. 自动更新频率：每 6 小时（北京 03:17 / 09:17 / 15:17 / 21:17），Pages 订阅：
+4. 若修改了 Go 代码并打 tag `v1.0.x`，`release.yml` 会自动交叉编译并上传新二进制到 Release；`merge.yml` 默认下载 `v1.0.1`，可在手动触发时通过 `release_tag` 指定其他版本。
+5. 自动更新频率：每 6 小时（北京 03:17 / 09:17 / 15:17 / 21:17），Pages 订阅：
    ```text
-   https://<用户名>.github.io/iptvs-canner/live.m3u
+   https://<用户名>.github.io/iptvs-canner/live.m3u       # 测速筛活版（本地 Docker 生成）
+   https://<用户名>.github.io/iptvs-canner/live_all.m3u   # 未测速全量版
    https://<用户名>.github.io/iptvs-canner/changes.md
    https://<用户名>.github.io/iptvs-canner/report.json
    ```
