@@ -1,0 +1,750 @@
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"net/url"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+	"unicode"
+)
+
+type RepoConfig struct {
+	Name           string   `json:"name"`
+	URL            string   `json:"url"`
+	Branch         string   `json:"branch"`
+	Enabled        bool     `json:"enabled"`
+	Priority       int      `json:"priority"`
+	MaxFileAgeDays int      `json:"max_file_age_days"`
+	Include        []string `json:"include"`
+	Exclude        []string `json:"exclude"`
+}
+
+type ReposFile struct {
+	Repos []RepoConfig `json:"repos"`
+}
+
+type Settings struct {
+	Depth        int    `json:"depth"`
+	Workers      int    `json:"workers"`
+	Probe        bool   `json:"probe"`
+	ProbeTimeout int    `json:"probe_timeout"`
+	ProbeBytes   int    `json:"probe_bytes"`
+	MaxURLs      int    `json:"max_urls"`
+	EPGURL       string `json:"epg_url"`
+}
+
+type Entry struct {
+	Display  string  `json:"display"`
+	Name     string  `json:"name"`
+	Group    string  `json:"group"`
+	Logo     string  `json:"logo"`
+	TvgID    string  `json:"tvg_id"`
+	Chno     string  `json:"chno"`
+	URL      string  `json:"url"`
+	Source   string  `json:"source"`
+	Path     string  `json:"path"`
+	Priority int     `json:"priority"`
+	Latency  int     `json:"latency_ms,omitempty"`
+	Speed    float64 `json:"speed_kbps,omitempty"`
+}
+
+type RepoResult struct {
+	Name           string   `json:"name"`
+	SHA            string   `json:"sha"`
+	CandidateFiles int      `json:"candidate_files"`
+	SelectedFiles  int      `json:"selected_files"`
+	Files          []string `json:"files"`
+	RawEntries     int      `json:"entries"`
+	Error          string   `json:"error,omitempty"`
+	entries        []Entry
+}
+
+type State struct {
+	GeneratedAt string            `json:"generated_at"`
+	Repos       map[string]RepoSt `json:"repos"`
+	Channels    map[string]string `json:"channels"`
+}
+
+type RepoSt struct {
+	SHA   string   `json:"sha"`
+	Files []string `json:"files"`
+}
+
+type Report struct {
+	GeneratedAt     string       `json:"generated_at"`
+	Repos           []RepoResult `json:"repos"`
+	RawEntries      int          `json:"raw_entries"`
+	UniqueURLs      int          `json:"unique_urls"`
+	Channels        int          `json:"channels"`
+	ChangedRepos    []string     `json:"changed_repos"`
+	AddedChannels   int          `json:"added_channels"`
+	RemovedChannels int          `json:"removed_channels"`
+}
+
+var (
+	attrRe      = regexp.MustCompile(`([\w-]+)="([^"]*)"`)
+	dateNameRe  = regexp.MustCompile(`^\d{4}[-/年]\d{1,2}[-/月]\d{1,2}`)
+	noiseSuffix = regexp.MustCompile(`(?i)(高清|标清|超清|蓝光|HD|SD|UHD|4K|8K)$`)
+)
+
+func runGit(dir string, args ...string) (string, error) {
+	cmd := exec.Command("git", args...)
+	if dir != "" {
+		cmd.Dir = dir
+	}
+	var out, errBuf bytes.Buffer
+	cmd.Stdout = &out
+	cmd.Stderr = &errBuf
+	if err := cmd.Run(); err != nil {
+		msg := strings.TrimSpace(errBuf.String())
+		if len(msg) > 200 {
+			msg = msg[:200]
+		}
+		return out.String(), fmt.Errorf("git %s: %v: %s", strings.Join(args[:min(3, len(args))], " "), err, msg)
+	}
+	return out.String(), nil
+}
+
+func min(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
+}
+
+func cleanURL(raw string) string {
+	u := strings.TrimSpace(raw)
+	if i := strings.IndexByte(u, '#'); i >= 0 {
+		u = strings.TrimSpace(u[:i])
+	}
+	lu := strings.ToLower(u)
+	if !strings.HasPrefix(lu, "http://") && !strings.HasPrefix(lu, "https://") {
+		return ""
+	}
+	return u
+}
+
+func urlKey(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return raw
+	}
+	host := strings.ToLower(u.Hostname())
+	port := ""
+	if p := u.Port(); p != "" && p != "80" && p != "443" {
+		port = ":" + p
+	}
+	path := strings.TrimRight(u.EscapedPath(), "/")
+	key := strings.ToLower(u.Scheme) + "://" + host + port + path
+	if u.RawQuery != "" {
+		key += "?" + u.RawQuery
+	}
+	return key
+}
+
+func normName(name string) string {
+	var b strings.Builder
+	for _, r := range strings.TrimSpace(name) {
+		switch {
+		case r >= 0xFF01 && r <= 0xFF5E:
+			b.WriteRune(unicode.ToUpper(r - 0xFEE0))
+		case unicode.IsLetter(r) || unicode.IsDigit(r) || r == '+':
+			b.WriteRune(unicode.ToUpper(r))
+		}
+	}
+	return noiseSuffix.ReplaceAllString(b.String(), "")
+}
+
+func parseText(text string, source, path string, priority int) []Entry {
+	text = strings.TrimPrefix(text, "\uFEFF")
+	lines := strings.Split(text, "\n")
+	var entries []Entry
+	if len(lines) == 0 {
+		return entries
+	}
+	if strings.HasPrefix(strings.TrimSpace(lines[0]), "#EXTM3U") {
+		var pending *Entry
+		for _, raw := range lines[1:] {
+			line := strings.TrimSpace(raw)
+			if line == "" {
+				continue
+			}
+			if strings.HasPrefix(line, "#EXTINF") {
+				attrs := map[string]string{}
+				for _, m := range attrRe.FindAllStringSubmatch(line, -1) {
+					attrs[m[1]] = m[2]
+				}
+				display := ""
+				if i := strings.LastIndexByte(line, ','); i >= 0 {
+					display = strings.TrimSpace(line[i+1:])
+				}
+				name := attrs["tvg-name"]
+				if name == "" {
+					name = display
+				}
+				if name == "" {
+					continue
+				}
+				if display == "" {
+					display = name
+				}
+				pending = &Entry{
+					Display: display, Name: name, Group: attrs["group-title"],
+					Logo: attrs["tvg-logo"], TvgID: attrs["tvg-id"], Chno: attrs["tvg-chno"],
+					Source: source, Path: path, Priority: priority,
+				}
+			} else if pending != nil && (strings.HasPrefix(line, "http://") || strings.HasPrefix(line, "https://")) {
+				if u := cleanURL(line); u != "" {
+					e := *pending
+					e.URL = u
+					entries = append(entries, e)
+				}
+				pending = nil
+			}
+		}
+		return entries
+	}
+
+	group := ""
+	for _, raw := range lines {
+		line := strings.TrimSpace(raw)
+		idx := strings.IndexByte(line, ',')
+		if idx <= 0 {
+			continue
+		}
+		name := strings.TrimSpace(line[:idx])
+		rest := strings.TrimSpace(line[idx+1:])
+		if strings.HasSuffix(rest, "#genre#") {
+			group = name
+			continue
+		}
+		u := cleanURL(rest)
+		if u == "" {
+			continue
+		}
+		if dateNameRe.MatchString(name) || strings.Contains(u, "bdstatic.com/mda-") {
+			continue
+		}
+		entries = append(entries, Entry{
+			Display: name, Name: name, Group: group, URL: u,
+			Source: source, Path: path, Priority: priority,
+		})
+	}
+	return entries
+}
+
+func compilePatterns(patterns []string) []*regexp.Regexp {
+	var out []*regexp.Regexp
+	for _, p := range patterns {
+		if re, err := regexp.Compile("(?i)" + p); err == nil {
+			out = append(out, re)
+		}
+	}
+	return out
+}
+
+func matchAny(reList []*regexp.Regexp, s string) bool {
+	for _, re := range reList {
+		if re.MatchString(s) {
+			return true
+		}
+	}
+	return false
+}
+
+func loadRepo(item RepoConfig, cacheDir string, depth int) RepoResult {
+	res := RepoResult{Name: item.Name}
+	branch := item.Branch
+	if branch == "" {
+		branch = "main"
+	}
+	dir := filepath.Join(cacheDir, strings.NewReplacer("/", "_", "\\", "_", ":", "_").Replace(item.Name))
+
+	_, err := os.Stat(filepath.Join(dir, ".git"))
+	if os.IsNotExist(err) {
+		_ = os.MkdirAll(filepath.Dir(dir), 0755)
+		_, err = runGit("", "clone", "--depth", strconv.Itoa(depth), "--filter=blob:none",
+			"--no-checkout", "--single-branch", "--branch", branch, item.URL, dir)
+		if err != nil {
+			res.Error = err.Error()
+			return res
+		}
+	} else {
+		if _, err = runGit(dir, "fetch", "--depth", strconv.Itoa(depth), "origin", branch); err == nil {
+			_, _ = runGit(dir, "update-ref", "refs/heads/"+branch, "FETCH_HEAD")
+			_, _ = runGit(dir, "symbolic-ref", "HEAD", "refs/heads/"+branch)
+		}
+		// keep last good cache on fetch failure
+	}
+
+	shaOut, err := runGit(dir, "rev-parse", "HEAD")
+	if err != nil {
+		res.Error = err.Error()
+		return res
+	}
+	res.SHA = strings.TrimSpace(shaOut)
+
+	treeOut, err := runGit(dir, "ls-tree", "-r", "--name-only", "HEAD")
+	if err != nil {
+		res.Error = err.Error()
+		return res
+	}
+	inc := compilePatterns(item.Include)
+	exc := compilePatterns(item.Exclude)
+	var candidates []string
+	for _, p := range strings.Split(treeOut, "\n") {
+		p = strings.TrimSpace(p)
+		if p == "" {
+			continue
+		}
+		if len(inc) > 0 && !matchAny(inc, p) {
+			continue
+		}
+		if matchAny(exc, p) {
+			continue
+		}
+		candidates = append(candidates, p)
+	}
+	res.CandidateFiles = len(candidates)
+
+	recent := candidates
+	if item.MaxFileAgeDays > 0 && len(candidates) > 0 {
+		since := time.Now().UTC().AddDate(0, 0, -item.MaxFileAgeDays).Format("2006-01-02")
+		touched := map[string]bool{}
+		for i := 0; i < len(candidates); i += 200 {
+			end := min(i+200, len(candidates))
+			args := append([]string{"log", "--since=" + since, "--name-only", "--pretty=format:", "HEAD", "--"}, candidates[i:end]...)
+			out, _ := runGit(dir, args...)
+			for _, l := range strings.Split(out, "\n") {
+				if l = strings.TrimSpace(l); l != "" {
+					touched[l] = true
+				}
+			}
+		}
+		recent = recent[:0]
+		for _, p := range candidates {
+			if touched[p] {
+				recent = append(recent, p)
+			}
+		}
+	}
+
+	restore := func() error {
+		for i := 0; i < len(recent); i += 200 {
+			end := min(i+200, len(recent))
+			args := append([]string{"restore", "--source=HEAD", "--worktree", "--"}, recent[i:end]...)
+			if _, err := runGit(dir, args...); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+	if err := restore(); err != nil {
+		// fallback: plain shallow clone without partial-clone blob filter
+		_ = os.RemoveAll(dir)
+		if _, err := runGit("", "clone", "--depth", strconv.Itoa(depth), "--no-checkout",
+			"--single-branch", "--branch", branch, item.URL, dir); err != nil {
+			res.Error = err.Error()
+			return res
+		}
+		if out, err := runGit(dir, "rev-parse", "HEAD"); err == nil {
+			res.SHA = strings.TrimSpace(out)
+		}
+		if err := restore(); err != nil {
+			res.Error = err.Error()
+			return res
+		}
+	}
+
+	res.SelectedFiles = len(recent)
+	res.Files = recent
+	for _, p := range recent {
+		data, err := os.ReadFile(filepath.Join(dir, filepath.FromSlash(p)))
+		if err != nil {
+			continue
+		}
+		res.entries = append(res.entries, parseText(string(data), item.Name, p, item.Priority)...)
+	}
+	res.RawEntries = len(res.entries)
+	return res
+}
+
+func probeURL(raw string, client *http.Client, probeBytes int) (bool, int, float64) {
+	req, err := http.NewRequest(http.MethodGet, raw, nil)
+	if err != nil {
+		return false, 0, 0
+	}
+	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) IPTV-Canner/1.0")
+	req.Header.Set("Accept", "*/*")
+	req.Header.Set("Range", fmt.Sprintf("bytes=0-%d", probeBytes-1))
+	start := time.Now()
+	resp, err := client.Do(req)
+	if err != nil {
+		return false, 0, 0
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode >= 400 {
+		return false, 0, 0
+	}
+	body, _ := io.ReadAll(io.LimitReader(resp.Body, int64(probeBytes)))
+	elapsed := time.Since(start)
+	if len(body) == 0 {
+		return false, 0, 0
+	}
+	ctype := strings.ToLower(resp.Header.Get("Content-Type"))
+	head := bytes.TrimSpace(body)
+	ok := false
+	if bytes.HasPrefix(head, []byte("#EXTM3U")) || bytes.Contains(body[:min(len(body), 2048)], []byte("#EXTINF")) {
+		ok = true
+	} else if len(body) >= 3 && string(body[:3]) == "FLV" {
+		ok = true
+	} else if len(body) >= 188 && body[0] == 0x47 && body[188] == 0x47 {
+		ok = true
+	} else if strings.HasPrefix(ctype, "video/") || strings.HasPrefix(ctype, "audio/") ||
+		strings.HasPrefix(ctype, "application/octet-stream") || strings.HasPrefix(ctype, "binary/") {
+		ok = true
+	}
+	latency := int(elapsed.Milliseconds())
+	speed := float64(len(body)*8) / max(elapsed.Seconds(), 0.001) / 1000
+	return ok, latency, speed
+}
+
+func max(a, b float64) float64 {
+	if a > b {
+		return a
+	}
+	return b
+}
+
+func writeM3U(path string, entries []Entry, generated, epgURL string) error {
+	var b strings.Builder
+	if epgURL != "" {
+		fmt.Fprintf(&b, "#EXTM3U x-tvg-url=\"%s\"\n", epgURL)
+	} else {
+		b.WriteString("#EXTM3U\n")
+	}
+	fmt.Fprintf(&b, "#PLAYLIST: IPTV Canner\n#GENERATED_AT: %s\n", generated)
+	for _, e := range entries {
+		tvgID := e.TvgID
+		if tvgID == "" {
+			tvgID = normName(e.Display)
+		}
+		fmt.Fprintf(&b, "#EXTINF:-1 tvg-id=\"%s\" tvg-name=\"%s\"", tvgID, e.Display)
+		if e.Logo != "" {
+			fmt.Fprintf(&b, " tvg-logo=\"%s\"", e.Logo)
+		}
+		if e.Group != "" {
+			fmt.Fprintf(&b, " group-title=\"%s\"", e.Group)
+		}
+		if e.Chno != "" {
+			fmt.Fprintf(&b, " tvg-chno=\"%s\"", e.Chno)
+		}
+		fmt.Fprintf(&b, " x-source=\"%s\" x-latency=\"%d\" x-speed=\"%.1f\",%s\n%s\n",
+			e.Source, e.Latency, e.Speed, e.Display, e.URL)
+	}
+	return os.WriteFile(path, []byte(b.String()), 0644)
+}
+
+func writeTXT(path string, entries []Entry, generated string) error {
+	var b strings.Builder
+	fmt.Fprintf(&b, "# 更新时间: %s\n# 由 iptvs-canner 自动合并去重生成\n", generated)
+	cur := ""
+	for _, e := range entries {
+		if e.Group != cur {
+			cur = e.Group
+			fmt.Fprintf(&b, "%s,#genre#\n", cur)
+		}
+		fmt.Fprintf(&b, "%s,%s\n", e.Display, e.URL)
+	}
+	return os.WriteFile(path, []byte(b.String()), 0644)
+}
+
+func readJSON(path string, dst interface{}) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	return json.Unmarshal(bytes.TrimPrefix(data, []byte{0xEF, 0xBB, 0xBF}), dst)
+}
+
+func writeJSON(path string, v interface{}) error {
+	data, err := json.MarshalIndent(v, "", "  ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(path, append(data, '\n'), 0644)
+}
+
+func main() {
+	configDir := flag.String("config", "config", "config directory")
+	outDir := flag.String("out", "output", "output directory")
+	stateDir := flag.String("state", "state", "state directory")
+	cacheDir := flag.String("cache", ".cache/repos", "git cache directory")
+	depth := flag.Int("depth", 0, "shallow clone depth (overrides settings)")
+	workers := flag.Int("workers", 0, "probe concurrency (overrides settings)")
+	maxURLs := flag.Int("max-urls", 0, "max unique URLs to probe (0 = all)")
+	probe := flag.Bool("probe", false, "enable live HTTP speed test (overrides settings)")
+	noProbe := flag.Bool("no-probe", false, "disable live HTTP speed test")
+	repoFilter := flag.String("repos", "", "comma separated substring filter for repo names")
+	interval := flag.Float64("interval", 0, "hours between runs (0 = run once, for Docker)")
+	flag.Parse()
+
+	var rf ReposFile
+	if err := readJSON(filepath.Join(*configDir, "repos.json"), &rf); err != nil {
+		log.Fatalf("read repos.json: %v", err)
+	}
+	settings := Settings{Depth: 40, Workers: 64, Probe: false, ProbeTimeout: 5, ProbeBytes: 16384, MaxURLs: 20000}
+	_ = readJSON(filepath.Join(*configDir, "settings.json"), &settings)
+	if *depth > 0 {
+		settings.Depth = *depth
+	}
+	if *workers > 0 {
+		settings.Workers = *workers
+	}
+	if *maxURLs > 0 {
+		settings.MaxURLs = *maxURLs
+	}
+	if *probe {
+		settings.Probe = true
+	}
+	if *noProbe {
+		settings.Probe = false
+	}
+
+	var filters []string
+	if *repoFilter != "" {
+		for _, s := range strings.Split(*repoFilter, ",") {
+			if s = strings.TrimSpace(s); s != "" {
+				filters = append(filters, strings.ToLower(s))
+			}
+		}
+	}
+	var repos []RepoConfig
+	for _, r := range rf.Repos {
+		if !r.Enabled {
+			continue
+		}
+		if len(filters) > 0 {
+			matched := false
+			for _, f := range filters {
+				if strings.Contains(strings.ToLower(r.Name), f) {
+					matched = true
+					break
+				}
+			}
+			if !matched {
+				continue
+			}
+		}
+		repos = append(repos, r)
+	}
+	if len(repos) == 0 {
+		log.Fatal("no enabled repos")
+	}
+
+	stateFile := filepath.Join(*stateDir, "state.json")
+	for {
+		prev := State{Repos: map[string]RepoSt{}, Channels: map[string]string{}}
+		_ = readJSON(stateFile, &prev)
+
+		fmt.Printf("[1/4] Cloning %d repos (depth=%d, probe=%v) ...\n", len(repos), settings.Depth, settings.Probe)
+		results := make([]RepoResult, len(repos))
+		sem := make(chan struct{}, min(6, len(repos)))
+		var wg sync.WaitGroup
+		for i, r := range repos {
+			wg.Add(1)
+			sem <- struct{}{}
+			go func(idx int, item RepoConfig) {
+				defer wg.Done()
+				defer func() { <-sem }()
+				results[idx] = loadRepo(item, *cacheDir, settings.Depth)
+				res := results[idx]
+				state := "same"
+				if prev.Repos[res.Name].SHA != res.SHA {
+					state = "CHANGED"
+				}
+				fmt.Printf("  %s: sha=%.8s files=%d/%d entries=%d git=%s err=%s\n",
+					res.Name, res.SHA, res.SelectedFiles, res.CandidateFiles, res.RawEntries, state, res.Error)
+			}(i, r)
+		}
+		wg.Wait()
+
+		sort.SliceStable(results, func(i, j int) bool { return results[i].Name < results[j].Name })
+		sort.SliceStable(results, func(i, j int) bool {
+			pi, pj := 0, 0
+			for _, r := range repos {
+				if r.Name == results[i].Name {
+					pi = r.Priority
+				}
+				if r.Name == results[j].Name {
+					pj = r.Priority
+				}
+			}
+			return pi > pj
+		})
+
+		byURL := map[string]Entry{}
+		for _, res := range results {
+			for _, e := range res.entries {
+				k := urlKey(e.URL)
+				if _, ok := byURL[k]; !ok {
+					byURL[k] = e
+				}
+			}
+		}
+
+		candidates := make([]Entry, 0, len(byURL))
+		for _, e := range byURL {
+			candidates = append(candidates, e)
+		}
+		if settings.MaxURLs > 0 && len(candidates) > settings.MaxURLs {
+			sort.Slice(candidates, func(i, j int) bool { return candidates[i].Priority > candidates[j].Priority })
+			candidates = candidates[:settings.MaxURLs]
+		}
+
+		var alive []Entry
+		if settings.Probe {
+			fmt.Printf("[2/4] Probing %d unique URLs with %d workers ...\n", len(candidates), settings.Workers)
+			client := &http.Client{Timeout: time.Duration(settings.ProbeTimeout) * time.Second}
+			jobs := make(chan Entry)
+			var mu sync.Mutex
+			var pw sync.WaitGroup
+			for i := 0; i < settings.Workers; i++ {
+				pw.Add(1)
+				go func() {
+					defer pw.Done()
+					for e := range jobs {
+						ok, latency, speed := probeURL(e.URL, client, settings.ProbeBytes)
+						if ok {
+							e.Latency = latency
+							e.Speed = speed
+							mu.Lock()
+							alive = append(alive, e)
+							mu.Unlock()
+						}
+					}
+				}()
+			}
+			for _, e := range candidates {
+				jobs <- e
+			}
+			close(jobs)
+			pw.Wait()
+		} else {
+			alive = candidates
+		}
+
+		byChannel := map[string]Entry{}
+		for _, e := range alive {
+			k := normName(e.Display)
+			if k == "" {
+				continue
+			}
+			if old, ok := byChannel[k]; !ok || e.Latency < old.Latency || e.Priority > old.Priority {
+				byChannel[k] = e
+			}
+		}
+		entries := make([]Entry, 0, len(byChannel))
+		for _, e := range byChannel {
+			entries = append(entries, e)
+		}
+		sort.Slice(entries, func(i, j int) bool {
+			if entries[i].Group != entries[j].Group {
+				return entries[i].Group < entries[j].Group
+			}
+			return entries[i].Display < entries[j].Display
+		})
+
+		generated := time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05 +08:00")
+		_ = os.MkdirAll(*outDir, 0755)
+		_ = os.MkdirAll(*stateDir, 0755)
+		fmt.Printf("[3/4] Writing %d merged channels ...\n", len(entries))
+		_ = writeM3U(filepath.Join(*outDir, "live.m3u"), entries, generated, settings.EPGURL)
+		_ = writeTXT(filepath.Join(*outDir, "live.txt"), entries, generated)
+
+		cur := map[string]string{}
+		for k, e := range byChannel {
+			cur[k] = e.URL
+		}
+		var added, removed []string
+		for k := range cur {
+			if _, ok := prev.Channels[k]; !ok {
+				added = append(added, k)
+			}
+		}
+		for k := range prev.Channels {
+			if _, ok := cur[k]; !ok {
+				removed = append(removed, k)
+			}
+		}
+		sort.Strings(added)
+		sort.Strings(removed)
+
+		var changedRepos []string
+		for _, r := range results {
+			if r.SHA != "" && prev.Repos[r.Name].SHA != r.SHA {
+				changedRepos = append(changedRepos, r.Name)
+			}
+		}
+
+		var cb strings.Builder
+		fmt.Fprintf(&cb, "# 变更日志 %s\n- 有提交更新的仓库：%s\n- 新增频道：%d，移除频道：%d\n\n## 新增\n",
+			generated, strings.Join(changedRepos, ", "), len(added), len(removed))
+		for i, n := range added {
+			if i >= 200 {
+				break
+			}
+			fmt.Fprintf(&cb, "- %s\n", n)
+		}
+		cb.WriteString("\n## 移除\n")
+		for i, n := range removed {
+			if i >= 200 {
+				break
+			}
+			fmt.Fprintf(&cb, "- %s\n", n)
+		}
+		_ = os.WriteFile(filepath.Join(*outDir, "changes.md"), []byte(cb.String()), 0644)
+
+		rawTotal := 0
+		for _, r := range results {
+			rawTotal += r.RawEntries
+		}
+		report := Report{
+			GeneratedAt: generated, Repos: results, RawEntries: rawTotal,
+			UniqueURLs: len(candidates), Channels: len(entries),
+			ChangedRepos: changedRepos, AddedChannels: len(added), RemovedChannels: len(removed),
+		}
+		_ = writeJSON(filepath.Join(*outDir, "report.json"), report)
+
+		newState := State{
+			GeneratedAt: generated,
+			Repos:       map[string]RepoSt{},
+			Channels:    cur,
+		}
+		for _, r := range results {
+			newState.Repos[r.Name] = RepoSt{SHA: r.SHA, Files: r.Files}
+		}
+		_ = writeJSON(stateFile, newState)
+
+		fmt.Printf("[4/4] Done: raw=%d uniqueURLs=%d channels=%d changedRepos=%d +%d/-%d\n",
+			rawTotal, len(candidates), len(entries), len(changedRepos), len(added), len(removed))
+		if *interval <= 0 {
+			break
+		}
+		fmt.Printf("Sleeping %.2f hours until next run ...\n", *interval)
+		time.Sleep(time.Duration(*interval * float64(time.Hour)))
+	}
+}

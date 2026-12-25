@@ -1,0 +1,67 @@
+# iptvs-canner (Go)
+
+从多个 GitHub 直播源仓库按 **git commit** 拉取近期更新的 M3U/M3U8/TXT 文件，解析、去重、合并成一个 `output/live.m3u`，并记录每个仓库的 commit SHA 与频道集合，实现动态增删。支持本地 Docker 逐条测速筛活（贴近实际观看网络）。
+
+纯 Go 标准库实现，无第三方依赖；git 操作直接调用 `git` CLI（浅克隆 + `--filter=blob:none` 部分克隆 + 按需 restore）。
+
+## 工作流（预编译二进制，runner 不编译）
+
+1. **Release 中提供预编译二进制**：`iptvs-canner-linux-amd64`、`iptvs-canner-linux-arm64`、`iptvs-canner-windows-amd64.exe`（见 `dist/` 或 Releases 页面）。
+2. **`merge.yml` 定时运行**：从 Release `v1.0.0` 下载 `iptvs-canner-linux-amd64`，直接执行 `-no-probe`（runner 在境外，不做测速），自动 commit `output/` 与 `state/`，并发布 GitHub Pages。
+3. **本地 Docker 运行**：`docker compose up -d`，容器内 `-probe` 从你的网络逐条测速，只保留活着且最快的线路，每 6 小时循环一次。
+
+## 快速开始（本地 Docker）
+
+```bash
+docker compose up -d
+docker compose logs -f
+```
+
+订阅地址（由你自己部署的本地服务提供）：
+```text
+http://<Docker主机IP>:8080/...   # 也可直接把 ./output/live.m3u 挂到任意静态服务器
+```
+> 本镜像不内置 HTTP 文件服务；可直接把 `./output/` 挂载给 Nginx / Caddy / 群晖 Web Station 提供订阅链接。
+
+## GitHub Actions 部署
+
+1. Settings → Actions → General → Workflow permissions 设为 **Read and write permissions**。
+2. Settings → Pages → Build and deployment → Source 选 **GitHub Actions**。
+3. 若修改了 Go 代码并打 tag `v1.0.x`，`release.yml` 会自动交叉编译并上传新二进制到 Release；`merge.yml` 默认下载 `v1.0.0`，可在手动触发时通过 `release_tag` 指定其他版本。
+4. 自动更新频率：每 6 小时（北京 03:17 / 09:17 / 15:17 / 21:17），Pages 订阅：
+   ```text
+   https://<用户名>.github.io/iptvs-canner/live.m3u
+   https://<用户名>.github.io/iptvs-canner/changes.md
+   https://<用户名>.github.io/iptvs-canner/report.json
+   ```
+
+## 配置
+
+`config/repos.json`：上游仓库列表，支持 `enabled`、`priority`、`branch`、`max_file_age_days`、`include`/`exclude` 正则。`max_file_age_days` 依据 `git log --since` 筛选近期实际改动过的列表文件，自动排除陈旧静态文件。
+
+`config/settings.json`：
+| 字段 | 默认 | 说明 |
+|---|---|---|
+| `depth` | 40 | 浅克隆深度（决定 `git log --since` 可见历史） |
+| `probe` | true | 是否逐条 HTTP 测速；runner 用 `-no-probe` 关闭 |
+| `workers` | 64 | 并发测速数 |
+| `probe_timeout` | 5 | 单条超时（秒） |
+| `probe_bytes` | 16384 | 探测读取字节数 |
+| `max_urls` | 20000 | 最多测速的 URL 数 |
+| `epg_url` | CCSH e.xml.gz | 写入 M3U 头部的 EPG 地址 |
+
+## 命令行
+
+```bash
+./iptvs-canner -h
+./iptvs-canner -repos ChinaIPTV,vbskycn -no-probe   # 只测指定源
+./iptvs-canner -probe -workers 80 -interval 6        # 本地常驻：测速 + 每 6 小时一轮
+./iptvs-canner -max-urls 100 -probe                  # 快速试跑
+```
+
+## 动态增删原理
+
+每次运行把各仓库的 `HEAD` commit SHA 与最终频道集合写入 `state/state.json`。下次运行：
+- SHA 变化 → 该仓库标记为更新，并按 `git log --since` 重新读取近期变更的 m3u 文件；
+- 对比新旧频道集合 → 输出 `output/changes.md` 的新增/移除列表；
+- 全量重算合并结果，避免逐条 diff 在文件删除/重命名、签名 token 刷新时产生幽灵残留。

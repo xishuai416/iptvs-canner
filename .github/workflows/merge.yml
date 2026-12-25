@@ -1,0 +1,73 @@
+name: Merge IPTV Repos (Prebuilt Binary)
+
+on:
+  schedule:
+    # Every 6 hours at :17 UTC (Beijing 03:17 / 09:17 / 15:17 / 21:17)
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag containing the prebuilt binary'
+        required: false
+        default: 'v1.0.0'
+      depth:
+        description: 'Shallow clone depth for git commit-age filter'
+        required: false
+        default: '40'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: iptvs-canner-merge
+  cancel-in-progress: true
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Download the prebuilt binary from Release — no Go build on the runner
+      - name: Fetch prebuilt binary from Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.release_tag || 'v1.0.0' }}"
+          gh release download "$TAG" --pattern "iptvs-canner-linux-amd64" --dir /tmp/canner
+          chmod +x /tmp/canner/iptvs-canner-linux-amd64
+          /tmp/canner/iptvs-canner-linux-amd64 -h
+
+      - name: Clone upstream repos, merge and dedupe
+        run: |
+          # Runner is outside China: skip live speed test here; run with -probe locally in Docker
+          /tmp/canner/iptvs-canner-linux-amd64 \
+            -config config -out output -state state -cache .cache/repos \
+            -no-probe -depth "${{ github.event.inputs.depth || '40' }}"
+
+      - name: Commit outputs and state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/ state/
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: merge IPTV repos $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
+
+      - name: Publish to GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: output/
+
+      - name: Deploy Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

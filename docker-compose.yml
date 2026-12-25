@@ -1,0 +1,15 @@
+services:
+  iptvs-canner:
+    build: .
+    container_name: iptvs-canner
+    restart: unless-stopped
+    environment:
+      TZ: "Asia/Shanghai"
+    volumes:
+      - ./config:/app/config
+      - ./output:/app/output
+      - ./state:/app/state
+      - ./.cache:/app/.cache
+    # -probe: live HTTP speed test from YOUR network (closest to real viewing)
+    # -interval 6: run every 6 hours inside the container
+    command: ["-config", "config", "-out", "output", "-state", "state", "-cache", ".cache/repos", "-probe", "-interval", "6"]

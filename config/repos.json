@@ -1,0 +1,84 @@
+{
+  "repos": [
+    {
+      "name": "CCSH/IPTV",
+      "url": "https://github.com/CCSH/IPTV.git",
+      "branch": "main",
+      "enabled": true,
+      "priority": 100,
+      "max_file_age_days": 7,
+      "include": ["\\.m3u8?$", "\\.txt$"],
+      "exclude": ["/history/", "/back/", "/old/", "others", "xxx", "platforms", "\\.gz$"]
+    },
+    {
+      "name": "Metruee/IPTV4self",
+      "url": "https://github.com/Metruee/IPTV4self.git",
+      "branch": "main",
+      "enabled": true,
+      "priority": 95,
+      "max_file_age_days": 7,
+      "include": ["\\.m3u8?$"],
+      "exclude": ["/history/"]
+    },
+    {
+      "name": "vbskycn/iptv",
+      "url": "https://github.com/vbskycn/iptv.git",
+      "branch": "master",
+      "enabled": true,
+      "priority": 90,
+      "max_file_age_days": 7,
+      "include": ["\\.m3u8?$", "\\.txt$"],
+      "exclude": ["/assets/", "/tools/"]
+    },
+    {
+      "name": "best-fan/iptv-sources",
+      "url": "https://github.com/best-fan/iptv-sources.git",
+      "branch": "main",
+      "enabled": true,
+      "priority": 88,
+      "max_file_age_days": 7,
+      "include": ["\\.m3u8?$"],
+      "exclude": []
+    },
+    {
+      "name": "hujingguang/ChinaIPTV",
+      "url": "https://github.com/hujingguang/ChinaIPTV.git",
+      "branch": "main",
+      "enabled": true,
+      "priority": 85,
+      "max_file_age_days": 7,
+      "include": ["\\.m3u8?$"],
+      "exclude": ["xxx", "otherCountry", "USA", "Russia", "UK", "Japan", "Global", "southKorea"]
+    },
+    {
+      "name": "kimwang1978/collect-txt",
+      "url": "https://github.com/kimwang1978/collect-txt.git",
+      "branch": "main",
+      "enabled": true,
+      "priority": 70,
+      "max_file_age_days": 7,
+      "include": ["bbxx365_lite\\.m3u$"],
+      "exclude": ["/history/", "/work/"]
+    },
+    {
+      "name": "suxuang/myIPTV",
+      "url": "https://github.com/suxuang/myIPTV.git",
+      "branch": "main",
+      "enabled": false,
+      "priority": 60,
+      "max_file_age_days": 14,
+      "include": ["\\.m3u8?$"],
+      "exclude": ["/back/"]
+    },
+    {
+      "name": "dearbulut/iptv",
+      "url": "https://github.com/dearbulut/iptv.git",
+      "branch": "main",
+      "enabled": false,
+      "priority": 50,
+      "max_file_age_days": 7,
+      "include": ["playlists/country/cn\\.m3u$", "playlists/language/zho\\.m3u$"],
+      "exclude": []
+    }
+  ]
+}
