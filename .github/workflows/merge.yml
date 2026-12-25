@@ -10,7 +10,7 @@ on:
       release_tag:
         description: 'Release tag containing the prebuilt binary'
         required: false
-        default: 'v1.0.5'
+        default: 'v1.0.6'
       depth:
         description: 'Shallow clone depth for git commit-age filter'
         required: false
@@ -47,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${{ github.event.inputs.release_tag || 'v1.0.5' }}"
+          TAG="${{ github.event.inputs.release_tag || 'v1.0.6' }}"
           gh release download "$TAG" --pattern "iptvs-canner-linux-amd64" --dir /tmp/canner
           chmod +x /tmp/canner/iptvs-canner-linux-amd64
           /tmp/canner/iptvs-canner-linux-amd64 -h 2>&1 | head -20 || true

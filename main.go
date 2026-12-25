@@ -85,12 +85,20 @@ type RepoSt struct {
 	Files []string `json:"files"`
 }
 
+type FailRec struct {
+	Fails    int    `json:"fails"`
+	LastFail string `json:"last_fail"`
+	NextTry  string `json:"next_try"`
+}
+
 type Report struct {
 	GeneratedAt     string       `json:"generated_at"`
 	Probe           bool         `json:"probe"`
 	Repos           []RepoResult `json:"repos"`
 	RawEntries      int          `json:"raw_entries"`
 	UniqueURLs      int          `json:"unique_urls"`
+	Probed          int          `json:"probed"`
+	SkippedCached   int          `json:"skipped_cached"`
 	AllChannels     int          `json:"all_channels"`
 	Channels        int          `json:"channels"`
 	ChangedRepos    []string     `json:"changed_repos"`
@@ -593,6 +601,7 @@ func main() {
 	repoFilter := flag.String("repos", "", "comma separated substring filter for repo names")
 	interval := flag.Float64("interval", 0, "hours between runs (0 = run once, for Docker)")
 	probeFile := flag.String("probe-file", "", "probe an existing M3U/TXT locally and write live_cn.m3u (no git clone)")
+	noFailCache := flag.Bool("no-failcache", false, "ignore failure cooldown cache and probe all URLs")
 	flag.Parse()
 
 	var rf ReposFile
@@ -656,6 +665,11 @@ func main() {
 	}
 
 	stateFile := filepath.Join(*stateDir, "state.json")
+	failFile := filepath.Join(*stateDir, "failures.json")
+	failures := map[string]FailRec{}
+	if !*noFailCache {
+		_ = readJSON(failFile, &failures)
+	}
 	for {
 		prev := State{Repos: map[string]RepoSt{}, Channels: map[string]string{}}
 		_ = readJSON(stateFile, &prev)
@@ -740,8 +754,23 @@ func main() {
 		}
 
 		var alive []Entry
+		probedCount, skippedCached := 0, 0
 		if settings.Probe {
-			fmt.Printf("[2/4] Probing %d unique URLs with %d workers ...\n", len(candidates), settings.Workers)
+			now := time.Now().UTC()
+			toProbe := make([]Entry, 0, len(candidates))
+			for _, e := range candidates {
+				k := urlKey(e.URL)
+				if rec, ok := failures[k]; ok && !*noFailCache {
+					if next, err := time.Parse(time.RFC3339, rec.NextTry); err == nil && now.Before(next) {
+						skippedCached++
+						continue
+					}
+				}
+				toProbe = append(toProbe, e)
+			}
+			probedCount = len(toProbe)
+			fmt.Printf("[2/4] Probing %d unique URLs (%d skipped by failure cache) with %d workers ...\n",
+				probedCount, skippedCached, settings.Workers)
 			client := &http.Client{Timeout: time.Duration(settings.ProbeTimeout) * time.Second}
 			jobs := make(chan Entry)
 			var mu sync.Mutex
@@ -752,21 +781,36 @@ func main() {
 					defer pw.Done()
 					for e := range jobs {
 						ok, latency, speed := probeURL(e.URL, client, settings.ProbeBytes)
+						k := urlKey(e.URL)
+						mu.Lock()
 						if ok {
 							e.Latency = latency
 							e.Speed = speed
-							mu.Lock()
 							alive = append(alive, e)
-							mu.Unlock()
+							delete(failures, k)
+						} else {
+							rec := failures[k]
+							rec.Fails++
+							rec.LastFail = now.Format(time.RFC3339)
+							hours := 6 * (1 << min(rec.Fails-1, 4)) // 6h,12h,24h,48h,96h
+							if hours > 96 {
+								hours = 96
+							}
+							rec.NextTry = now.Add(time.Duration(hours) * time.Hour).Format(time.RFC3339)
+							failures[k] = rec
 						}
+						mu.Unlock()
 					}
 				}()
 			}
-			for _, e := range candidates {
+			for _, e := range toProbe {
 				jobs <- e
 			}
 			close(jobs)
 			pw.Wait()
+			if !*noFailCache {
+				_ = writeJSON(failFile, failures)
+			}
 		} else {
 			alive = candidates
 		}
@@ -850,7 +894,8 @@ func main() {
 		}
 		report := Report{
 			GeneratedAt: generated, Probe: settings.Probe, Repos: results, RawEntries: rawTotal,
-			UniqueURLs: len(candidates), AllChannels: len(allChannelNames), Channels: len(entries),
+			UniqueURLs: len(candidates), Probed: probedCount, SkippedCached: skippedCached,
+			AllChannels: len(allChannelNames), Channels: len(entries),
 			ChangedRepos: changedRepos, AddedChannels: len(added), RemovedChannels: len(removed),
 		}
 		_ = writeJSON(filepath.Join(*outDir, "report.json"), report)
@@ -865,8 +910,8 @@ func main() {
 		}
 		_ = writeJSON(stateFile, newState)
 
-		fmt.Printf("[4/4] Done: raw=%d uniqueURLs=%d channels=%d changedRepos=%d +%d/-%d\n",
-			rawTotal, len(candidates), len(entries), len(changedRepos), len(added), len(removed))
+		fmt.Printf("[4/4] Done: raw=%d uniqueURLs=%d probed=%d skippedCached=%d channels=%d changedRepos=%d +%d/-%d\n",
+			rawTotal, len(candidates), probedCount, skippedCached, len(entries), len(changedRepos), len(added), len(removed))
 		if *interval <= 0 {
 			break
 		}
