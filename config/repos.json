@@ -8,7 +8,7 @@
       "priority": 100,
       "max_file_age_days": 7,
       "include": ["\\.m3u8?$", "\\.txt$"],
-      "exclude": ["/history/", "/back/", "/old/", "others", "xxx", "platforms", "\\.gz$"]
+      "exclude": ["/assets/", "/history/", "/back/", "/old/", "others", "xxx", "platforms", "requirements\\.txt$", "display_names\\.txt$", "\\.gz$"]
     },
     {
       "name": "Metruee/IPTV4self",

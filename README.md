@@ -2,8 +2,8 @@
 
 从多个 GitHub 直播源仓库按 **git commit** 拉取近期更新的 M3U/M3U8/TXT 文件，解析、去重，同时输出两份订阅：
 
-- `output/live_all.m3u`：**未测速筛选**，仅合并去重（全量基准）
-- `output/live.m3u`：**测速筛选后**，只保留活着且延迟/速率最优的线路（本地 Docker 带 `-probe` 时生效；runner 用 `-no-probe` 时与 `live_all.m3u` 一致）
+- `output/live_all.m3u`：**未测速筛选**，保留所有上游去重后的 URL（同频道的多条备用线路也全部保留，全量基准）
+- `output/live.m3u`：**测速筛选后**，每个频道只留一条活着且延迟/速率最优的线路（本地 Docker 带 `-probe` 时生效；runner 用 `-no-probe` 时与全量一致）
 
 另附 `live.txt` / `live_all.txt`、`changes.md`、`report.json`，并记录每个仓库的 commit SHA 与频道集合，实现动态增删。
 
