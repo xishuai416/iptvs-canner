@@ -8,8 +8,18 @@
   "epg_url": "https://raw.githubusercontent.com/CCSH/IPTV/main/e.xml.gz",
   "exclude_url_patterns": [
     "\\.mp4($|\\?)",
-    "bdstatic\\.com/mda-",
+    "bdstatic\\.com",
+    "kwimgs\\.com",
+    "iesdouyin\\.com",
+    "cloud\\.video\\.taobao\\.com",
     "live\\.ottiptv\\.cc/",
     "live\\.metshop\\.top/(huya|yy)/"
+  ],
+  "exclude_group_patterns": [
+    "^blacklist$",
+    "^XXX$",
+    "点播",
+    "轮播",
+    "电视剧🔁"
   ]
 }
