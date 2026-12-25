@@ -617,26 +617,24 @@ func main() {
 			candidates = candidates[:settings.MaxURLs]
 		}
 
-		// Unfiltered list: deduped merge of all upstream channels, no health/speed filtering
-		allByChannel := map[string]Entry{}
-		for _, e := range candidates {
-			k := normName(e.Display)
-			if k != "" {
-				if _, ok := allByChannel[k]; !ok {
-					allByChannel[k] = e
-				}
-			}
-		}
-		allEntries := make([]Entry, 0, len(allByChannel))
-		for _, e := range allByChannel {
-			allEntries = append(allEntries, e)
-		}
+		// Unfiltered list: every unique upstream URL, no channel collapse and no speed filter
+		allEntries := make([]Entry, len(candidates))
+		copy(allEntries, candidates)
 		sort.Slice(allEntries, func(i, j int) bool {
 			if allEntries[i].Group != allEntries[j].Group {
 				return allEntries[i].Group < allEntries[j].Group
 			}
-			return allEntries[i].Display < allEntries[j].Display
+			if allEntries[i].Display != allEntries[j].Display {
+				return allEntries[i].Display < allEntries[j].Display
+			}
+			return allEntries[i].URL < allEntries[j].URL
 		})
+		allChannelNames := map[string]bool{}
+		for _, e := range allEntries {
+			if k := normName(e.Display); k != "" {
+				allChannelNames[k] = true
+			}
+		}
 
 		var alive []Entry
 		if settings.Probe {
@@ -749,7 +747,7 @@ func main() {
 		}
 		report := Report{
 			GeneratedAt: generated, Probe: settings.Probe, Repos: results, RawEntries: rawTotal,
-			UniqueURLs: len(candidates), AllChannels: len(allEntries), Channels: len(entries),
+			UniqueURLs: len(candidates), AllChannels: len(allChannelNames), Channels: len(entries),
 			ChangedRepos: changedRepos, AddedChannels: len(added), RemovedChannels: len(removed),
 		}
 		_ = writeJSON(filepath.Join(*outDir, "report.json"), report)
