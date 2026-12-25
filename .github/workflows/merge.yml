@@ -4,6 +4,7 @@ on:
   schedule:
     # Every 6 hours at :17 UTC (Beijing 03:17 / 09:17 / 15:17 / 21:17)
     - cron: '17 */6 * * *'
+  # Allow manual testing from Actions -> "Run workflow"
   workflow_dispatch:
     inputs:
       release_tag:
@@ -14,6 +15,19 @@ on:
         description: 'Shallow clone depth for git commit-age filter'
         required: false
         default: '40'
+      repos:
+        description: 'Optional repo name filter, e.g. vbskycn,ChinaIPTV (empty = all)'
+        required: false
+        default: ''
+      max_urls:
+        description: 'Max unique URLs to probe (0 = all)'
+        required: false
+        default: '0'
+      probe:
+        description: 'Enable HTTP speed test on the runner (not recommended)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -30,7 +44,6 @@ jobs:
     timeout-minutes: 40
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -42,14 +55,22 @@ jobs:
           TAG="${{ github.event.inputs.release_tag || 'v1.0.0' }}"
           gh release download "$TAG" --pattern "iptvs-canner-linux-amd64" --dir /tmp/canner
           chmod +x /tmp/canner/iptvs-canner-linux-amd64
-          /tmp/canner/iptvs-canner-linux-amd64 -h
+          /tmp/canner/iptvs-canner-linux-amd64 -h 2>&1 | head -20 || true
 
       - name: Clone upstream repos, merge and dedupe
         run: |
-          # Runner is outside China: skip live speed test here; run with -probe locally in Docker
-          /tmp/canner/iptvs-canner-linux-amd64 \
-            -config config -out output -state state -cache .cache/repos \
-            -no-probe -depth "${{ github.event.inputs.depth || '40' }}"
+          ARGS="-config config -out output -state state -cache .cache/repos"
+          ARGS="$ARGS -depth ${{ github.event.inputs.depth || '40' }}"
+          ARGS="$ARGS -max-urls ${{ github.event.inputs.max_urls || '0' }}"
+          if [ -n "${{ github.event.inputs.repos || '' }}" ]; then
+            ARGS="$ARGS -repos '${{ github.event.inputs.repos }}'"
+          fi
+          if [ "${{ github.event.inputs.probe || 'false' }}" = "true" ]; then
+            ARGS="$ARGS -probe"
+          else
+            ARGS="$ARGS -no-probe"
+          fi
+          eval "/tmp/canner/iptvs-canner-linux-amd64 $ARGS"
 
       - name: Commit outputs and state
         run: |
@@ -64,10 +85,12 @@ jobs:
           fi
 
       - name: Publish to GitHub Pages
+        if: ${{ vars.ENABLE_PAGES == 'true' }}
         uses: actions/upload-pages-artifact@v3
         with:
           path: output/
 
       - name: Deploy Pages
+        if: ${{ vars.ENABLE_PAGES == 'true' }}
         id: deploy
         uses: actions/deploy-pages@v4

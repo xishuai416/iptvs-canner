@@ -26,8 +26,14 @@ http://<Docker主机IP>:8080/...   # 也可直接把 ./output/live.m3u 挂到任
 ## GitHub Actions 部署
 
 1. Settings → Actions → General → Workflow permissions 设为 **Read and write permissions**。
-2. Settings → Pages → Build and deployment → Source 选 **GitHub Actions**。
-3. 若修改了 Go 代码并打 tag `v1.0.x`，`release.yml` 会自动交叉编译并上传新二进制到 Release；`merge.yml` 默认下载 `v1.0.0`，可在手动触发时通过 `release_tag` 指定其他版本。
+2. 若要发布 Pages：Settings → Pages → Build and deployment → Source 选 **GitHub Actions**，并在 Settings → Secrets and variables → Actions → Variables 新建 `ENABLE_PAGES=true`（未设置时跳过 Pages 发布，方便先手动测试合并流程）。
+3. **手动测试**：打开 Actions → *Merge IPTV Repos (Prebuilt Binary)* → **Run workflow**，可填：
+   - `repos`：只测某几个源，如 `vbskycn,ChinaIPTV`（留空为全部）
+   - `max_urls`：限制测速 URL 数（如 `100`）
+   - `depth`：浅克隆深度（默认 40）
+   - `release_tag`：二进制版本（默认 `v1.0.0`）
+   - `probe`：runner 上是否测速（默认关闭，建议留空）
+4. 若修改了 Go 代码并打 tag `v1.0.x`，`release.yml` 会自动交叉编译并上传新二进制到 Release；`merge.yml` 默认下载 `v1.0.0`，可在手动触发时通过 `release_tag` 指定其他版本。
 4. 自动更新频率：每 6 小时（北京 03:17 / 09:17 / 15:17 / 21:17），Pages 订阅：
    ```text
    https://<用户名>.github.io/iptvs-canner/live.m3u
