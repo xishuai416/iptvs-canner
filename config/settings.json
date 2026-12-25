@@ -13,11 +13,11 @@
     "iesdouyin\\.com",
     "cloud\\.video\\.taobao\\.com",
     "live\\.ottiptv\\.cc/",
-    "live\\.metshop\\.top/(huya|yy)/"
+    "live\\.metshop\\.top/(huya|yy)/",
+    "cdn\\.adultiptv\\.net/"
   ],
   "exclude_group_patterns": [
     "^blacklist$",
-    "^XXX$",
     "点播",
     "轮播",
     "电视剧🔁"

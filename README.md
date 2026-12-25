@@ -62,8 +62,8 @@ http://<Docker主机IP>:8080/...   # 也可直接把 ./output/live.m3u 挂到任
 | `probe_bytes` | 16384 | 探测读取字节数 |
 | `max_urls` | 20000 | 最多测速的 URL 数 |
 | `epg_url` | CCSH e.xml.gz | 写入 M3U 头部的 EPG 地址 |
-| `exclude_url_patterns` | `\.mp4($|\?)`, `bdstatic\.com`, `kwimgs\.com`, `iesdouyin\.com`, `cloud\.video\.taobao\.com`, `live\.ottiptv\.cc/`, `live\.metshop\.top/(huya\|yy)/` | URL 正则黑名单（作用于两份输出）。这些域名/后缀基本是春晚、电影、抖音/淘宝视频、虎牙/YY 轮播等伪直播；`.php`（`playlist.php?id=...`、`videojs.php?id=...`）是返回 m3u8 的直播代理，默认保留 |
-| `exclude_group_patterns` | `^blacklist$`, `^XXX$`, `点播`, `轮播`, `电视剧🔁` | 按 `group-title` 正则黑名单，排除上游黑名单、成人点播以及明确标注点播/轮播的分组；央视/卫视的正规「电影频道」不受影响 |
+| `exclude_url_patterns` | `\.mp4($|\?)`, `bdstatic\.com`, `kwimgs\.com`, `iesdouyin\.com`, `cloud\.video\.taobao\.com`, `live\.ottiptv\.cc/`, `live\.metshop\.top/(huya\|yy)/`, `cdn\.adultiptv\.net/` | URL 正则黑名单（作用于两份输出）。这些域名/后缀基本是点播/轮播伪直播（含 `cdn.adultiptv.net` 的点播频道）；`.php`（`playlist.php?id=...`、`videojs.php?id=...`）和 `streamlock.net` 等直播流默认保留 |
+| `exclude_group_patterns` | `^blacklist$`, `点播`, `轮播`, `电视剧🔁` | 按 `group-title` 正则黑名单，排除上游黑名单及明确标注点播/轮播的分组；直播类分组（含 `XXX` 中的直播流）不受影响，死链由 `-probe` 筛掉 |
 
 ## 命令行
 
