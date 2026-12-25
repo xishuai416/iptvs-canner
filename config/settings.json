@@ -1,6 +1,6 @@
 {
   "depth": 40,
-  "workers": 64,
+  "workers": 128,
   "probe": true,
   "probe_timeout": 5,
   "probe_bytes": 16384,
