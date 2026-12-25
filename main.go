@@ -37,13 +37,14 @@ type ReposFile struct {
 }
 
 type Settings struct {
-	Depth        int    `json:"depth"`
-	Workers      int    `json:"workers"`
-	Probe        bool   `json:"probe"`
-	ProbeTimeout int    `json:"probe_timeout"`
-	ProbeBytes   int    `json:"probe_bytes"`
-	MaxURLs      int    `json:"max_urls"`
-	EPGURL       string `json:"epg_url"`
+	Depth              int      `json:"depth"`
+	Workers            int      `json:"workers"`
+	Probe              bool     `json:"probe"`
+	ProbeTimeout       int      `json:"probe_timeout"`
+	ProbeBytes         int      `json:"probe_bytes"`
+	MaxURLs            int      `json:"max_urls"`
+	EPGURL             string   `json:"epg_url"`
+	ExcludeURLPatterns []string `json:"exclude_url_patterns"`
 }
 
 type Entry struct {
@@ -608,8 +609,12 @@ func main() {
 			}
 		}
 
+		badURL := compilePatterns(settings.ExcludeURLPatterns)
 		candidates := make([]Entry, 0, len(byURL))
 		for _, e := range byURL {
+			if matchAny(badURL, e.URL) {
+				continue
+			}
 			candidates = append(candidates, e)
 		}
 		if settings.MaxURLs > 0 && len(candidates) > settings.MaxURLs {
