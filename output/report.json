@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25 16:04:09 +08:00",
-  "probe": false,
+  "generated_at": "2026-12-25 16:19:18 +08:00",
+  "probe": true,
   "repos": [
     {
       "name": "CCSH/IPTV",
@@ -66,7 +66,7 @@
     },
     {
       "name": "hujingguang/ChinaIPTV",
-      "sha": "7bd9a23834b75beefcdaa6bfae31b5b60399d3c7",
+      "sha": "c52af8e766b3c84140ba54f5913c8c92c1ed455e",
       "candidate_files": 15,
       "selected_files": 15,
       "files": [
@@ -86,7 +86,7 @@
         "grouped.m3u8",
         "xxx.m3u8"
       ],
-      "entries": 661
+      "entries": 660
     },
     {
       "name": "kimwang1978/collect-txt",
@@ -99,13 +99,13 @@
       "entries": 7527
     }
   ],
-  "raw_entries": 79589,
-  "unique_urls": 39271,
+  "raw_entries": 79588,
+  "unique_urls": 39270,
   "all_channels": 24457,
-  "channels": 24457,
+  "channels": 20922,
   "changed_repos": [
     "hujingguang/ChinaIPTV"
   ],
-  "added_channels": 10115,
-  "removed_channels": 0
+  "added_channels": 0,
+  "removed_channels": 3535
 }
