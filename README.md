@@ -72,6 +72,9 @@ http://<Docker主机IP>:8080/...   # 也可直接把 ./output/live.m3u 挂到任
 ./iptvs-canner -repos ChinaIPTV,vbskycn -no-probe   # 只测指定源
 ./iptvs-canner -probe -workers 80 -interval 6        # 本地常驻：测速 + 每 6 小时一轮
 ./iptvs-canner -max-urls 100 -probe                  # 快速试跑
+# 只在本机对已有全量列表测速，生成国内可达的 live_cn.m3u（不 git clone）
+./iptvs-canner -probe-file output/live_all.m3u -out output
+
 ```
 
 ## 动态增删原理

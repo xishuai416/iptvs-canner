@@ -492,6 +492,94 @@ func writeJSON(path string, v interface{}) error {
 	return os.WriteFile(path, append(data, '\n'), 0644)
 }
 
+func runProbeFile(path string, settings Settings, outDir string) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	all := parseText(string(data), "local-probe", filepath.Base(path), 100)
+	badURL := compilePatterns(settings.ExcludeURLPatterns)
+	badGroup := compilePatterns(settings.ExcludeGroupPatterns)
+	byURL := map[string]Entry{}
+	for _, e := range all {
+		if matchAny(badURL, e.URL) || matchAny(badGroup, e.Group) {
+			continue
+		}
+		k := urlKey(e.URL)
+		if _, ok := byURL[k]; !ok {
+			byURL[k] = e
+		}
+	}
+	candidates := make([]Entry, 0, len(byURL))
+	for _, e := range byURL {
+		candidates = append(candidates, e)
+	}
+	if settings.MaxURLs > 0 && len(candidates) > settings.MaxURLs {
+		candidates = candidates[:settings.MaxURLs]
+	}
+	fmt.Printf("[1/3] Probing %d unique URLs locally with %d workers ...\n", len(candidates), settings.Workers)
+	client := &http.Client{Timeout: time.Duration(settings.ProbeTimeout) * time.Second}
+	jobs := make(chan Entry)
+	var mu sync.Mutex
+	var alive []Entry
+	var pw sync.WaitGroup
+	for i := 0; i < settings.Workers; i++ {
+		pw.Add(1)
+		go func() {
+			defer pw.Done()
+			for e := range jobs {
+				ok, latency, speed := probeURL(e.URL, client, settings.ProbeBytes)
+				if ok {
+					e.Latency = latency
+					e.Speed = speed
+					mu.Lock()
+					alive = append(alive, e)
+					mu.Unlock()
+				}
+			}
+		}()
+	}
+	for _, e := range candidates {
+		jobs <- e
+	}
+	close(jobs)
+	pw.Wait()
+
+	byChannel := map[string]Entry{}
+	for _, e := range alive {
+		k := normName(e.Display)
+		if k == "" {
+			continue
+		}
+		if old, ok := byChannel[k]; !ok || e.Latency < old.Latency {
+			byChannel[k] = e
+		}
+	}
+	entries := make([]Entry, 0, len(byChannel))
+	for _, e := range byChannel {
+		entries = append(entries, e)
+	}
+	sort.Slice(entries, func(i, j int) bool {
+		if entries[i].Group != entries[j].Group {
+			return entries[i].Group < entries[j].Group
+		}
+		return entries[i].Display < entries[j].Display
+	})
+
+	generated := time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05 +08:00")
+	_ = os.MkdirAll(outDir, 0755)
+	fmt.Printf("[2/3] Writing %d alive channels (from %d probed) ...\n", len(entries), len(candidates))
+	_ = writeM3U(filepath.Join(outDir, "live_cn.m3u"), entries, generated, settings.EPGURL)
+	_ = writeTXT(filepath.Join(outDir, "live_cn.txt"), entries, generated)
+	report := map[string]interface{}{
+		"generated_at": generated, "source": path, "probed": len(candidates),
+		"alive_urls": len(alive), "alive_channels": len(entries),
+	}
+	_ = writeJSON(filepath.Join(outDir, "report_cn.json"), report)
+	fmt.Printf("[3/3] Done: %d/%d URLs alive, %d channels\n", len(alive), len(candidates), len(entries))
+	return nil
+}
+
 func main() {
 	configDir := flag.String("config", "config", "config directory")
 	outDir := flag.String("out", "output", "output directory")
@@ -504,6 +592,7 @@ func main() {
 	noProbe := flag.Bool("no-probe", false, "disable live HTTP speed test")
 	repoFilter := flag.String("repos", "", "comma separated substring filter for repo names")
 	interval := flag.Float64("interval", 0, "hours between runs (0 = run once, for Docker)")
+	probeFile := flag.String("probe-file", "", "probe an existing M3U/TXT locally and write live_cn.m3u (no git clone)")
 	flag.Parse()
 
 	var rf ReposFile
@@ -526,6 +615,13 @@ func main() {
 	}
 	if *noProbe {
 		settings.Probe = false
+	}
+
+	if *probeFile != "" {
+		if err := runProbeFile(*probeFile, settings, *outDir); err != nil {
+			log.Fatalf("probe-file: %v", err)
+		}
+		return
 	}
 
 	var filters []string
