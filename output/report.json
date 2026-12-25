@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-12-25 15:53:34 +08:00",
+  "probe": false,
+  "repos": [
+    {
+      "name": "CCSH/IPTV",
+      "sha": "ed6eebf40b73e606457cfe526260a59aea292c60",
+      "candidate_files": 14,
+      "selected_files": 14,
+      "files": [
+        "assets/corrections_name.txt",
+        "assets/test.txt",
+        "assets/urls.txt",
+        "assets/whitelist-blacklist/blacklist_auto.txt",
+        "assets/whitelist-blacklist/blacklist_manual.txt",
+        "assets/whitelist-blacklist/whitelist_auto.txt",
+        "assets/whitelist-blacklist/whitelist_manual.txt",
+        "assets/whitelist-blacklist/whitelist_respotime.txt",
+        "display_names.txt",
+        "live.m3u",
+        "live.txt",
+        "live_lite.m3u",
+        "live_lite.txt",
+        "requirements.txt"
+      ],
+      "entries": 66285
+    },
+    {
+      "name": "Metruee/IPTV4self",
+      "sha": "28ac474fb150f0465e9fc5c6fb651c2db841be0b",
+      "candidate_files": 2,
+      "selected_files": 2,
+      "files": [
+        "output/cn.m3u",
+        "output/iptv.m3u"
+      ],
+      "entries": 2847
+    },
+    {
+      "name": "vbskycn/iptv",
+      "sha": "697975a5dde14e85d475f84ce741ccb2c58336c5",
+      "candidate_files": 7,
+      "selected_files": 4,
+      "files": [
+        "tv/iptv4.m3u",
+        "tv/iptv4.txt",
+        "tv/iptv6.m3u",
+        "tv/iptv6.txt"
+      ],
+      "entries": 741
+    },
+    {
+      "name": "best-fan/iptv-sources",
+      "sha": "e10e9aba1c512d9fdf72fe2a1e2daae799ce24bc",
+      "candidate_files": 8,
+      "selected_files": 8,
+      "files": [
+        "cn_all.m3u8",
+        "cn_all_status.m3u8",
+        "cn_cctv.m3u8",
+        "cn_cctv_status.m3u8",
+        "cn_pay.m3u8",
+        "cn_pay_status.m3u8",
+        "cn_province.m3u8",
+        "cn_province_status.m3u8"
+      ],
+      "entries": 1528
+    },
+    {
+      "name": "hujingguang/ChinaIPTV",
+      "sha": "97a09525349ed6c96ccb19d64af4ab5851aa4a31",
+      "candidate_files": 14,
+      "selected_files": 14,
+      "files": [
+        "HongKong.m3u8",
+        "HunanTV1.m3u8",
+        "HunanTV2.m3u8",
+        "HunanTV3_notOK.m3u8",
+        "HunanTV_AutoUpdate.m3u8",
+        "Macao.m3u8",
+        "NorthKorea.m3u8",
+        "Singapore.m3u8",
+        "TaiWan.m3u8",
+        "cnTV1_ALL.m3u8",
+        "cnTV1_GuoJi.m3u8",
+        "cnTV2_GuoNei.m3u8",
+        "cnTV_AutoUpdate.m3u8",
+        "grouped.m3u8"
+      ],
+      "entries": 582
+    },
+    {
+      "name": "kimwang1978/collect-txt",
+      "sha": "4b11303d747a7255cf65096b8e636506602e377d",
+      "candidate_files": 1,
+      "selected_files": 1,
+      "files": [
+        "bbxx365_lite.m3u"
+      ],
+      "entries": 7527
+    }
+  ],
+  "raw_entries": 79510,
+  "unique_urls": 20000,
+  "all_channels": 14342,
+  "channels": 14342,
+  "changed_repos": [
+    "CCSH/IPTV",
+    "Metruee/IPTV4self",
+    "vbskycn/iptv",
+    "best-fan/iptv-sources",
+    "hujingguang/ChinaIPTV",
+    "kimwang1978/collect-txt"
+  ],
+  "added_channels": 14342,
+  "removed_channels": 0
+}
