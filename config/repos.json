@@ -46,9 +46,9 @@
       "branch": "main",
       "enabled": true,
       "priority": 85,
-      "max_file_age_days": 7,
+      "max_file_age_days": 0,
       "include": ["\\.m3u8?$"],
-      "exclude": ["xxx", "otherCountry", "USA", "Russia", "UK", "Japan", "Global", "southKorea"]
+      "exclude": ["otherCountry", "USA", "Russia", "UK", "Japan", "Global", "southKorea"]
     },
     {
       "name": "kimwang1978/collect-txt",
