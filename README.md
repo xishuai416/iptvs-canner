@@ -62,7 +62,7 @@ http://<Docker主机IP>:8080/...   # 也可直接把 ./output/live.m3u 挂到任
 | `probe_bytes` | 16384 | 探测读取字节数 |
 | `max_urls` | 20000 | 最多测速的 URL 数 |
 | `epg_url` | CCSH e.xml.gz | 写入 M3U 头部的 EPG 地址 |
-| `exclude_url_patterns` | `\.mp4($|\?)`, `bdstatic\.com/mda-` | URL 正则黑名单（作用于两份输出）。上游列表里的 `.mp4` 多为春晚/电影等点播轮播伪直播，默认排除；`.php`（如 `playlist.php?id=...`、`videojs.php?id=...`）是返回 m3u8 的直播代理接口，默认保留。若想连 `.php` 也去掉，追加 `"\\.php($|\\?)"` 即可 |
+| `exclude_url_patterns` | `\.mp4($|\?)`, `bdstatic\.com/mda-`, `live\.ottiptv\.cc/`, `live\.metshop\.top/(huya\|yy)/` | URL 正则黑名单（作用于两份输出）。`.mp4` 和 `live.ottiptv.cc/yy|huya`、`live.metshop.top/huya|yy` 都是点播/直播平台轮播的「伪直播」频道，默认排除；`.php`（如 `playlist.php?id=...`、`videojs.php?id=...`）是返回 m3u8 的直播代理接口，默认保留。若想连 `.php` 或虎牙/YY 轮播也保留，直接删掉对应正则即可 |
 
 ## 命令行
 
