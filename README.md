@@ -5,7 +5,7 @@
 - `output/live_all.m3u`：**未测速筛选**，保留所有上游去重后的 URL（同频道的多条备用线路也全部保留，全量基准）
 - `output/live.m3u`：**测速筛选后**，每个频道只留一条活着且延迟/速率最优的线路（本地 Docker 带 `-probe` 时生效）
 
-> 注意：GitHub Actions runner 在境外，默认传 `-no-probe`，**不会测速**，因此 runner 产出的 `live.m3u` 与 `live_all.m3u` 内容相同；要得到真正筛活结果，请用本地 Docker（`docker compose up -d`，默认 `-probe`），或在手动触发 workflow 时勾选 `probe`。`report.json` 的 `probe` 字段可确认本轮是否测速，`channels` 与 `all_channels` 的差值即筛掉的数量。
+> 注意：GitHub Actions 与本地 Docker 均默认开启 `-probe` 测速，`live.m3u` 为筛活版，`live_all.m3u` 为未筛选全量版。runner 在境外，筛活结果反映的是 runner 网络；想要最贴近实际观看环境的结果，仍推荐本地 Docker（`docker compose up -d`）。`report.json` 的 `probe` 字段确认本轮是否测速，`channels` 与 `all_channels` 的差值即筛掉的数量。
 
 另附 `live.txt` / `live_all.txt`、`changes.md`、`report.json`，并记录每个仓库的 commit SHA 与频道集合，实现动态增删。
 
@@ -39,7 +39,6 @@ http://<Docker主机IP>:8080/...   # 也可直接把 ./output/live.m3u 挂到任
    - `max_urls`：限制测速 URL 数（如 `100`）
    - `depth`：浅克隆深度（默认 40）
    - `release_tag`：二进制版本（默认 `v1.0.1`）
-   - `probe`：runner 上是否测速（默认关闭，建议留空）
 4. 若修改了 Go 代码并打 tag `v1.0.x`，`release.yml` 会自动交叉编译并上传新二进制到 Release；`merge.yml` 默认下载 `v1.0.1`，可在手动触发时通过 `release_tag` 指定其他版本。
 5. 自动更新频率：每 6 小时（北京 03:17 / 09:17 / 15:17 / 21:17），Pages 订阅：
    ```text

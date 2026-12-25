@@ -23,11 +23,6 @@ on:
         description: 'Max unique URLs to probe (0 = all)'
         required: false
         default: '0'
-      probe:
-        description: 'Enable HTTP speed test on the runner (not recommended)'
-        type: boolean
-        required: false
-        default: false
 
 permissions:
   contents: write
@@ -65,11 +60,8 @@ jobs:
           if [ -n "${{ github.event.inputs.repos || '' }}" ]; then
             ARGS="$ARGS -repos '${{ github.event.inputs.repos }}'"
           fi
-          if [ "${{ github.event.inputs.probe || 'false' }}" = "true" ]; then
-            ARGS="$ARGS -probe"
-          else
-            ARGS="$ARGS -no-probe"
-          fi
+          # Always run latency/speed test; live_all.m3u keeps the unfiltered baseline
+          ARGS="$ARGS -probe"
           eval "/tmp/canner/iptvs-canner-linux-amd64 $ARGS"
 
       - name: Commit outputs and state
