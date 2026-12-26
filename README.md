@@ -50,6 +50,21 @@ http://<Docker主机IP>:8080/...   # 也可直接把 ./output/live.m3u 挂到任
    https://<用户名>.github.io/iptvs-canner/report.json
    ```
 
+## 自动更新国内可达列表（live_cn.m3u）
+
+`live-cn.yml` 每 6 小时（比 `merge.yml` 晚 30 分钟，北京 08:47 / 14:47 / 20:47 / 02:47）从**国内自托管 runner** 下载 Release 预编译二进制，对最新的 `output/live_all.m3u` 执行 `-probe-file` 测速，自动提交 `live_cn.m3u` / `live_cn.txt` / `report_cn.json`。
+
+在你的国内机器/NAS 上注册 runner 并打 `cn` 标签：
+1. GitHub 仓库 → Settings → Actions → Runners → **New self-hosted runner**（Linux，x64 或 ARM64）；
+2. 按页面提示下载并配置，末尾加标签：
+   ```bash
+   ./config.sh --url https://github.com/xishuai416/iptvs-canner --token <TOKEN> --labels cn
+   sudo ./svc.sh install && sudo ./svc.sh start
+   ```
+3. 手动触发 *Update China-Reachable live_cn* 验证；ARM 机器在 Run workflow 时把 `arch` 选 `arm64`。
+
+> 若没有国内自托管 runner，也可用本机 `docker compose up -d` 或手动跑 `-probe-file` 更新，不要把 `live-cn.yml` 改为 `ubuntu-latest`（境外 runner 测出的结果不代表国内可达）。
+
 ## 配置
 
 `config/repos.json`：上游仓库列表，支持 `enabled`、`priority`、`branch`、`max_file_age_days`、`include`/`exclude` 正则。`max_file_age_days` 依据 `git log --since` 筛选近期实际改动过的列表文件，自动排除陈旧静态文件。

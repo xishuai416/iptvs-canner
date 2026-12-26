@@ -1,0 +1,60 @@
+name: Update China-Reachable live_cn
+
+on:
+  schedule:
+    # Runs 30 min after merge.yml, from a self-hosted runner located in China
+    - cron: '47 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: 'Binary architecture of this runner'
+        required: false
+        default: 'amd64'
+        type: choice
+        options: ['amd64', 'arm64']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iptvs-canner-live-cn
+  cancel-in-progress: true
+
+jobs:
+  live-cn:
+    # Register a self-hosted runner on your China machine with label "cn"
+    runs-on: [self-hosted, linux, cn]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download prebuilt binary from Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          ARCH="${{ github.event.inputs.arch || 'amd64' }}"
+          BIN="iptvs-canner-linux-${ARCH}"
+          gh release download v1.1.0 --pattern "$BIN" --dir /tmp/canner
+          chmod +x "/tmp/canner/$BIN"
+          "/tmp/canner/$BIN" -h 2>&1 | head -10 || true
+          echo "BIN=$BIN" >> "$GITHUB_ENV"
+
+      - name: Probe full list from China network
+        shell: bash
+        run: |
+          "/tmp/canner/$BIN" \
+            -probe-file output/live_all.m3u -out output -workers 160
+
+      - name: Commit live_cn outputs
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/live_cn.m3u output/live_cn.txt output/report_cn.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: refresh China-probed live_cn $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
