@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26 13:52:36 +08:00",
+  "generated_at": "2026-12-26 14:12:47 +08:00",
   "probe": true,
   "repos": [
     {
@@ -58,7 +58,7 @@
     },
     {
       "name": "hujingguang/ChinaIPTV",
-      "sha": "240a28415e8de1cf3ada7a7e1dbb8b9e0207b62a",
+      "sha": "ad0ef3cd015a6c72e6a2c6d3f05670d350a8308e",
       "candidate_files": 15,
       "selected_files": 15,
       "files": [
@@ -93,27 +93,30 @@
   ],
   "raw_entries": 28224,
   "unique_urls": 12167,
-  "probed": 3705,
-  "skipped_cached": 8462,
-  "all_channels": 2956,
-  "channels": 1800,
-  "changed_repos": null,
-  "added_channels": 413,
-  "removed_channels": 13121,
+  "probed": 3609,
+  "skipped_cached": 8558,
+  "all_channels": 2957,
+  "channels": 1785,
+  "changed_repos": [
+    "hujingguang/ChinaIPTV"
+  ],
+  "added_channels": 1,
+  "removed_channels": 16,
   "failure_reasons": {
     "audio-only": 17,
-    "empty body": 110,
+    "empty body": 157,
     "http 400": 1,
     "http 401": 6,
-    "http 403": 98,
+    "http 403": 100,
     "http 404": 35,
     "http 410": 1,
     "http 421": 3,
     "http 502": 10,
-    "http 503": 10,
-    "network-error": 1244,
-    "not media": 16,
-    "segment not playable": 258,
+    "http 503": 14,
+    "key-fetch-failed": 6,
+    "network-error": 1256,
+    "not media": 17,
+    "segment not playable": 262,
     "unknown": 16001,
     "variant fetch failed": 36,
     "vod-loop": 1488

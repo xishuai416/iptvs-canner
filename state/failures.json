@@ -46,6 +46,12 @@
     "next_try": "2026-12-26T11:51:47Z",
     "reason": "empty body"
   },
+  "http://0000505.xyz:8888/rtp/239.76.246.101:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://0000505.xyz:8888/rtp/239.76.246.152:1234": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
@@ -64,10 +70,40 @@
     "next_try": "2026-12-26T11:27:04Z",
     "reason": "empty body"
   },
+  "http://0000505.xyz:8888/rtp/239.76.246.156:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.246.157:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://0000505.xyz:8888/rtp/239.76.246.158:1234": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
     "next_try": "2026-12-26T11:27:04Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.246.159:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.246.160:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "fetch: Get \"http://0000505.xyz:8888/rtp/239.76.246.160:1234\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.246.162:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
     "reason": "empty body"
   },
   "http://0000505.xyz:8888/rtp/239.76.246.168:1234": {
@@ -82,6 +118,12 @@
     "next_try": "2026-12-26T11:51:47Z",
     "reason": "empty body"
   },
+  "http://0000505.xyz:8888/rtp/239.76.246.182:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://0000505.xyz:8888/rtp/239.76.246.184:1234": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
@@ -92,6 +134,18 @@
     "fails": 1,
     "last_fail": "2026-12-26T05:51:47Z",
     "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.246.188:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.246.193:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
     "reason": "empty body"
   },
   "http://0000505.xyz:8888/rtp/239.76.246.202:1234": {
@@ -112,10 +166,34 @@
     "next_try": "2026-12-26T11:51:47Z",
     "reason": "empty body"
   },
+  "http://0000505.xyz:8888/rtp/239.76.246.93:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://0000505.xyz:8888/rtp/239.76.246.98:1234": {
     "fails": 1,
     "last_fail": "2026-12-26T05:51:47Z",
     "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.252.115:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.252.189:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.252.190:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
     "reason": "empty body"
   },
   "http://0000505.xyz:8888/rtp/239.76.252.199:9000": {
@@ -123,10 +201,40 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "http://0000505.xyz:8888/rtp/239.76.252.225:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://0000505.xyz:8888/rtp/239.76.252.238:9000": {
     "fails": 1,
     "last_fail": "2026-12-26T05:51:47Z",
     "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.252.251:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.252.252:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.253.101:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.253.151:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
     "reason": "empty body"
   },
   "http://0000505.xyz:8888/rtp/239.76.253.152:9000": {
@@ -151,6 +259,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.253.156:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
   },
   "http://0000505.xyz:8888/rtp/239.76.253.158:9000": {
     "fails": 1,
@@ -198,10 +312,22 @@
     "next_try": "2026-12-26T11:27:04Z",
     "reason": "empty body"
   },
+  "http://0000505.xyz:8888/rtp/239.76.253.188:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://0000505.xyz:8888/rtp/239.76.253.193:9000": {
     "fails": 1,
     "last_fail": "2026-12-26T04:53:03Z",
     "next_try": "2026-12-26T10:53:03Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.253.202:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
     "reason": "empty body"
   },
   "http://0000505.xyz:8888/rtp/239.76.253.230:9000": {
@@ -216,10 +342,22 @@
     "next_try": "2026-12-26T11:51:47Z",
     "reason": "empty body"
   },
+  "http://0000505.xyz:8888/rtp/239.76.253.93:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://0000505.xyz:8888/rtp/239.76.253.98:9000": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
     "next_try": "2026-12-26T11:27:04Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.254.214:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
     "reason": "empty body"
   },
   "http://0000505.xyz:8888/rtp/239.76.254.215:9000": {
@@ -1452,6 +1590,12 @@
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
+  },
+  "http://106.59.3.189:55555/rtp/239.200.200.202:8784": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
   },
   "http://107.150.52.50:82/live/cctv4k.m3u8": {
     "fails": 2,
@@ -4871,6 +5015,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "http://116.77.33.98:44330/tsfile/live/0006_1.m3u8?key=txiptv\u0026playlive=0\u0026authid=0": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "fetch: Get \"http://116.77.33.98:44330/tsfile/live/0006_1.m3u8?key=txiptv\u0026playlive=0\u0026authid=0\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "http://116.77.33.98:44330/tsfile/live/0009_1.m3u8?key=txiptv\u0026playlive=0\u0026authid=0": {
     "fails": 1,
@@ -21782,6 +21932,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "http://183.184.44.3:8001/rtp/226.0.2.194:9464": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://183.196.25.171:808/hls/1/index.m3u8": {
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -21973,6 +22129,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "http://183.62.8.58:50085/tsfile/live/1002_1.m3u8?key=txiptv\u0026playlive=1\u0026authid=0": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "segment not playable"
   },
   "http://183.62.8.58:50085/tsfile/live/1003_1.m3u8?key=txiptv\u0026playlive=1\u0026authid=0": {
     "fails": 1,
@@ -34398,6 +34560,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "http://74.91.26.218:82/live/cctv12hd.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "segment not playable"
+  },
   "http://74.91.26.218:82/live/cctv13hd.m3u8": {
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -34704,6 +34872,12 @@
     "last_fail": "2026-12-26T04:53:03Z",
     "next_try": "2026-12-26T10:53:03Z",
     "reason": "fetch: Get \"http://8.138.7.223/so/tool/live/20261103204729_00005.m3u8\": EOF"
+  },
+  "http://8.138.7.223/so/tool/live/20261103204729_00006.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "segment not playable"
   },
   "http://8.138.7.223/so/tool/live/20261103204729_00008.m3u8": {
     "fails": 1,
@@ -35694,6 +35868,12 @@
     "next_try": "2026-12-26T10:53:03Z",
     "reason": "fetch: Get \"http://8.138.7.223/tv/dl/jstv.php?id=wxjy\": EOF"
   },
+  "http://8.138.7.223/tv/dl/jstv.php?id=xz1": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "fetch: Get \"http://8.138.7.223/add.mp4\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://8.138.7.223/tv/dl/jstv.php?id=xzpz": {
     "fails": 1,
     "last_fail": "2026-12-26T04:53:03Z",
@@ -36625,6 +36805,12 @@
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
+  },
+  "http://a1live.livecdn.yicai.com/live/radio_tv.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "fetch: Get \"http://a1live.livecdn.yicai.com/live/radio_tv.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "http://ah2.sohu.blog:8000/hls/26/index.m3u8": {
     "fails": 2,
@@ -41127,6 +41313,12 @@
     "next_try": "2026-12-26T10:53:03Z",
     "reason": "fetch: Get \"http://gmxw.7766.org:808/hls/132/index.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
+  "http://gmxw.7766.org:808/hls/45/index.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "fetch: Get \"http://gmxw.7766.org:808/hls/45/index.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://gmxw.7766.org:808/hls/96/index.m3u8": {
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -43284,6 +43476,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "http://home.pinkfloyd.cn:5000/rtp/238.1.78.119:6824": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://home.pinkfloyd.cn:5000/rtp/238.1.78.129:6904": {
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -43298,6 +43496,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
     "next_try": "2026-12-26T11:27:04Z",
+    "reason": "empty body"
+  },
+  "http://home.pinkfloyd.cn:5000/rtp/238.1.78.190:7392": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
     "reason": "empty body"
   },
   "http://home.scanflove.com:7788/rtp/235.254.196.199:7980$%E9%87%8D%E5%BA%86%E7%94%B5%E4%BF%A1": {
@@ -43785,6 +43989,18 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "http://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e\u0026amp;fbl=": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "fetch: Get \"http://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e\u0026amp;fbl=\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "fetch: Get \"http://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865\u0026amp;fbl=": {
     "fails": 1,
     "last_fail": "2026-12-26T04:53:03Z",
@@ -43796,6 +44012,12 @@
     "last_fail": "2026-12-26T04:53:03Z",
     "next_try": "2026-12-26T10:53:03Z",
     "reason": "fetch: Get \"http://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865\u0026fbl=\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "fetch: Get \"http://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "http://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887\u0026fbl=": {
     "fails": 1,
@@ -45758,10 +45980,28 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "http://joyznm.i234.me:20000/rtp/239.3.1.123:8164": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://joyznm.i234.me:20000/rtp/239.3.1.130:8004": {
     "fails": 1,
     "last_fail": "2026-12-26T04:53:03Z",
     "next_try": "2026-12-26T10:53:03Z",
+    "reason": "empty body"
+  },
+  "http://joyznm.i234.me:20000/rtp/239.3.1.134:8020": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://joyznm.i234.me:20000/rtp/239.3.1.136:8032": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
     "reason": "empty body"
   },
   "http://joyznm.i234.me:20000/rtp/239.3.1.137:8036": {
@@ -45770,10 +46010,58 @@
     "next_try": "2026-12-26T10:53:03Z",
     "reason": "empty body"
   },
+  "http://joyznm.i234.me:20000/rtp/239.3.1.138:8044": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://joyznm.i234.me:20000/rtp/239.3.1.142:8048": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://joyznm.i234.me:20000/rtp/239.3.1.148:8072": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://joyznm.i234.me:20000/rtp/239.3.1.151:8144": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://joyznm.i234.me:20000/rtp/239.3.1.172:8001": {
     "fails": 1,
     "last_fail": "2026-12-26T04:53:03Z",
     "next_try": "2026-12-26T10:53:03Z",
+    "reason": "empty body"
+  },
+  "http://joyznm.i234.me:20000/rtp/239.3.1.173:8001": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://joyznm.i234.me:20000/rtp/239.3.1.45:8304": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://joyznm.i234.me:20000/rtp/239.3.1.50:8184": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://joyznm.i234.me:20000/rtp/239.3.1.63:8116": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
     "reason": "empty body"
   },
   "http://jsmov2.a.yximgs.com/bs3/video-hls/5216294367991385255_hlsb.m3u8": {
@@ -56478,6 +56766,12 @@
     "next_try": "2026-12-26T11:27:04Z",
     "reason": "not media"
   },
+  "http://p2.ioioz.com/videojs.php?id=https://sjlivecdn9.cbg.cn/202612261407/app_2/_definst_/ls_2.stream/chunklist.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "not media"
+  },
   "http://p2.vzan.com/527645544/149039617847513156/live.m3u8": {
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -60554,6 +60848,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "http://vpn.famcloud.top:9878/rtp/239.3.1.65:8132": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://vpn.jk960.cn:8686/rtp/239.253.43.72:5146": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
@@ -60884,6 +61184,18 @@
     "next_try": "2026-12-26T11:27:04Z",
     "reason": "vod-loop"
   },
+  "http://www.huijie5421.cn:8800/rtp/239.49.0.126:8000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.0.127:8000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://www.huijie5421.cn:8800/rtp/239.49.8.109:8000": {
     "fails": 1,
     "last_fail": "2026-12-26T04:53:03Z",
@@ -60902,6 +61214,12 @@
     "next_try": "2026-12-26T11:51:47Z",
     "reason": "empty body"
   },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.111:8000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://www.huijie5421.cn:8800/rtp/239.49.8.114:8000": {
     "fails": 1,
     "last_fail": "2026-12-26T05:51:47Z",
@@ -60912,6 +61230,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T05:51:47Z",
     "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.12:9418": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
     "reason": "empty body"
   },
   "http://www.huijie5421.cn:8800/rtp/239.49.8.13:9422": {
@@ -60930,6 +61254,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T05:51:47Z",
     "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.18:9610": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
     "reason": "empty body"
   },
   "http://www.huijie5421.cn:8800/rtp/239.49.8.19:9614": {
@@ -60968,6 +61298,24 @@
     "next_try": "2026-12-26T11:51:47Z",
     "reason": "empty body"
   },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.52:9810": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.53:9814": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.54:9818": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "fetch: Get \"http://www.huijie5421.cn:8800/rtp/239.49.8.54:9818\": EOF"
+  },
   "http://www.huijie5421.cn:8800/rtp/239.49.8.55:9822": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
@@ -60980,6 +61328,12 @@
     "next_try": "2026-12-26T11:51:47Z",
     "reason": "empty body"
   },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.75:8000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "empty body"
+  },
   "http://www.huijie5421.cn:8800/rtp/239.49.8.76:8000": {
     "fails": 1,
     "last_fail": "2026-12-26T05:51:47Z",
@@ -60990,6 +61344,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T05:51:47Z",
     "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.83:8000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
     "reason": "empty body"
   },
   "http://www.huijie5421.cn:8800/rtp/239.49.8.8:9632": {
@@ -61780,6 +62140,18 @@
     "next_try": "2026-12-26T11:51:47Z",
     "reason": "http 503"
   },
+  "http://www.wjyu.top:4022/rtp/233.18.204.67:5140": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "http 503"
+  },
+  "http://www.wjyu.top:4022/rtp/233.18.204.68:5140": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "http 503"
+  },
   "http://www.wjyu.top:4022/rtp/233.18.204.69:5140": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
@@ -61836,6 +62208,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "http://www.wjyu.top:4022/rtp/233.18.204.84:5140": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "http 503"
+  },
   "http://www.wjyu.top:4022/rtp/233.18.204.85:5140": {
     "fails": 1,
     "last_fail": "2026-12-26T04:53:03Z",
@@ -61846,6 +62224,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "http://www.wjyu.top:4022/rtp/233.18.204.87:5140": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "http 503"
   },
   "http://www.wjyu.top:4022/rtp/233.18.204.88:5140": {
     "fails": 1,
@@ -69029,6 +69413,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "https://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "fetch: Get \"https://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "https://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865": {
     "fails": 1,
     "last_fail": "2026-12-26T04:53:03Z",
@@ -75063,6 +75453,12 @@
     "next_try": "2026-12-26T11:27:04Z",
     "reason": "vod-loop"
   },
+  "https://lbds.us.ci/29465849": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "fetch: Get \"http://al.flv.huya.com/src/1239543150205-1239543150205-11134998882939830272-2479086423866-10057-A-0-1.flv?wsSecret=628e9ce487714e44e48724949bc1646b\u0026wsTime=6b2faf32\u0026ctype=huya_adr\u0026seqid=1241341415759\u0026uid=1239543150205\u0026fs=bgct\u0026ver=1\u0026t=102\": EOF"
+  },
   "https://lcp.fr/le-live-lcp-tnt-5433": {
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -76349,6 +76745,12 @@
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
+  },
+  "https://live.wjyanghu.com/live/CH2.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "fetch: Get \"https://live.wjyanghu.com/live/CH2.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "https://live.ximalaya.com/radio-first-page-app/live/1908/64.m3u8?transcode=ts": {
     "fails": 1,
@@ -77740,6 +78142,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "https://orf3.mdn.ors.at/orf/orf3/qxa/manifest.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "segment not playable"
+  },
   "https://other.ottiptv.cc/wxty.m3u8": {
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -77766,6 +78174,18 @@
     "last_fail": "2026-12-26T05:27:04Z",
     "next_try": "2026-12-26T11:27:04Z",
     "reason": "not media"
+  },
+  "https://ovp-live.akamaized.net/ac115_live/canale1.smil/playlist.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "key-fetch-failed"
+  },
+  "https://ovp-live.akamaized.net/ac115_live/canale3.smil/playlist.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "key-fetch-failed"
   },
   "https://p-tr1.planetcast.in/B4U_Bhojpuri/master.m3u8": {
     "fails": 1,
@@ -80464,6 +80884,30 @@
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
+  },
+  "https://sktv.mxnticek.eu/new/stream.php?ch=Nova%20TN%20Live": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "key-fetch-failed"
+  },
+  "https://sktv.mxnticek.eu/new/stream.php?ch=NovaFun": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "key-fetch-failed"
+  },
+  "https://sktv.mxnticek.eu/new/stream.php?ch=NovaGold": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "key-fetch-failed"
+  },
+  "https://sktv.mxnticek.eu/new/stream.php?ch=NovaLady": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "key-fetch-failed"
   },
   "https://sktv.mxnticek.eu/new/stream.php?ch=PrimaKrimi": {
     "fails": 1,
@@ -96423,6 +96867,12 @@
     "next_try": "2026-12-26T10:53:03Z",
     "reason": "segment not playable"
   },
+  "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "http 403"
+  },
   "https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
@@ -99826,6 +100276,12 @@
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
+  },
+  "https://yg.ygbox.de5.net/huya.php?id=11279251": {
+    "fails": 1,
+    "last_fail": "2026-12-26T06:12:07Z",
+    "next_try": "2026-12-26T12:12:07Z",
+    "reason": "http 403"
   },
   "https://yg.ygbox.de5.net/huya.php?id=11342412": {
     "fails": 1,
