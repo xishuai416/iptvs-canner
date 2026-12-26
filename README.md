@@ -5,7 +5,7 @@
 - `output/live_all.m3u`：**未测速筛选**，保留所有上游去重后的 URL（同频道的多条备用线路也全部保留，全量基准）
 - `output/live.m3u`：**测速筛选后**，每个频道只留一条活着且延迟/速率最优的线路（本地 Docker 带 `-probe` 时生效）
 
-> 测速校验采用「真实可播」标准：对 HLS 会依次尝试多个子清单与媒体分片并校验 TS/MP4/FLV/AAC 魔数；对裸流不再仅凭 `Content-Type` 放行，且会排除 `SAMPLE-AES` DRM 流。同时过滤 `#EXT-X-ENDLIST` / `VOD` 短循环列表（图片台、音乐轮播、无信号占位）和纯音频 `CODECS`（无视频的电台/音乐流），并支持 `exclude_name_patterns` 按频道名过滤。
+> 测速校验采用「真实可播」标准：对 HLS 会依次尝试多个子清单与媒体分片并校验 TS/MP4/FLV/AAC 魔数，校验 AES-128 密钥可取，排除 `SAMPLE-AES` DRM、AV1/VP9 编码、`#EXT-X-ENDLIST` / `VOD` 短循环列表（图片台、音乐轮播、无信号占位）和纯音频 `CODECS`（无视频的电台/音乐流）。`ffprobe: true` 时还会用 ffprobe 实际解码首帧，确认存在受支持视频轨（h264/hevc/mpeg2/mpeg4 且 ≥320×180）；未安装 ffprobe 的环境会自动跳过该项。
 
 > 注意：GitHub Actions 与本地 Docker 均默认开启 `-probe` 测速，`live.m3u` 为筛活版，`live_all.m3u` 为未筛选全量版。runner 在境外，筛活结果反映的是 runner 网络；想要最贴近实际观看环境的结果，仍推荐本地 Docker（`docker compose up -d`）。`report.json` 的 `probe` 字段确认本轮是否测速，`channels` 与 `all_channels` 的差值即筛掉的数量。
 

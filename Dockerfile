@@ -4,7 +4,7 @@ COPY go.mod main.go ./
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/iptvs-canner .
 
 FROM alpine:3.19
-RUN apk add --no-cache git ca-certificates tzdata
+RUN apk add --no-cache git ca-certificates tzdata ffmpeg
 COPY --from=builder /out/iptvs-canner /usr/local/bin/iptvs-canner
 WORKDIR /app
 VOLUME ["/app/config", "/app/output", "/app/state", "/app/.cache"]

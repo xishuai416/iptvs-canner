@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -47,6 +48,8 @@ type Settings struct {
 	ExcludeURLPatterns   []string `json:"exclude_url_patterns"`
 	ExcludeGroupPatterns []string `json:"exclude_group_patterns"`
 	ExcludeNamePatterns  []string `json:"exclude_name_patterns"`
+	FFProbe              bool     `json:"ffprobe"`
+	StrictCodecs         bool     `json:"strict_codecs"`
 }
 
 type Entry struct {
@@ -108,6 +111,8 @@ type Report struct {
 	RemovedChannels int            `json:"removed_channels"`
 	FailureReasons  map[string]int `json:"failure_reasons,omitempty"`
 }
+
+var strictCodecs = true
 
 var (
 	attrRe      = regexp.MustCompile(`([\w-]+)="([^"]*)"`)
@@ -401,6 +406,7 @@ var (
 	bandwidthRe = regexp.MustCompile(`BANDWIDTH=(\d+)`)
 	mapURIRe    = regexp.MustCompile(`#EXT-X-MAP:URI="([^"]+)"`)
 	keyMethodRe = regexp.MustCompile(`#EXT-X-KEY:.*METHOD=([^,\s]+)`)
+	keyURIRe    = regexp.MustCompile(`#EXT-X-KEY:.*URI="([^"]+)"`)
 	codecsRe    = regexp.MustCompile(`CODECS="([^"]+)"`)
 )
 
@@ -473,6 +479,54 @@ func isDRM(playlist string) bool {
 	return len(m) > 1 && strings.Contains(strings.ToUpper(m[1]), "SAMPLE-AES")
 }
 
+type ffprobeStream struct {
+	CodecType string `json:"codec_type"`
+	CodecName string `json:"codec_name"`
+	Profile   string `json:"profile"`
+	Width     int    `json:"width"`
+	Height    int    `json:"height"`
+}
+
+type ffprobeOut struct {
+	Streams []ffprobeStream `json:"streams"`
+}
+
+// ffprobeCheck verifies the stream actually decodes to a supported video track.
+func ffprobeCheck(raw string, timeoutSec int) (bool, string) {
+	if _, err := exec.LookPath("ffprobe"); err != nil {
+		return true, "ffprobe-missing"
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(timeoutSec)*time.Second)
+	defer cancel()
+	us := strconv.Itoa(timeoutSec * 1000000)
+	cmd := exec.CommandContext(ctx, "ffprobe", "-v", "error", "-rw_timeout", us,
+		"-show_entries", "stream=codec_type,codec_name,profile,width,height",
+		"-of", "json", raw)
+	out, err := cmd.Output()
+	if err != nil {
+		return false, "ffprobe-failed"
+	}
+	var parsed ffprobeOut
+	if err := json.Unmarshal(out, &parsed); err != nil {
+		return false, "ffprobe-parse"
+	}
+	for _, s := range parsed.Streams {
+		if s.CodecType != "video" {
+			continue
+		}
+		switch s.CodecName {
+		case "h264", "hevc", "mpeg2video", "mpeg4", "h263", "theora", "vp8":
+		default:
+			return false, "unsupported-codec:" + s.CodecName
+		}
+		if s.Width < 320 || s.Height < 180 {
+			return false, "low-resolution"
+		}
+		return true, "ffprobe-ok"
+	}
+	return false, "no-video-stream"
+}
+
 func segmentURIs(playlist string) []string {
 	var out []string
 	if m := mapURIRe.FindStringSubmatch(playlist); len(m) > 1 {
@@ -530,8 +584,18 @@ func probeURL(raw string, client *http.Client, probeBytes int) (bool, int, float
 			}
 			var vs []variant
 			audioOnly := true
+			videoVariants := 0
 			for i, line := range lines {
 				if strings.HasPrefix(line, "#EXT-X-STREAM-INF") && i+1 < len(lines) {
+					if strictCodecs {
+						if m := codecsRe.FindStringSubmatch(line); len(m) > 1 {
+							c := strings.ToLower(m[1])
+							if strings.Contains(c, "av01") || strings.Contains(c, "vp09") {
+								continue // AV1/VP9 often unsupported by TV boxes
+							}
+						}
+					}
+					videoVariants++
 					bw := 0
 					if m := bandwidthRe.FindStringSubmatch(line); len(m) > 1 {
 						bw, _ = strconv.Atoi(m[1])
@@ -541,6 +605,9 @@ func probeURL(raw string, client *http.Client, probeBytes int) (bool, int, float
 					}
 					vs = append(vs, variant{bw, strings.TrimSpace(lines[i+1])})
 				}
+			}
+			if len(vs) == 0 && videoVariants == 0 {
+				return false, latency, speed, "unsupported-codec"
 			}
 			if len(vs) == 0 {
 				return false, latency, speed, "master without variant"
@@ -570,6 +637,14 @@ func probeURL(raw string, client *http.Client, probeBytes int) (bool, int, float
 			}
 			if strings.Contains(item.text, "#EXT-X-ENDLIST") || strings.Contains(item.text, "#EXT-X-PLAYLIST-TYPE:VOD") {
 				return false, latency, speed, "vod-loop"
+			}
+			if km := keyMethodRe.FindStringSubmatch(item.text); len(km) > 1 && strings.EqualFold(km[1], "AES-128") {
+				if ku := keyURIRe.FindStringSubmatch(item.text); len(ku) > 1 {
+					kbody, kstatus, _, _, kerr := fetchSmall(urllibJoin(item.base, ku[1]), client, 64, false)
+					if kerr != nil || kstatus >= 400 || len(kbody) < 16 {
+						return false, latency, speed, "key-fetch-failed"
+					}
+				}
 			}
 			segs := segmentURIs(item.text)
 			if len(segs) == 0 {
@@ -715,6 +790,11 @@ func runProbeFile(path string, settings Settings, outDir string) error {
 				func() {
 					defer func() { _ = recover() }()
 					ok, latency, speed, _ := probeURL(e.URL, client, settings.ProbeBytes)
+					if ok && settings.FFProbe {
+						if ffOK, _ := ffprobeCheck(e.URL, settings.ProbeTimeout); !ffOK {
+							ok = false
+						}
+					}
 					if ok {
 						e.Latency = latency
 						e.Speed = speed
@@ -788,8 +868,9 @@ func main() {
 	if err := readJSON(filepath.Join(*configDir, "repos.json"), &rf); err != nil {
 		log.Fatalf("read repos.json: %v", err)
 	}
-	settings := Settings{Depth: 40, Workers: 64, Probe: false, ProbeTimeout: 5, ProbeBytes: 16384, MaxURLs: 20000}
+	settings := Settings{Depth: 40, Workers: 64, Probe: false, ProbeTimeout: 5, ProbeBytes: 16384, MaxURLs: 20000, StrictCodecs: true}
 	_ = readJSON(filepath.Join(*configDir, "settings.json"), &settings)
+	strictCodecs = settings.StrictCodecs
 	if *depth > 0 {
 		settings.Depth = *depth
 	}
@@ -816,6 +897,10 @@ func main() {
 		}
 		ok, latency, speed, reason := probeURL(*checkURL, client, settings.ProbeBytes)
 		fmt.Printf("Probe: ok=%v latency=%dms speed=%.1fKB/s reason=%s\n", ok, latency, speed, reason)
+		if ok && settings.FFProbe {
+			ffOK, ffReason := ffprobeCheck(*checkURL, settings.ProbeTimeout)
+			fmt.Printf("FFProbe: ok=%v reason=%s\n", ffOK, ffReason)
+		}
 		return
 	}
 
@@ -983,6 +1068,11 @@ func main() {
 								}
 							}()
 							ok, latency, speed, reason := probeURL(e.URL, client, settings.ProbeBytes)
+							if ok && settings.FFProbe {
+								if ffOK, ffReason := ffprobeCheck(e.URL, settings.ProbeTimeout); !ffOK {
+									ok, reason = false, ffReason
+								}
+							}
 							k := urlKey(e.URL)
 							mu.Lock()
 							if ok {
