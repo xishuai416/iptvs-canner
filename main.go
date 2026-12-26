@@ -89,21 +89,23 @@ type FailRec struct {
 	Fails    int    `json:"fails"`
 	LastFail string `json:"last_fail"`
 	NextTry  string `json:"next_try"`
+	Reason   string `json:"reason,omitempty"`
 }
 
 type Report struct {
-	GeneratedAt     string       `json:"generated_at"`
-	Probe           bool         `json:"probe"`
-	Repos           []RepoResult `json:"repos"`
-	RawEntries      int          `json:"raw_entries"`
-	UniqueURLs      int          `json:"unique_urls"`
-	Probed          int          `json:"probed"`
-	SkippedCached   int          `json:"skipped_cached"`
-	AllChannels     int          `json:"all_channels"`
-	Channels        int          `json:"channels"`
-	ChangedRepos    []string     `json:"changed_repos"`
-	AddedChannels   int          `json:"added_channels"`
-	RemovedChannels int          `json:"removed_channels"`
+	GeneratedAt     string         `json:"generated_at"`
+	Probe           bool           `json:"probe"`
+	Repos           []RepoResult   `json:"repos"`
+	RawEntries      int            `json:"raw_entries"`
+	UniqueURLs      int            `json:"unique_urls"`
+	Probed          int            `json:"probed"`
+	SkippedCached   int            `json:"skipped_cached"`
+	AllChannels     int            `json:"all_channels"`
+	Channels        int            `json:"channels"`
+	ChangedRepos    []string       `json:"changed_repos"`
+	AddedChannels   int            `json:"added_channels"`
+	RemovedChannels int            `json:"removed_channels"`
+	FailureReasons  map[string]int `json:"failure_reasons,omitempty"`
 }
 
 var (
@@ -400,13 +402,16 @@ var (
 	keyMethodRe = regexp.MustCompile(`#EXT-X-KEY:.*METHOD=([^,\s]+)`)
 )
 
-func fetchSmall(raw string, client *http.Client, limit int) ([]byte, int, string, time.Duration, error) {
+func fetchSmall(raw string, client *http.Client, limit int, withRange bool) ([]byte, int, string, time.Duration, error) {
 	req, err := http.NewRequest(http.MethodGet, raw, nil)
 	if err != nil {
 		return nil, 0, "", 0, err
 	}
 	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) IPTV-Canner/1.0")
 	req.Header.Set("Accept", "*/*")
+	if withRange {
+		req.Header.Set("Range", fmt.Sprintf("bytes=0-%d", limit-1))
+	}
 	start := time.Now()
 	resp, err := client.Do(req)
 	if err != nil {
@@ -447,8 +452,36 @@ func isMediaBytes(body []byte, ctype string) bool {
 
 // probeURL validates not just a 200 response, but that a real playable media
 // segment can be fetched. Returns (ok, latency_ms, speed_kbps, reason).
+func isDRM(playlist string) bool {
+	m := keyMethodRe.FindStringSubmatch(playlist)
+	return len(m) > 1 && strings.Contains(strings.ToUpper(m[1]), "SAMPLE-AES")
+}
+
+func segmentURIs(playlist string) []string {
+	var out []string
+	if m := mapURIRe.FindStringSubmatch(playlist); len(m) > 1 {
+		out = append(out, m[1])
+	}
+	for _, line := range strings.Split(playlist, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		if strings.HasPrefix(line, "http://") || strings.HasPrefix(line, "https://") || !strings.Contains(line, ":") {
+			out = append(out, line)
+			if len(out) >= 3 {
+				break
+			}
+		}
+	}
+	return out
+}
+
+// probeURL validates that real playable media can be fetched. It tries all
+// master-playlist variants (highest bandwidth first) and up to 3 segments,
+// plus a Range fallback for raw streams. Returns (ok, latency_ms, speed_kbps, reason).
 func probeURL(raw string, client *http.Client, probeBytes int) (bool, int, float64, string) {
-	body, status, ctype, elapsed, err := fetchSmall(raw, client, probeBytes)
+	body, status, ctype, elapsed, err := fetchSmall(raw, client, probeBytes, false)
 	if err != nil {
 		return false, 0, 0, "fetch: " + err.Error()
 	}
@@ -464,78 +497,78 @@ func probeURL(raw string, client *http.Client, probeBytes int) (bool, int, float
 	text := string(body[:min(len(body), 8192)])
 
 	if bytes.HasPrefix(head, []byte("#EXTM3U")) || bytes.Contains(body[:min(len(body), 2048)], []byte("#EXTINF")) {
-		if keyMethodRe.MatchString(text) {
-			m := keyMethodRe.FindStringSubmatch(text)
-			if strings.Contains(strings.ToUpper(m[1]), "SAMPLE-AES") {
-				return false, latency, speed, "DRM/SAMPLE-AES"
-			}
+		if isDRM(text) {
+			return false, latency, speed, "DRM/SAMPLE-AES"
 		}
-		playlist := text
-		base := raw
-		// HLS master playlist: resolve highest-bandwidth variant first
+		type plItem struct{ text, base string }
+		var playlists []plItem
+		playlists = append(playlists, plItem{text, raw})
+
+		// HLS master playlist: try all variants by descending bandwidth
 		if strings.Contains(text, "#EXT-X-STREAM-INF") {
+			playlists = nil
 			lines := strings.Split(text, "\n")
-			bestBW, bestURI := -1, ""
+			type variant struct {
+				bw  int
+				uri string
+			}
+			var vs []variant
 			for i, line := range lines {
 				if strings.HasPrefix(line, "#EXT-X-STREAM-INF") && i+1 < len(lines) {
 					bw := 0
 					if m := bandwidthRe.FindStringSubmatch(line); len(m) > 1 {
 						bw, _ = strconv.Atoi(m[1])
 					}
-					if bw > bestBW {
-						bestBW = bw
-						bestURI = strings.TrimSpace(lines[i+1])
-					}
+					vs = append(vs, variant{bw, strings.TrimSpace(lines[i+1])})
 				}
 			}
-			if bestURI == "" {
+			if len(vs) == 0 {
 				return false, latency, speed, "master without variant"
 			}
-			variant := urllibJoin(base, bestURI)
-			vbody, vstatus, _, _, verr := fetchSmall(variant, client, probeBytes)
-			if verr != nil || vstatus >= 400 || len(vbody) == 0 {
+			sort.Slice(vs, func(i, j int) bool { return vs[i].bw > vs[j].bw })
+			if len(vs) > 4 {
+				vs = vs[:4] // cap extra requests on huge master playlists
+			}
+			for _, v := range vs {
+				variant := urllibJoin(raw, v.uri)
+				vbody, vstatus, _, _, verr := fetchSmall(variant, client, probeBytes, false)
+				if verr == nil && vstatus < 400 && len(vbody) > 0 {
+					playlists = append(playlists, plItem{string(vbody[:min(len(vbody), 8192)]), variant})
+				}
+			}
+			if len(playlists) == 0 {
 				return false, latency, speed, "variant fetch failed"
 			}
-			playlist = string(vbody[:min(len(vbody), 8192)])
-			base = variant
-			if keyMethodRe.MatchString(playlist) {
-				m := keyMethodRe.FindStringSubmatch(playlist)
-				if strings.Contains(strings.ToUpper(m[1]), "SAMPLE-AES") {
-					return false, latency, speed, "DRM/SAMPLE-AES"
+		}
+
+		for _, item := range playlists {
+			if isDRM(item.text) {
+				continue
+			}
+			segs := segmentURIs(item.text)
+			if len(segs) == 0 {
+				continue
+			}
+			for _, seg := range segs {
+				segURL := urllibJoin(item.base, seg)
+				sbody, sstatus, sctype, _, serr := fetchSmall(segURL, client, 4096, false)
+				if serr == nil && sstatus < 400 && isMediaBytes(sbody, sctype) {
+					return true, latency, speed, "hls-ok"
 				}
 			}
 		}
-		// Prefer EXT-X-MAP init segment if present, otherwise first media segment
-		segURI := ""
-		if m := mapURIRe.FindStringSubmatch(playlist); len(m) > 1 {
-			segURI = m[1]
-		} else {
-			for _, line := range strings.Split(playlist, "\n") {
-				line = strings.TrimSpace(line)
-				if line == "" || strings.HasPrefix(line, "#") {
-					continue
-				}
-				if strings.HasPrefix(line, "http://") || strings.HasPrefix(line, "https://") || !strings.Contains(line, ":") {
-					segURI = line
-					break
-				}
-			}
-		}
-		if segURI == "" {
-			return false, latency, speed, "no media segment"
-		}
-		segURL := urllibJoin(base, segURI)
-		sbody, sstatus, sctype, _, serr := fetchSmall(segURL, client, 4096)
-		if serr != nil || sstatus >= 400 || !isMediaBytes(sbody, sctype) {
-			return false, latency, speed, "segment not playable"
-		}
-		return true, latency, speed, "hls-ok"
+		return false, latency, speed, "segment not playable"
 	}
 
-	if !isMediaBytes(body, ctype) {
-		return false, latency, speed, "not media"
+	if isMediaBytes(body, ctype) {
+		return true, latency, speed, "raw-ok"
 	}
-	return true, latency, speed, "raw-ok"
+	// Some raw TS servers require a Range header
+	rbody, rstatus, rctype, _, rerr := fetchSmall(raw, client, probeBytes, true)
+	if rerr == nil && rstatus < 400 && isMediaBytes(rbody, rctype) {
+		return true, latency, speed, "raw-range-ok"
+	}
+	return false, latency, speed, "not media"
 }
 
 func urllibJoin(base, ref string) string {
@@ -748,7 +781,7 @@ func main() {
 
 	if *checkURL != "" {
 		client := &http.Client{Timeout: time.Duration(settings.ProbeTimeout) * time.Second}
-		body, status, ctype, elapsed, err := fetchSmall(*checkURL, client, settings.ProbeBytes)
+		body, status, ctype, elapsed, err := fetchSmall(*checkURL, client, settings.ProbeBytes, false)
 		fmt.Printf("URL: %s\nHTTP: %d  Content-Type: %s  Time: %v  Err: %v\n", *checkURL, status, ctype, elapsed, err)
 		if len(body) > 0 {
 			preview := string(body[:min(len(body), 400)])
@@ -921,7 +954,7 @@ func main() {
 									mu.Unlock()
 								}
 							}()
-							ok, latency, speed, _ := probeURL(e.URL, client, settings.ProbeBytes)
+							ok, latency, speed, reason := probeURL(e.URL, client, settings.ProbeBytes)
 							k := urlKey(e.URL)
 							mu.Lock()
 							if ok {
@@ -933,6 +966,7 @@ func main() {
 								rec := failures[k]
 								rec.Fails++
 								rec.LastFail = now.Format(time.RFC3339)
+								rec.Reason = reason
 								hours := 6 * (1 << min(rec.Fails-1, 4)) // 6h,12h,24h,48h,96h
 								if hours > 96 {
 									hours = 96
@@ -1040,6 +1074,18 @@ func main() {
 			AllChannels: len(allChannelNames), Channels: len(entries),
 			ChangedRepos: changedRepos, AddedChannels: len(added), RemovedChannels: len(removed),
 		}
+		reasons := map[string]int{}
+		for _, rec := range failures {
+			r := rec.Reason
+			if r == "" {
+				r = "unknown"
+			}
+			if strings.HasPrefix(r, "fetch: ") {
+				r = "network-error"
+			}
+			reasons[r]++
+		}
+		report.FailureReasons = reasons
 		_ = writeJSON(filepath.Join(*outDir, "report.json"), report)
 
 		newState := State{
