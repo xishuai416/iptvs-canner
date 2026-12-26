@@ -1,6 +1,6 @@
 #EXTM3U x-tvg-url="https://raw.githubusercontent.com/CCSH/IPTV/main/e.xml.gz"
 #PLAYLIST: IPTV Canner
-#GENERATED_AT: 2026-12-26 12:55:47 +08:00
+#GENERATED_AT: 2026-12-26 13:29:57 +08:00
 #EXTINF:-1 tvg-id="CCTV11.cn" tvg-name="CCTV-11" tvg-logo="https://i.imgur.com/CjOWx7L.png" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",CCTV-11
 http://183.196.25.171:808/hls/11/index.m3u8
 #EXTINF:-1 tvg-id="CCTV12.cn" tvg-name="CCTV-12" tvg-logo="https://i.imgur.com/3yTuiOM.png" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",CCTV-12
@@ -95,8 +95,6 @@ http://210.210.155.37/dr9445/h/h14/index.m3u8
 http://210.210.155.37/qwr9ew/s/s34/index.m3u8
 #EXTINF:-1 tvg-id="tvNMoviesAsia.hk" tvg-name="tvN Movies Asia" tvg-logo="https://i.imgur.com/c4XvwO2.png" group-title="Movies" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",tvN Movies Asia
 http://210.210.155.37/dr9445/h/h21/index.m3u8
-#EXTINF:-1 tvg-id="CCTV15.cn" tvg-name="CCTV-15" tvg-logo="https://i.imgur.com/CCV0eRG.png" group-title="Music" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",CCTV-15
-http://183.196.25.171:808/hls/15/index.m3u8
 #EXTINF:-1 tvg-id="武搏世界" tvg-name="武搏世界" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%AD%A6%E6%90%8F%E4%B8%96%E7%95%8C.png" group-title="NewTV" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",武搏世界
 http://103.38.82.178:5006/hntv-156
 #EXTINF:-1 tvg-id="武搏世界" tvg-name="武搏世界" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%AD%A6%E6%90%8F%E4%B8%96%E7%95%8C.png" group-title="NewTV" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",武搏世界
@@ -3959,16 +3957,16 @@ http://221.2.36.34:8888/newlive/live/hls/22/live.m3u8
 http://221.2.36.34:8888/newlive/live/hls/48/live.m3u8
 #EXTINF:-1 tvg-id="河北卫视" tvg-name="河北卫视" tvg-logo="https://live.fanmingming.com/tv/河北卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",河北卫视
 http://183.196.25.171:808/hls/16/index.m3u8
-#EXTINF:-1 tvg-id="河南卫视" tvg-name="河南卫视" tvg-logo="https://live.fanmingming.com/tv/河南卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",河南卫视
-http://113.96.132.22/tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=f0565c214da58f3657e48c59dc205bbe&wsTime=1798272393&wsSession=54c82087ab07b4958bd235ec-179825799430908&wsIPSercert=f1ed5e80c31ab65580d88c6bbb451005&wsBindIP=2&wsserid=1168295647433642575
 #EXTINF:-1 tvg-id="河南卫视" tvg-name="河南卫视" tvg-logo="https://live.fanmingming.com/tv/河南卫视.png" group-title="卫视台" x-source="best-fan/iptv-sources" x-latency="0" x-speed="0.0",河南卫视
 http://113.96.132.26/tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=4f0aa6a3fa53383903f32a226cef7da2&wsTime=1798229141&wsSession=b426b3b83725a1a2e94ac75a-179821474220901&wsIPSercert=f1ed5e80c31ab65580d88c6bbb451005&wsBindIP=2&wsserid=1168295647829026346
 #EXTINF:-1 tvg-id="河南卫视" tvg-name="河南卫视" tvg-logo="https://live.fanmingming.com/tv/河南卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",河南卫视
 http://221.2.36.34:8888/newlive/live/hls/33/live.m3u8
+#EXTINF:-1 tvg-id="河南卫视" tvg-name="河南卫视" tvg-logo="https://live.fanmingming.com/tv/河南卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",河南卫视
+http://tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=33a338fbc41f058711970b7b4d6e4662&wsTime=1798276009
 #EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="https://live.fanmingming.com/tv/浙江卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",浙江卫视
 http://hw-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
 #EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="https://live.fanmingming.com/tv/浙江卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",浙江卫视
-http://zwebl02.cztv.com/live/channel01720Pnew.m3u8?auth_key=1798257940-7f046c002ce33592a0f17138975f5ee4-0-71d5a23d56d0dd1194068978c7b37091
+http://zwebl02.cztv.com/live/channel01720Pnew.m3u8?auth_key=1798261557-1bf174651fab45c7d6a6d752a27bd250-0-6ac6da039439707918dc3ff349fd31bb
 #EXTINF:-1 tvg-id="海南卫视" tvg-name="海南卫视" tvg-logo="https://live.fanmingming.com/tv/海南卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",海南卫视
 https://livelyws.chinamcache.com/lyws/zb03.m3u8
 #EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="https://live.fanmingming.com/tv/深圳卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",深圳卫视
@@ -3979,14 +3977,12 @@ http://221.2.36.34:8888/newlive/live/hls/34/live.m3u8
 http://120.196.232.47:8088/rrs03.hw.gmcc.net/PLTV/651/224/3221226662/1.m3u8
 #EXTINF:-1 tvg-id="贵州卫视" tvg-name="贵州卫视" tvg-logo="https://live.fanmingming.com/tv/贵州卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",贵州卫视
 http://221.2.36.34:8888/newlive/live/hls/29/live.m3u8
-#EXTINF:-1 tvg-id="贵州卫视" tvg-name="贵州卫视" tvg-logo="https://live.fanmingming.com/tv/贵州卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",贵州卫视
-https://9bwaz8y2.gzstv.com/live/CH01_lo.m3u8?txSecret=be441e85b542789d2bd01cc67c824e0f&txTime=6B2F3C59
 #EXTINF:-1 tvg-id="辽宁卫视" tvg-name="辽宁卫视" tvg-logo="https://live.fanmingming.com/tv/辽宁卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",辽宁卫视
 http://120.196.232.21:8088/rrs03.hw.gmcc.net/PLTV/651/224/3221226689/1.m3u8
 #EXTINF:-1 tvg-id="重庆卫视" tvg-name="重庆卫视" tvg-logo="https://live.fanmingming.com/tv/重庆卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",重庆卫视
 http://221.2.36.34:8888/newlive/live/hls/31/live.m3u8
 #EXTINF:-1 tvg-id="重庆卫视" tvg-name="重庆卫视" tvg-logo="https://live.fanmingming.com/tv/重庆卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",重庆卫视
-http://p2.ioioz.com/videojs.php?id=https://sjlivecdn9.cbg.cn/202612261205/app_2/_definst_/ls_2.stream/chunklist.m3u8
+http://p2.ioioz.com/videojs.php?id=https://sjlivecdn9.cbg.cn/202612261306/app_2/_definst_/ls_2.stream/chunklist.m3u8
 #EXTINF:-1 tvg-id="陕西卫视" tvg-name="陕西卫视" tvg-logo="https://live.fanmingming.com/tv/陕西卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",陕西卫视
 http://stream.snrtv.com/sxbc-star-bgsuU2.m3u8
 #EXTINF:-1 tvg-id="青海卫视" tvg-name="青海卫视" tvg-logo="https://live.fanmingming.com/tv/青海卫视.png" group-title="卫视台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",青海卫视
@@ -5668,13 +5664,13 @@ http://120.196.232.43:8088/rrs03.hw.gmcc.net/PLTV/651/224/3221226698/1.m3u8
 #EXTINF:-1 tvg-id="湖南卫视快乐垂钓频道" tvg-name="湖南卫视快乐垂钓频道" tvg-logo="http://tv.haoqu99.com/d/file/2015/0417/20150417124203530.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南卫视快乐垂钓频道
 http://phonetx.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPWRiYWFiYmYwMDg4ZDFlOWZmYjJmZmQ0Y2M3YjVjNzY3JmVzPTE3MDE1MDk2MzImdXVpZD0wYTVhOGRhN2I5MzdlNWM5ZjIwZmMyYzNiMTUxYjg3MC02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/KLCDMPP360.m3u8
 #EXTINF:-1 tvg-id="湖南国际频道" tvg-name="湖南国际频道" tvg-logo="http://tv.haoqu99.com/d/file/2016/0614/20160614032623217.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南国际频道
-http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4Mjg2NDUzJnV1aWQ9OWMwNWYwMWQyOTQ2NGQ2MmI3ZjFjNmFjMTMwZGZlZDkmcz0yNjAzZmRiMGU0MmY4ZTA1YTdhMDU0MzBmNzA3MTA3YyZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNGJMPP360.m3u8
+http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4MjkwMDU0JnV1aWQ9Y2Q0MGRhNDA4YTc4NDIyNGI3YjZjMjE1NWJkY2FkOWEmcz01OWYxMWQyNThlNmUzODY5ZGUzMzAwNjJhMjRhYWY3MSZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNGJMPP360.m3u8
 #EXTINF:-1 tvg-id="湖南国际频道" tvg-name="湖南国际频道" tvg-logo="http://tv.haoqu99.com/d/file/2016/0614/20160614032623217.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南国际频道
 http://phonetx.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTczZTAxMWZmOTRkNjUzYWM0NzFkNTAzZTk2NjVmMDNjJmVzPTE3MDE3ODM2NzAmdXVpZD0wZmUzMmQ4Y2NkN2IxYmFmNjUyNGQ2MWFhM2I1MjU3YS02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/HNGJMPP360.m3u8
 #EXTINF:-1 tvg-id="湖南国际频道" tvg-name="湖南国际频道" tvg-logo="http://tv.haoqu99.com/d/file/2016/0614/20160614032623217.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南国际频道
 http://phonews.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPWUyZjcwMTBiOTgyYzg4MDJlM2U1NDIwYjc5MTQ2NzRkJmVzPTE3MDE5NjA1MTYmdXVpZD1kYTVmYTcwMzg3Nzc2NmI2Njk1MDE5OWYyNWU5NzMxNy02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD13c19waG9uZTM,/HNGJMPP360.m3u8
 #EXTINF:-1 tvg-id="湖南娱乐频道" tvg-name="湖南娱乐频道" tvg-logo="http://tv.haoqu99.com/d/file/2015/0417/20150417125630263.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南娱乐频道
-http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODI4NjQyMCZ1dWlkPWVkOWQxZmRmZmY0MTRmZmY4NzRjYjk0NjM5ZDgxYWUwJnM9MThlNjdkMGUxMWU0NDU2YmNmODEwY2MzNTBjMGFiMmQmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/HNYLMPP360.m3u8
+http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODI5MDAyMSZ1dWlkPWFlOGE5MTUxMTg0MzQ0NmY5OTk3ZmI5NWJmNDkyZjk2JnM9OGM4Zjg2MzEwOWFiYWY2ODY3M2MyZjAyYWE0MGU2YzAmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/HNYLMPP360.m3u8
 #EXTINF:-1 tvg-id="湖南娱乐频道" tvg-name="湖南娱乐频道" tvg-logo="http://tv.haoqu99.com/d/file/2015/0417/20150417125630263.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南娱乐频道
 http://phoneqq.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPTQ4MGMxYzE2Njc3MTQyNjVmMjdkMWM2ODdiZjI5ZmUzJmVzPTE3MDE5NDc4MTEmdXVpZD1hY2YyZjkwMzYxMjYyNjc3NDBjZDViZjM3ZDAwMjgyNy02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD1xcV9waG9uZV9saXZl/HNYLMPP360.m3u8
 #EXTINF:-1 tvg-id="湖南娱乐频道" tvg-name="湖南娱乐频道" tvg-logo="http://tv.haoqu99.com/d/file/2015/0417/20150417125630263.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南娱乐频道
@@ -5682,7 +5678,7 @@ http://phonews.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPWFhMjgzODgxMWI0MTI3YmJkYTA0
 #EXTINF:-1 tvg-id="湖南快乐购" tvg-name="湖南快乐购" tvg-logo="http://tv.haoqu99.com/d/file/2015/0417/20150417124304788.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南快乐购
 http://phonews.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPTRmMjU4N2QyNjMwYTU4NTg3MjhmYzAyZDAyZGFkNzNmJmVzPTE3MDE1MjA2MzYmdXVpZD0yNDk5NjgyNzlmOWJhMjljZDI0ZGM5N2ZkNzMzODhlYi02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD13c19waG9uZTM,/KLGMPP360.m3u8
 #EXTINF:-1 tvg-id="湖南爱晚" tvg-name="湖南爱晚" tvg-logo="https://live.fanmingming.com/tv/%E6%B9%96%E5%8D%97%E7%88%B1%E6%99%9A.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南爱晚
-http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODI4NjQwNCZ1dWlkPTcwZDY1NjVlYjBkYTQzODk5ODE5YTgwOTNiODM3Zjg4JnM9OTA2ZDA2NzdjNzY4ZTIxNDk2YjI0OWJjZjE1ZTBlMmEmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/HNGGMPP360.m3u8
+http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODI5MDAwNCZ1dWlkPTM1YjIxYzcxODY5NTQ0ZjZhYTUwYzdkMDdlMTMyMGZhJnM9MDRhOGE5NzY2MDMwYjE3NDhjNzYxZGEwOTMwN2MwOGMmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/HNGGMPP360.m3u8
 #EXTINF:-1 tvg-id="湖南爱晚" tvg-name="湖南爱晚" tvg-logo="https://live.fanmingming.com/tv/%E6%B9%96%E5%8D%97%E7%88%B1%E6%99%9A.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南爱晚
 http://phoneqq.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPWE1YmZhMDBlYjc4Mjc0MDg1NjBkZjdhYTdiODY3MTc2JmVzPTE3MDE3NzEzNjEmdXVpZD01ZDk3ZGIxYjNmN2QxZTY0NjQ1OWIwZjAxZDk0MzNlZS02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD1xcV9waG9uZV9saXZl/HNGGMPP360.m3u8
 #EXTINF:-1 tvg-id="湖南爱晚" tvg-name="湖南爱晚" tvg-logo="https://live.fanmingming.com/tv/%E6%B9%96%E5%8D%97%E7%88%B1%E6%99%9A.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南爱晚
@@ -5690,7 +5686,7 @@ http://phonetx.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPWVh
 #EXTINF:-1 tvg-id="dianshiju.hunan" tvg-name="湖南电视剧" tvg-logo="https://live.fanmingming.com/tv/%E6%B9%96%E5%8D%97%E7%94%B5%E8%A7%86%E5%89%A7.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南电视剧
 http://222.240.82.92:9901/tsfile/live/1002_1.m3u8
 #EXTINF:-1 tvg-id="dianshiju.hunan" tvg-name="湖南电视剧" tvg-logo="https://live.fanmingming.com/tv/%E6%B9%96%E5%8D%97%E7%94%B5%E8%A7%86%E5%89%A7.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南电视剧
-http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9mZiZjZG5leF9pZD1xcV9waG9uZV9saXZlJmVzPTE3OTgyODY0NjEmdXVpZD0xY2RkMGIwOGU0YjU0NzA0YmIwOTViZWEzZDVlYTcyOCZzPTA0NDk3NGYyNzhiZDI2MjAwMjg5ZjJkZWVkYmJmZWE3JnVpZD0mbmR2PWlvcy02LjUuMCZ2PTImYXM9MCZfY2FyQ29kZT0w/HNDSJMPP360.m3u8
+http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9mZiZjZG5leF9pZD1hbF9waG9uZTMmZXM9MTc5ODI5MDA2MiZ1dWlkPWE2Yjc3M2Y2NWQ3ZTQwOTM5YjY3MzhjMzJiNjRmODcyJnM9ODhlYmFmNmYxZGYxODAyN2MxODgzMTBjNDFlMzVlOWEmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/HNDSJMPP360.m3u8
 #EXTINF:-1 tvg-id="dianshiju.hunan" tvg-name="湖南电视剧" tvg-logo="https://live.fanmingming.com/tv/%E6%B9%96%E5%8D%97%E7%94%B5%E8%A7%86%E5%89%A7.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南电视剧
 http://phonetx.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPWY3Zjg5MzNmYmMzZjE2ZGYyMWY1OTFhY2Q2ZWM4MzA3JmVzPTE3MDE5NDI3NDEmdXVpZD02MTYyMjIxZTViYjZiYWMwMWQ2N2VlNWUwYjRiOTUxYy02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/HNDSJMPP360.m3u8
 #EXTINF:-1 tvg-id="湖南电视剧频道" tvg-name="湖南电视剧频道" tvg-logo="http://tv.haoqu99.com/d/file/2014/0722/20140722103559939.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南电视剧频道
@@ -5700,13 +5696,13 @@ http://222.240.82.92:9901/tsfile/live/1000_1.m3u8
 #EXTINF:-1 tvg-id="湖南经视" tvg-name="湖南经视" tvg-logo="http://tv.haoqu99.com/d/file/2015/0417/20150417125310724.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南经视
 http://phonehw.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTY4MmYyNzFmNmU1ODBmNzhmZjQwMzNhODM5NjgwN2JlJmVzPTE3MDE3NzA3MTEmdXVpZD05N2VkZjk5Yjc4ZjE1YzMxZmQ0Y2Y1ZWE1N2Y5MjhlNS02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD1od19waG9uZQ,,/HNJSMPP360.m3u8
 #EXTINF:-1 tvg-id="eco.hunan" tvg-name="湖南经视" tvg-logo="https://live.fanmingming.com/tv/%E6%B9%96%E5%8D%97%E7%BB%8F%E8%A7%86.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南经视
-http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODI4NjQyOCZ1dWlkPWQ1NmViOWE4MDdhOTQ4NDU4ZDQ3ZmZjZGI0OGNhM2E5JnM9MTc2NWJkMjA5NTI5NjUxNmM2NjdlYzUwMjY5ODA4NjUmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/HNJSMPP360.m3u8
+http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODI5MDAyOSZ1dWlkPWVlYTMzMTFiZDVlNzRmOTBhMDFmYTQyMWMyOGU5ZTFhJnM9NDg2ZDlmNzI3ZWM2MDI1MDVjYjI0ZDVkYWY3YjEzMGQmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/HNJSMPP360.m3u8
 #EXTINF:-1 tvg-id="eco.hunan" tvg-name="湖南经视" tvg-logo="https://live.fanmingming.com/tv/%E6%B9%96%E5%8D%97%E7%BB%8F%E8%A7%86.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南经视
 http://phonews.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPWRjOTQ2ZDJjMzRiOTA4M2YxOWZjYTJhNDhiY2MwMDMxJmVzPTE3MDE5NDkzNTMmdXVpZD00MjI1YTVhMTNmYjY5ZTRiYzgxMjMzMDdjMDA0NTE5NC02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD13c19waG9uZTM,/HNJSMPP360.m3u8
 #EXTINF:-1 tvg-id="city.hunan" tvg-name="湖南都市" tvg-logo="https://live.fanmingming.com/tv/%E6%B9%96%E5%8D%97%E9%83%BD%E5%B8%82.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南都市
 http://222.240.82.92:9901/tsfile/live/1001_1.m3u8
 #EXTINF:-1 tvg-id="湖南都市" tvg-name="湖南都市" tvg-logo="https://live.fanmingming.com/tv/%E6%B9%96%E5%8D%97%E9%83%BD%E5%B8%82.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南都市
-http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4Mjg2NDEyJnV1aWQ9YTIyNjM0MzIwMGJlNGZkNjkyMzhmNDM5MzhmYmM3Njcmcz00Zjc2NzIwYTQ5NjU4ZDhlNzZiYTQ5ZmExMjUwNDIxOSZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNDSMPP360.m3u8
+http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4MjkwMDEzJnV1aWQ9OTMxZTY5ZDZmYWVkNDg1Y2FiNTlhOTE5MWRmMzFjODUmcz00MTUxODc4NDMxYzRjYmNkNDk4ZDBhYTJhYjU2ZWI3MCZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNDSMPP360.m3u8
 #EXTINF:-1 tvg-id="湖南都市" tvg-name="湖南都市" tvg-logo="https://live.fanmingming.com/tv/%E6%B9%96%E5%8D%97%E9%83%BD%E5%B8%82.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南都市
 http://phonehw.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPWE3ZjQ5NWVhZTAwZWNmYWE1NzAyYmZiYWQyMTNkOTA1JmVzPTE3MDE5NDI0ODgmdXVpZD0yYmMzY2IxNWZjYTA0MDQzNTkwZWU1ZWM0N2U0NGE4OS02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD1od19waG9uZQ,,/HNDSMPP360.m3u8
 #EXTINF:-1 tvg-id="湖南都市" tvg-name="湖南都市" tvg-logo="https://live.fanmingming.com/tv/%E6%B9%96%E5%8D%97%E9%83%BD%E5%B8%82.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",湖南都市
@@ -5720,13 +5716,13 @@ http://phonews.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTRlOThmNGVkNmRjZTljZDU0NTI5
 #EXTINF:-1 tvg-id="金鹰卡通" tvg-name="金鹰卡通" tvg-logo="https://live.fanmingming.com/tv/%E9%87%91%E9%B9%B0%E5%8D%A1%E9%80%9A.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",金鹰卡通
 http://120.196.232.54:8088/rrs03.hw.gmcc.net/PLTV/651/224/3221226674/1.m3u8
 #EXTINF:-1 tvg-id="金鹰卡通" tvg-name="金鹰卡通" tvg-logo="https://live.fanmingming.com/tv/%E9%87%91%E9%B9%B0%E5%8D%A1%E9%80%9A.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",金鹰卡通
-http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4Mjg2NDQ1JnV1aWQ9OGZiMGZkMjY2MWExNGM1ZDlkYTQ3ODdlM2Q0MGU4N2Emcz0yMGZjMGJlYjFkMzVlZjVmNzhmZGJkYjcxNjBkNjdhNCZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/JYKTMPP360.m3u8
+http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4MjkwMDQ2JnV1aWQ9Njg3Y2M2MTk2ZDBmNDRkNTgzNzg3MWIyMzQxYTlmYjkmcz05MDI3MGZlNDEyMzdmMjM5YjI0NWJmYzJhNTE1NTI2NiZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/JYKTMPP360.m3u8
 #EXTINF:-1 tvg-id="金鹰卡通" tvg-name="金鹰卡通" tvg-logo="https://live.fanmingming.com/tv/%E9%87%91%E9%B9%B0%E5%8D%A1%E9%80%9A.png" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",金鹰卡通
 http://phonetx.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTUyNTM2ZDYwZDZhZDYzMjU0ODE1ZmY0ZTMwMjYwYjFiJmVzPTE3MDE5NDIwMzkmdXVpZD1mZjM5MjAzNWRlZWJjMGYzOTExMWY1NDBhN2NkYThmMy02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/JYKTMPP360.m3u8
 #EXTINF:-1 tvg-id="金鹰卡通" tvg-name="金鹰卡通" tvg-logo="http://tv.haoqu99.com/d/file/2014/0603/20140603063711188.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",金鹰卡通
 http://phonews.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTUxMjAxMjYzNzZmNjU0OThkYjIxOGQ1NTMwZTRiZTFkJmVzPTE3MDE3NjkwNjYmdXVpZD1lNjIwNTI1ZTFiZWM4ZDc3NDQ0MDE4YzljNzZkYzA4OS02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD13c19waG9uZTM,/JYKTMPP360.m3u8
 #EXTINF:-1 tvg-id="金鹰纪实频道" tvg-name="金鹰纪实频道" tvg-logo="http://tv.haoqu99.com/d/file/2015/0417/20150417125839242.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",金鹰纪实频道
-https://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODI4NjQzNyZ1dWlkPTQ2ZTdmMDY5YzA0ZjRhMGQ5NTM2Y2YxMGZiYTNiMDg4JnM9ZThiNGQ3YjMyNjYzYTVlMmM2MTNjMjA5ZjYzMTIxMTYmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/JYJSMPP360.m3u8
+https://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODI5MDAzOCZ1dWlkPWY3YTJjNDhjMTllZjQ4ZTdhYzhkNjMwZTFkNjIzMDljJnM9YmMzMjNmMGM3ZWY0ZmMxODdiOWRkZWVjZmY5NTE1YzgmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/JYJSMPP360.m3u8
 #EXTINF:-1 tvg-id="金鹰纪实频道" tvg-name="金鹰纪实频道" tvg-logo="http://tv.haoqu99.com/d/file/2015/0417/20150417125839242.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",金鹰纪实频道
 https://phoneqq.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPWFlMTMzM2UwMGY3MTAzNjdkZDMzY2QxZGJkYTI3M2MxJmVzPTE3MDE5MzU5NjcmdXVpZD1lMzY0YWY5MjgzODNjYWNiNDBlOGM3MWI0NGMyYWVhMi02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD1xcV9waG9uZV9saXZl/JYJSMPP360.m3u8
 #EXTINF:-1 tvg-id="金鹰纪实频道" tvg-name="金鹰纪实频道" tvg-logo="http://tv.haoqu99.com/d/file/2015/0417/20150417125839242.jpg" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",金鹰纪实频道
@@ -5736,7 +5732,7 @@ http://phonetx.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTMwMzk3YmIyMTFiYjU2ZjliMmU5
 #EXTINF:-1 tvg-id="长沙政法频道" tvg-name="长沙政法频道" tvg-logo="http://tv.haoqu99.com/d/file/2021/0215/small161fe01da3da239b7e386483335b398e.gif" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",长沙政法频道
 http://phonetx.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPTNiNmVhYThjZWEzZmM3NTBmNGRlY2M2YmI2YWViYjdhJmVzPTE3MDE1Mjk5MDEmdXVpZD1hMDkwMTcwNmE5YmY0YTdkMmUwMzg2NGMxYzQzY2M3ZC02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/CSZFMPP360.m3u8
 #EXTINF:-1 tvg-id="长沙新闻频道" tvg-name="长沙新闻频道" tvg-logo="http://tv.haoqu99.com/d/file/2021/0215/small7ff3d34c5627b5c263817abeff70e23d.gif" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",长沙新闻频道
-http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4Mjg2NDY5JnV1aWQ9YjBiMWZmZjY5YWEwNGQ0ZjgwODYzYThiNjE5NzQzNWMmcz1iMzAzYTgyMTI2ZTliODNiYmEwMjhhYWY3MTkyNzU2NCZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/CSXWMPP360.m3u8
+http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4MjkwMDcwJnV1aWQ9ZDQzY2MwZWIwZTVlNGY1Zjk4YWRjODJiZWM3M2IwNzQmcz00MWRiYWM5MTVjZjg3YWU1YmYyZjU2MjNlNDhkMWRmNyZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/CSXWMPP360.m3u8
 #EXTINF:-1 tvg-id="长沙新闻频道" tvg-name="长沙新闻频道" tvg-logo="http://tv.haoqu99.com/d/file/2021/0215/small7ff3d34c5627b5c263817abeff70e23d.gif" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",长沙新闻频道
 http://phoneqq.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTk0NWE4MmNkNmE4MTNhNjA5MjQ0YjJjZmUxZDg3NjdmJmVzPTE3MDE5MzY3NjYmdXVpZD0xZTg1NDI0Njg0YzZiMTMzY2Y0ZmNhMDY1MjI4ZTVlNi02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD1xcV9waG9uZV9saXZl/CSXWMPP360.m3u8
 #EXTINF:-1 tvg-id="长沙新闻频道" tvg-name="长沙新闻频道" tvg-logo="http://tv.haoqu99.com/d/file/2021/0215/small7ff3d34c5627b5c263817abeff70e23d.gif" group-title="湖南台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",长沙新闻频道
@@ -12235,8 +12231,6 @@ http://8.138.7.223/tv/api.php?id=cctv5
 http://8.138.7.223/tv/cctv.php?id=cctv5
 #EXTINF:-1 tvg-id="CCTV5体育频道" tvg-name="CCTV-5体育频道" group-title="直播源" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",CCTV-5体育频道
 http://8.138.7.223/tv/cctv.php?id=cctv5-1
-#EXTINF:-1 tvg-id="CCTV5高清测试" tvg-name="CCTV-5高清测试" group-title="直播源" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",CCTV-5高清测试
-http://183.11.239.36:808/hls/93/index.m3u8
 #EXTINF:-1 tvg-id="CCTV6" tvg-name="CCTV-6" group-title="直播源" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",CCTV-6
 http://198.204.228.26/live/cctv6hd.m3u8
 #EXTINF:-1 tvg-id="CCTV6" tvg-name="CCTV-6" group-title="直播源" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",CCTV-6
@@ -66077,8 +66071,6 @@ http://stream.qhbtv.com/adws/playlist.m3u8?_upt=c23aebfc1701518082
 http://stream.qhbtv.com/qhsh/sd/live.m3u8?_upt=4bcf9c801701506989
 #EXTINF:-1 tvg-id="青海都市频道" tvg-name="青海都市频道" tvg-logo="http://tv.haoqu99.com/d/file/2016/1112/70cfb982719ac176d2711b3693bad103.jpg" group-title="青海台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",青海都市频道
 http://stream.qhbtv.com/qhds/sd/live.m3u8?_upt=b5e7831b1701517902
-#EXTINF:-1 tvg-id="TOTALMUSICCONCERTS" tvg-name="Totalmusic Concerts" group-title="音乐" x-source="Metruee/IPTV4self" x-latency="0" x-speed="0.0",Totalmusic Concerts
-https://cdn.40mediagroup.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8
 #EXTINF:-1 tvg-id="凤凰香港" tvg-name="凤凰香港" tvg-logo="https://live.fanmingming.com/tv/凤凰卫视香港台.png" group-title="香港台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",凤凰香港
 http://113.117.74.18:8081/hls/38/index.m3u8
 #EXTINF:-1 tvg-id="黑龙江公共农业频道" tvg-name="黑龙江公共农业频道" tvg-logo="http://tv.haoqu99.com/d/file/2016/0623/20160623113356882.jpg" group-title="黑龙江台" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",黑龙江公共农业频道
@@ -73257,130 +73249,6 @@ http://1.31.14.70:54321/hls/15/index.m3u8$内蒙古联通酒店
 http://112.27.235.94:8000/hls/48/index.m3u8$合肥移动酒店
 #EXTINF:-1 tvg-id="黑龙江卫视" tvg-name="黑龙江卫视" group-title="📺央卫频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",黑龙江卫视
 http://61.184.46.85:85/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0$荆州电信
-#EXTINF:-1 tvg-id="CHINAPLUSRADIO" tvg-name="China Plus Radio" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",China Plus Radio
-https://sk.cri.cn/am846.m3u8
-#EXTINF:-1 tvg-id="HD音乐" tvg-name="HD音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",HD音乐
-https://lhttp.qingting.fm/live/15318341/64k.mp3
-#EXTINF:-1 tvg-id="HITFM国际流行音乐" tvg-name="HITFM国际流行音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",HITFM国际流行音乐
-https://sk.cri.cn/887.m3u8
-#EXTINF:-1 tvg-id="电视伴音凤凰中文" tvg-name="「电视伴音」凤凰中文" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",「电视伴音」凤凰中文
-http://playtv-live.ifeng.com/live/06OLEGEGM4G_audio.m3u8
-#EXTINF:-1 tvg-id="电视伴音凤凰资讯" tvg-name="「电视伴音」凤凰资讯" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",「电视伴音」凤凰资讯
-http://playtv-live.ifeng.com/live/06OLEEWQKN4_audio.m3u8
-#EXTINF:-1 tvg-id="世界华声" tvg-name="世界华声" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",世界华声
-https://sk.cri.cn/hxfh.m3u8
-#EXTINF:-1 tvg-id="东莞FM104音乐广播00" tvg-name="东莞FM104音乐广播[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",东莞FM104音乐广播[0*0]
-http://ls.qingting.fm/live/93619.m3u8
-#EXTINF:-1 tvg-id="中国之声" tvg-name="中国之声" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",中国之声
-https://ngcdn001.cnr.cn/live/zgzs/index.m3u8
-#EXTINF:-1 tvg-id="云南音乐广播FM9700" tvg-name="云南音乐广播 FM97[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",云南音乐广播 FM97[0*0]
-http://ls.qingting.fm/live/1929.m3u8
-#EXTINF:-1 tvg-id="亚洲天空" tvg-name="亚洲天空" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",亚洲天空
-https://lhttp.qingting.fm/live/20071/64k.mp3
-#EXTINF:-1 tvg-id="亚洲粤语" tvg-name="亚洲粤语" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",亚洲粤语
-https://lhttp.qingting.fm/live/15318569/64k.mp3
-#EXTINF:-1 tvg-id="亚洲经典" tvg-name="亚洲经典" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",亚洲经典
-https://lhttp.qingting.fm/live/5021912/64k.mp3
-#EXTINF:-1 tvg-id="亚洲音乐" tvg-name="亚洲音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",亚洲音乐
-https://lhttp.qingting.fm/live/5022405/64k.mp3
-#EXTINF:-1 tvg-id="保定经典964汽车音乐广播00" tvg-name="保定经典964汽车音乐广播[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",保定经典964汽车音乐广播[0*0]
-http://ls.qingting.fm/live/2227017.m3u8
-#EXTINF:-1 tvg-id="华语环球" tvg-name="华语环球" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",华语环球
-https://sk.cri.cn/hyhq.m3u8
-#EXTINF:-1 tvg-id="厦门新闻广播0000" tvg-name="厦门新闻广播0*0][0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",厦门新闻广播0*0][0*0]
-http://ls.qingting.fm/live/1737.m3u8
-#EXTINF:-1 tvg-id="厦门音乐广播0000" tvg-name="厦门音乐广播0*0][0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",厦门音乐广播0*0][0*0]
-http://ls.qingting.fm/live/1739.m3u8
-#EXTINF:-1 tvg-id="吉林音乐" tvg-name="吉林音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",吉林音乐
-https://lhttp.qingting.fm/live/1831/64k.mp3
-#EXTINF:-1 tvg-id="周杰伦电台" tvg-name="周杰伦电台" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",周杰伦电台
-https://stream.zeno.fm/zibntg5gtr7vv
-#EXTINF:-1 tvg-id="四川音乐" tvg-name="四川音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",四川音乐
-https://lhttp.qingting.fm/live/1110/64k.mp3
-#EXTINF:-1 tvg-id="太原音乐广播FM102600" tvg-name="太原音乐广播 FM102.6[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",太原音乐广播 FM102.6[0*0]
-http://ls.qingting.fm/live/1185.m3u8
-#EXTINF:-1 tvg-id="山东音乐广播FM99100" tvg-name="山东音乐广播 FM99.1[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",山东音乐广播 FM99.1[0*0]
-http://ls.qingting.fm/live/1665.m3u8
-#EXTINF:-1 tvg-id="山西音乐" tvg-name="山西音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",山西音乐
-https://lhttp.qingting.fm/live/4932/64k.mp3
-#EXTINF:-1 tvg-id="山西音乐广播" tvg-name="山西音乐广播" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",山西音乐广播
-https://radiolive.sxrtv.com/live/yinyue/playlist.m3u8
-#EXTINF:-1 tvg-id="广西音乐" tvg-name="广西音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",广西音乐
-https://lhttp.qingting.fm/live/4875/64k.mp3
-#EXTINF:-1 tvg-id="楚天交通广播" tvg-name="楚天交通广播" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",楚天交通广播
-https://satellitepull.cnr.cn/live/wx32hubctjtgb/playlist.m3u8
-#EXTINF:-1 tvg-id="楚天交通广播FM92700" tvg-name="楚天交通广播 FM92.7[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",楚天交通广播 FM92.7[0*0]
-http://ls.qingting.fm/live/1291.m3u8
-#EXTINF:-1 tvg-id="楚天音乐广播" tvg-name="楚天音乐广播" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",楚天音乐广播
-https://satellitepull.cnr.cn/live/wx32hubctyygb/playlist.m3u8
-#EXTINF:-1 tvg-id="楚天音乐广播FM1058OPT100" tvg-name="楚天音乐广播 FM105.8 (Opt-1)[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",楚天音乐广播 FM105.8 (Opt-1)[0*0]
-http://ls.qingting.fm/live/1289.m3u8
-#EXTINF:-1 tvg-id="每日歌曲" tvg-name="每日歌曲" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",每日歌曲
-https://lhttp.qingting.fm/live/5021381/64k.mp3
-#EXTINF:-1 tvg-id="江苏音乐" tvg-name="江苏音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",江苏音乐
-https://lhttp.qingting.fm/live/4936/64k.mp3
-#EXTINF:-1 tvg-id="江西音乐" tvg-name="江西音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",江西音乐
-http://lhttp.qingting.fm/live/1802/64k.mp3
-#EXTINF:-1 tvg-id="河北音乐" tvg-name="河北音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",河北音乐
-https://lhttp.qingting.fm/live/1649/64k.mp3
-#EXTINF:-1 tvg-id="河南音乐" tvg-name="河南音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",河南音乐
-https://lhttp.qingting.fm/live/1206/64k.mp3
-#EXTINF:-1 tvg-id="济南音乐广播MUSIC88700" tvg-name="济南音乐广播(MUSIC887)[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",济南音乐广播(MUSIC887)[0*0]
-http://ls.qingting.fm/live/1671.m3u8
-#EXTINF:-1 tvg-id="浙江音乐" tvg-name="浙江音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",浙江音乐
-https://lhttp.qingting.fm/live/4866/64k.mp3
-#EXTINF:-1 tvg-id="温州私家车音乐广播FM100300" tvg-name="温州私家车音乐广播 FM100.3[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",温州私家车音乐广播 FM100.3[0*0]
-http://ls.qingting.fm/live/23865.m3u8
-#EXTINF:-1 tvg-id="湖北之声" tvg-name="湖北之声" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",湖北之声
-https://satellitepull.cnr.cn/live/wx32hubzsgb/playlist.m3u8
-#EXTINF:-1 tvg-id="湖北交通广播" tvg-name="湖北交通广播" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",湖北交通广播
-https://satellitepull.cnr.cn/live/wx32hubjtgb/playlist.m3u8
-#EXTINF:-1 tvg-id="湖北农村广播" tvg-name="湖北农村广播" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",湖北农村广播
-https://satellitepull.cnr.cn/live/wx32hubncgb/playlist.m3u8
-#EXTINF:-1 tvg-id="湖北妇女儿童" tvg-name="湖北妇女儿童" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",湖北妇女儿童
-https://satellitepull.cnr.cn/live/wx32hubfnetgb/playlist.m3u8
-#EXTINF:-1 tvg-id="湖北生活广播" tvg-name="湖北生活广播" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",湖北生活广播
-https://satellitepull.cnr.cn/live/wx32hubczshgb/playlist.m3u8
-#EXTINF:-1 tvg-id="湖北经典音乐" tvg-name="湖北经典音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",湖北经典音乐
-https://satellitepull.cnr.cn/live/wx32hubyygb/playlist.m3u8
-#EXTINF:-1 tvg-id="湖北经济广播" tvg-name="湖北经济广播" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",湖北经济广播
-https://satellitepull.cnr.cn/live/wx32hubjjgb/playlist.m3u8
-#EXTINF:-1 tvg-id="湖北资讯广播" tvg-name="湖北资讯广播" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",湖北资讯广播
-https://satellitepull.cnr.cn/live/wx32hubzxgb/playlist.m3u8
-#EXTINF:-1 tvg-id="湖北音乐" tvg-name="湖北音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",湖北音乐
-https://lhttp.qingting.fm/live/1289/64k.mp3
-#EXTINF:-1 tvg-id="湖南音乐" tvg-name="湖南音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",湖南音乐
-https://lhttp.qingting.fm/live/4979/64k.mp3
-#EXTINF:-1 tvg-id="环球资讯" tvg-name="环球资讯" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",环球资讯
-https://sk.cri.cn/905.m3u8
-#EXTINF:-1 tvg-id="福建音乐" tvg-name="福建音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",福建音乐
-https://lhttp.qingting.fm/live/4585/64k.mp3
-#EXTINF:-1 tvg-id="襄阳音乐广播00" tvg-name="襄阳音乐广播[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",襄阳音乐广播[0*0]
-http://ls.qingting.fm/live/5057.m3u8
-#EXTINF:-1 tvg-id="西安音乐广播FM931OPT100" tvg-name="西安音乐广播 FM93.1 (Opt-1)[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",西安音乐广播 FM93.1 (Opt-1)[0*0]
-http://ls.qingting.fm/live/1612.m3u8
-#EXTINF:-1 tvg-id="贵州电台音乐广播FM91600" tvg-name="贵州电台音乐广播 FM91.6[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",贵州电台音乐广播 FM91.6[0*0]
-http://ls.qingting.fm/live/23937.m3u8
-#EXTINF:-1 tvg-id="贵州音乐" tvg-name="贵州音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",贵州音乐
-https://lhttp.qingting.fm/live/20067/64k.mp3
-#EXTINF:-1 tvg-id="轻松调频" tvg-name="轻松调频" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",轻松调频
-https://sk.cri.cn/915.m3u8
-#EXTINF:-1 tvg-id="郴州音乐交通广播FM102800" tvg-name="郴州音乐交通广播 FM102.8[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",郴州音乐交通广播 FM102.8[0*0]
-http://ls.qingting.fm/live/86747.m3u8
-#EXTINF:-1 tvg-id="重庆音乐" tvg-name="重庆音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",重庆音乐
-https://lhttp.qingting.fm/live/647/64k.mp3
-#EXTINF:-1 tvg-id="重庆音乐广播FM8810000" tvg-name="重庆音乐广播 FM88.10*0][0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",重庆音乐广播 FM88.10*0][0*0]
-http://ls.qingting.fm/live/647.m3u8
-#EXTINF:-1 tvg-id="陕西音乐" tvg-name="陕西音乐" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",陕西音乐
-https://lhttp.qingting.fm/live/4873/64k.mp3
-#EXTINF:-1 tvg-id="陕西音乐广播FM98800" tvg-name="陕西音乐广播 FM98.8[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",陕西音乐广播 FM98.8[0*0]
-http://ls.qingting.fm/live/4873.m3u8
-#EXTINF:-1 tvg-id="青海交通音乐广播FM97200" tvg-name="青海交通音乐广播 FM97.2[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",青海交通音乐广播 FM97.2[0*0]
-http://ls.qingting.fm/live/5009.m3u8
-#EXTINF:-1 tvg-id="鹤壁交通音乐广播FM93500" tvg-name="鹤壁交通音乐广播 FM93.5[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",鹤壁交通音乐广播 FM93.5[0*0]
-http://ls.qingting.fm/live/3032681.m3u8
-#EXTINF:-1 tvg-id="龙广音乐广播FM95800" tvg-name="龙广音乐广播 FM95.8[0*0]" group-title="📻广播频道" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",龙广音乐广播 FM95.8[0*0]
-http://ls.qingting.fm/live/4969.m3u8
 #EXTINF:-1 tvg-id="古装妖魔" tvg-name="古装妖魔" group-title="📽爱奇艺" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",古装妖魔
 http://lvbaiducdnct.inter.ptqy.gitv.tv/tslive/c58_fast_947_1080P_t10/c58_fast_947_1080P_t10.m3u8?d
 #EXTINF:-1 tvg-id="大家剧场" tvg-name="大家剧场" group-title="📽爱奇艺" x-source="CCSH/IPTV" x-latency="0" x-speed="0.0",大家剧场

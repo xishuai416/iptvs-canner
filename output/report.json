@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26 12:55:47 +08:00",
+  "generated_at": "2026-12-26 13:29:57 +08:00",
   "probe": true,
   "repos": [
     {
@@ -66,7 +66,7 @@
     },
     {
       "name": "hujingguang/ChinaIPTV",
-      "sha": "de95fe810c9537368e6e3f42f7b2ead43754fb3b",
+      "sha": "240a28415e8de1cf3ada7a7e1dbb8b9e0207b62a",
       "candidate_files": 15,
       "selected_files": 15,
       "files": [
@@ -86,7 +86,7 @@
         "grouped.m3u8",
         "xxx.m3u8"
       ],
-      "entries": 661
+      "entries": 660
     },
     {
       "name": "kimwang1978/collect-txt",
@@ -99,26 +99,33 @@
       "entries": 7451
     }
   ],
-  "raw_entries": 80010,
-  "unique_urls": 36776,
-  "probed": 21198,
-  "skipped_cached": 15578,
-  "all_channels": 22158,
-  "channels": 16124,
-  "changed_repos": null,
+  "raw_entries": 80009,
+  "unique_urls": 36710,
+  "probed": 19765,
+  "skipped_cached": 16945,
+  "all_channels": 22094,
+  "channels": 14508,
+  "changed_repos": [
+    "hujingguang/ChinaIPTV"
+  ],
   "added_channels": 0,
-  "removed_channels": 1046,
+  "removed_channels": 1616,
   "failure_reasons": {
-    "empty body": 39,
-    "http 401": 3,
-    "http 403": 88,
-    "http 404": 12,
-    "http 502": 9,
-    "http 503": 3,
-    "network-error": 1120,
-    "not media": 2,
-    "segment not playable": 106,
+    "audio-only": 17,
+    "empty body": 76,
+    "http 400": 1,
+    "http 401": 6,
+    "http 403": 94,
+    "http 404": 35,
+    "http 410": 1,
+    "http 421": 3,
+    "http 502": 10,
+    "http 503": 6,
+    "network-error": 1198,
+    "not media": 16,
+    "segment not playable": 251,
     "unknown": 16001,
-    "variant fetch failed": 20
+    "variant fetch failed": 34,
+    "vod-loop": 1488
   }
 }
