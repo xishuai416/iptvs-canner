@@ -1,27 +1,19 @@
 {
-  "generated_at": "2026-12-26 13:29:57 +08:00",
+  "generated_at": "2026-12-26 13:52:36 +08:00",
   "probe": true,
   "repos": [
     {
       "name": "CCSH/IPTV",
       "sha": "8ddc988023487e94ffa791ae46f0fca3981be8d1",
-      "candidate_files": 12,
-      "selected_files": 12,
+      "candidate_files": 4,
+      "selected_files": 4,
       "files": [
-        "assets/corrections_name.txt",
-        "assets/test.txt",
-        "assets/urls.txt",
-        "assets/whitelist-blacklist/blacklist_auto.txt",
-        "assets/whitelist-blacklist/blacklist_manual.txt",
-        "assets/whitelist-blacklist/whitelist_auto.txt",
-        "assets/whitelist-blacklist/whitelist_manual.txt",
-        "assets/whitelist-blacklist/whitelist_respotime.txt",
         "live.m3u",
         "live.txt",
         "live_lite.m3u",
         "live_lite.txt"
       ],
-      "entries": 66733
+      "entries": 14948
     },
     {
       "name": "Metruee/IPTV4self",
@@ -99,33 +91,31 @@
       "entries": 7451
     }
   ],
-  "raw_entries": 80009,
-  "unique_urls": 36710,
-  "probed": 19765,
-  "skipped_cached": 16945,
-  "all_channels": 22094,
-  "channels": 14508,
-  "changed_repos": [
-    "hujingguang/ChinaIPTV"
-  ],
-  "added_channels": 0,
-  "removed_channels": 1616,
+  "raw_entries": 28224,
+  "unique_urls": 12167,
+  "probed": 3705,
+  "skipped_cached": 8462,
+  "all_channels": 2956,
+  "channels": 1800,
+  "changed_repos": null,
+  "added_channels": 413,
+  "removed_channels": 13121,
   "failure_reasons": {
     "audio-only": 17,
-    "empty body": 76,
+    "empty body": 110,
     "http 400": 1,
     "http 401": 6,
-    "http 403": 94,
+    "http 403": 98,
     "http 404": 35,
     "http 410": 1,
     "http 421": 3,
     "http 502": 10,
-    "http 503": 6,
-    "network-error": 1198,
+    "http 503": 10,
+    "network-error": 1244,
     "not media": 16,
-    "segment not playable": 251,
+    "segment not playable": 258,
     "unknown": 16001,
-    "variant fetch failed": 34,
+    "variant fetch failed": 36,
     "vod-loop": 1488
   }
 }

@@ -1,4 +1,16 @@
 {
+  "http://0000505.xyz:8888/rtp/239.76.245.115:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.245.189:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
   "http://0000505.xyz:8888/rtp/239.76.245.190:1234": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
@@ -21,6 +33,18 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.245.238:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.245.251:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
   },
   "http://0000505.xyz:8888/rtp/239.76.246.152:1234": {
     "fails": 1,
@@ -52,16 +76,64 @@
     "next_try": "2026-12-26T11:27:04Z",
     "reason": "empty body"
   },
+  "http://0000505.xyz:8888/rtp/239.76.246.181:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
   "http://0000505.xyz:8888/rtp/239.76.246.184:1234": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
     "next_try": "2026-12-26T11:27:04Z",
     "reason": "empty body"
   },
+  "http://0000505.xyz:8888/rtp/239.76.246.186:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.246.202:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.246.203:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.246.91:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.246.98:1234": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
   "http://0000505.xyz:8888/rtp/239.76.252.199:9000": {
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.252.238:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.253.152:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
   },
   "http://0000505.xyz:8888/rtp/239.76.253.153:9000": {
     "fails": 1,
@@ -86,10 +158,22 @@
     "next_try": "2026-12-26T11:27:04Z",
     "reason": "empty body"
   },
+  "http://0000505.xyz:8888/rtp/239.76.253.159:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
   "http://0000505.xyz:8888/rtp/239.76.253.160:9000": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
     "next_try": "2026-12-26T11:27:04Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.253.162:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
     "reason": "empty body"
   },
   "http://0000505.xyz:8888/rtp/239.76.253.181:9000": {
@@ -126,10 +210,28 @@
     "next_try": "2026-12-26T10:53:03Z",
     "reason": "empty body"
   },
+  "http://0000505.xyz:8888/rtp/239.76.253.91:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
   "http://0000505.xyz:8888/rtp/239.76.253.98:9000": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
     "next_try": "2026-12-26T11:27:04Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.254.215:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://0000505.xyz:8888/rtp/239.76.254.54:9000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
     "reason": "empty body"
   },
   "http://1.14.124.206:35455/huya/11342386": {
@@ -137,6 +239,12 @@
     "last_fail": "2026-12-26T04:53:03Z",
     "next_try": "2026-12-26T10:53:03Z",
     "reason": "fetch: Get \"https://al.flv.huya.com/src/1394565191-1394565191-5989611887484993536-2789253838-10057-A-0-1.flv?wsSecret=090a7bd62862b772586f2e30d9e89f87\u0026wsTime=6b3099cb\u0026u=1471542599484\u0026seqid=17982608115150060\u0026txyp=\u0026fs=bgct\u0026sphdcdn=\u0026sphdDC=\u0026sphd=\u0026exsphd=\u0026ratio=0\": EOF"
+  },
+  "http://1.14.124.206:35455/huya/11342414": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://al.flv.huya.com/src/1394575536-1394575536-5989656318921670656-2789274528-10057-A-0-1.flv?wsSecret=0b21348483f0679d8311f4578c030bed\u0026wsTime=6b30a78c\u0026u=1471542606678\u0026seqid=17982643326768704\u0026txyp=\u0026fs=bgct\u0026sphdcdn=\u0026sphdDC=\u0026sphd=\u0026exsphd=\u0026ratio=0\": EOF"
   },
   "http://1.14.124.206:35455/huya/21059581": {
     "fails": 1,
@@ -2302,6 +2410,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:53:03Z",
     "next_try": "2026-12-26T10:53:03Z",
+    "reason": "empty body"
+  },
+  "http://111.196.133.116:20000/rtp/239.3.1.164:8001": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
     "reason": "empty body"
   },
   "http://111.196.133.116:20000/rtp/239.3.1.196:9012": {
@@ -4928,10 +5042,22 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "http://117.8.143.247:8834/rtp/225.1.2.104:5002": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://117.8.143.247:8834/rtp/225.1.2.104:5002\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://117.8.143.247:8834/rtp/225.1.2.167:5002": {
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "http://117.8.143.247:8834/rtp/225.1.2.169:5002": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://117.8.143.247:8834/rtp/225.1.2.169:5002\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "http://117.8.143.247:8834/rtp/225.1.2.171:5002": {
     "fails": 1,
@@ -21600,6 +21726,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "http://183.11.239.36:808/hls/48/index.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://183.11.239.36:808/hls/48/index.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://183.11.239.36:808/hls/59/index.m3u8": {
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -21841,6 +21973,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "http://183.62.8.58:50085/tsfile/live/1003_1.m3u8?key=txiptv\u0026playlive=1\u0026authid=0": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "segment not playable"
   },
   "http://183.64.181.25:40023/rongchang01.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]": {
     "fails": 1,
@@ -26480,6 +26618,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "http://31.43.191.125:8080/restream/restream/34571": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "http 403"
+  },
   "http://31.43.191.125:8080/restream/restream/34576": {
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -26495,6 +26639,12 @@
     "last_fail": "2026-12-26T04:53:03Z",
     "next_try": "2026-12-26T10:53:03Z",
     "reason": "fetch: Get \"http://31.43.191.155:8080/restream/restream/34579?token=TxBbUEFZGgNDXwoAAwFWAFNQBQkEV1cDA1JQBgMMUlUDVAoFAVReDFIbFRREQRFcVwtsWFNECwNVAlMPGRoQElFAbFhWEwIbVxsVFENcDlwUXAIGDl4DBlEPXQYZGhUIUBAJX0ddVBVDXEFCUkcNWFo5V1RBD1JVQw0KQ1lUSUNbXGxVV1xZVwUbAxQGF08bXxVDEw0IRFwNG0ZUXEwXAEBXEQtcRFRVTRtaWUJbF0tPRAkTYjUTHENSHEJQVhYIW1wRCxBFSxtNG1BFaEcGSkIUVlBaA0MSWxVVFBkaCABMbVBeXF9dWhVQVlhEF1kbB1YDExtEXF8PXhBZR2cVCFAQCV9HXVRE\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://31.43.191.125:8080/restream/restream/34580": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "http 403"
   },
   "http://31.43.191.125:8080/restream/restream/34583": {
     "fails": 2,
@@ -26598,6 +26748,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "http://31.43.191.125:8080/restream/restream/34629": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "http 403"
+  },
   "http://31.43.191.125:8080/restream/restream/34633": {
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -26617,6 +26773,12 @@
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
+  },
+  "http://31.43.191.125:8080/restream/restream/34641": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "http 403"
   },
   "http://31.43.191.125:8080/restream/restream/34649": {
     "fails": 1,
@@ -30155,6 +30317,18 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "http://39.165.39.49:85/tsfile/live/1129_1.m3u8?key=txiptv\u0026playlive=1\u0026authid=0": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://39.165.39.49:85/tsfile/live/1129_1.m3u8?key=txiptv\u0026playlive=1\u0026authid=0\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://39.165.39.49:85/tsfile/live/1140_1.m3u8?key=txiptv\u0026playlive=1\u0026authid=0": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://39.165.39.49:85/tsfile/live/1140_1.m3u8?key=txiptv\u0026playlive=1\u0026authid=0\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://39.165.39.49:85/tsfile/live/1159_1.m3u8?key=txiptv\u0026playlive=0\u0026authid=0$河南移动酒店": {
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -32700,6 +32874,18 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "http://61.138.99.166:10080/hls/88/index.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://61.138.99.166:10080/hls/88/index.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://61.138.99.166:10080/hls/93/index.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://61.138.99.166:10080/hls/93/index.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://61.145.242.11:9088/hls/16/index.m3u8": {
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -34248,6 +34434,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "http://74.91.26.218:82/live/cctv3hd.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "segment not playable"
+  },
   "http://74.91.26.218:82/live/cctv4hd.m3u8": {
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -34282,6 +34474,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "http://74.91.26.218:82/live/cctv9hd.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "segment not playable"
   },
   "http://74.91.26.218:82/live/gdty.m3u8": {
     "fails": 2,
@@ -34957,6 +35155,12 @@
     "last_fail": "2026-12-26T04:53:03Z",
     "next_try": "2026-12-26T10:53:03Z",
     "reason": "fetch: Get \"http://8.138.7.223/so/tool/live/20261205081440_00029.m3u8\": EOF"
+  },
+  "http://8.138.7.223/so/tool/live/20261205081545_00001.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "variant fetch failed"
   },
   "http://8.138.7.223/so/tool/live/20261205081545_00008.m3u8": {
     "fails": 1,
@@ -36747,6 +36951,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "http://ali-vl.cztv.com/channels/lantian/channel001/360p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://ali-vl.cztv.com/channels/lantian/channel001/360p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://ali-vl.cztv.com/channels/lantian/channel003/360p.m3u8": {
     "fails": 1,
     "last_fail": "2026-12-26T04:53:03Z",
@@ -36764,6 +36974,12 @@
     "next_try": "2026-12-26T11:27:04Z",
     "reason": "fetch: Get \"http://ali-vl.cztv.com/channels/lantian/channel006/360p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
+  "http://ali-vl.cztv.com/channels/lantian/channel007/360p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://ali-vl.cztv.com/channels/lantian/channel007/360p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://ali-vl.cztv.com/channels/lantian/channel008/360p.m3u8": {
     "fails": 1,
     "last_fail": "2026-12-26T04:53:03Z",
@@ -36776,11 +36992,23 @@
     "next_try": "2026-12-26T11:27:04Z",
     "reason": "fetch: Get \"http://ali-vl.cztv.com/channels/lantian/channel008/360p.m3u8?a=1000\u0026amp;d=83b26bacf5397c013aff782b2c4287d0\u0026amp;k=c99bdac76cff6ddc27e750ba689b7d5b\u0026amp;t=1704368408\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
+  "http://ali-vl.cztv.com/channels/lantian/channel009/360p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://ali-vl.cztv.com/channels/lantian/channel009/360p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://ali-vl.cztv.com/channels/lantian/channel010/360p.m3u8": {
     "fails": 1,
     "last_fail": "2026-12-26T04:53:03Z",
     "next_try": "2026-12-26T10:53:03Z",
     "reason": "fetch: Get \"http://ali-vl.cztv.com/channels/lantian/channel010/360p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://ali-vl.cztv.com/channels/lantian/channel010/360p.m3u8?a=1000\u0026d=4e3d476240659192311f471b7b63aec2\u0026k=d26568bae9dd23dd781c769c148459b2\u0026t=1683180450": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://ali-vl.cztv.com/channels/lantian/channel010/360p.m3u8?a=1000\u0026d=4e3d476240659192311f471b7b63aec2\u0026k=d26568bae9dd23dd781c769c148459b2\u0026t=1683180450\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "http://alist.guangyuan.site:8188/rtp/239.253.43.196:5146": {
     "fails": 2,
@@ -39516,6 +39744,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "http://d029dcec.kazmazpaz.ru/iptv/FHKC2D3GGKYK3Q/6499/index.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://d029dcec.kazmazpaz.ru/iptv/FHKC2D3GGKYK3Q/6499/index.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://dafeng-tv-hls.cm.jstv.com/dafeng-tv/dafenget.m3u8": {
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -40203,6 +40437,12 @@
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
+  },
+  "http://esxi.juzhijian.com:8822/rtp/239.16.20.12:10120": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://esxi.juzhijian.com:8822/rtp/239.16.20.12:10120\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "http://esxi.juzhijian.com:8822/rtp/239.16.20.5:10050": {
     "fails": 1,
@@ -42577,6 +42817,12 @@
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
+  },
+  "http://hainan.lbds.us.ci?id=6": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://hainan.lbds.us.ci/?id=6\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "http://hainan.lbds.us.ci?id=7": {
     "fails": 1,
@@ -45549,6 +45795,12 @@
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
+  },
+  "http://jy.bhzz.today:2026/YY1/WMHS.php?id=524d539ec5fb663b\u0026t=881470804769808464\u0026line=1\u0026token=xxx": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://vdse.bdstatic.com//01b1f78bb5b009d36ce3f5051e7383c1.mp4\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "http://k.061899.xyz/k.php?id=dfws": {
     "fails": 2,
@@ -50686,6 +50938,18 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "http://l.cztvcloud.com/channels/lantian/SXcangnan1/720p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://l.cztvcloud.com/channels/lantian/SXcangnan1/720p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://l.cztvcloud.com/channels/lantian/SXkaihua1/720p.m3u8?zzhed": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://l.cztvcloud.com/channels/lantian/SXkaihua1/720p.m3u8?zzhed\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://l.cztvcloud.com/channels/lantian/SXkaihua2/720p.m3u8zzhed": {
     "fails": 1,
     "last_fail": "2026-12-26T04:53:03Z",
@@ -50707,6 +50971,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "http://l.cztvcloud.com/channels/lantian/SXpinghu1/720p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://l.cztvcloud.com/channels/lantian/SXpinghu1/720p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://l.cztvcloud.com/channels/lantian/SXpinghu2/720p.m3u8": {
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -50721,6 +50991,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "http://l.cztvcloud.com/channels/lantian/SXqingtian1/720p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "segment not playable"
   },
   "http://l.cztvcloud.com/channels/lantian/SXqingtian1/720p.m3u8?zzhed?": {
     "fails": 1,
@@ -50761,6 +51037,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "http://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8?zzhed?": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8?zzhed?\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "http://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8?zzhed\\r\\n": {
     "fails": 1,
@@ -51587,6 +51869,48 @@
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
+  },
+  "http://live.redtraffic.xyz/bigass.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://live.redtraffic.xyz:80/bigass.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://live.redtraffic.xyz/bigass.m3u8?fluxuslust.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://live.redtraffic.xyz/bigass.m3u8?fluxuslust.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://live.redtraffic.xyz/bigdick.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://live.redtraffic.xyz:80/bigdick.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://live.redtraffic.xyz/blowjob.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://live.redtraffic.xyz:80/blowjob.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://live.redtraffic.xyz/fetish.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://live.redtraffic.xyz:80/fetish.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://live.redtraffic.xyz/pov.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://live.redtraffic.xyz:80/pov.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "http://live.redtraffic.xyz/threesome.m3u8?fluxuslust.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://live.redtraffic.xyz/threesome.m3u8?fluxuslust.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "http://live.shaoxing.com.cn/video/s10001-sxhb/index.m3u8": {
     "fails": 2,
@@ -56901,6 +57225,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "http://play.kankanlive.com/live/1720583434627241.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "variant fetch failed"
+  },
   "http://play1-qk.nmtv.cn/live/1735546423467029.m3u8": {
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -57249,6 +57579,12 @@
     "last_fail": "2026-12-26T05:27:04Z",
     "next_try": "2026-12-26T11:27:04Z",
     "reason": "vod-loop"
+  },
+  "http://radio.pull.hebtv.com/live/hebnczx.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://radio.pull.hebtv.com/live/hebnczx.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "http://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_6660.m3u8": {
     "fails": 2,
@@ -58137,6 +58473,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "http://satellitepull.cnr.cn/live/wx32dycjgb/playlist.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://satellitepull.cnr.cn/live/wx32dycjgb/playlist.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "http://satellitepull.cnr.cn/live/wx32hubczshgb/playlist.m3u8": {
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -58567,6 +58909,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "http://stream.snrtv.com/sxbc-star-bgsuU2.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://stream.snrtv.com/sxbc-star-bgsuU2.m3u8\": dial tcp 103.85.146.71:80: i/o timeout (Client.Timeout exceeded while awaiting headers)"
   },
   "http://stream.thmz.com/wxtv1/playlist.m3u8?_upt=261256421701502153": {
     "fails": 2,
@@ -60542,10 +60890,64 @@
     "next_try": "2026-12-26T10:53:03Z",
     "reason": "empty body"
   },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.10:8000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.110:8000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.114:8000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.11:9414": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.13:9422": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.15:9430": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.17:9606": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.19:9614": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
   "http://www.huijie5421.cn:8800/rtp/239.49.8.20:9618": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
     "next_try": "2026-12-26T11:27:04Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.29:8000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
     "reason": "empty body"
   },
   "http://www.huijie5421.cn:8800/rtp/239.49.8.31:8000": {
@@ -60554,10 +60956,46 @@
     "next_try": "2026-12-26T10:53:03Z",
     "reason": "empty body"
   },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.50:9802": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.51:9806": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
   "http://www.huijie5421.cn:8800/rtp/239.49.8.55:9822": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
     "next_try": "2026-12-26T11:27:04Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.56:9826": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.76:8000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.77:8000": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
+  },
+  "http://www.huijie5421.cn:8800/rtp/239.49.8.8:9632": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
     "reason": "empty body"
   },
   "http://www.ikerobot.com:1234/626064707": {
@@ -61336,10 +61774,22 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "http://www.wjyu.top:4022/rtp/233.18.204.215:5140": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "http 503"
+  },
   "http://www.wjyu.top:4022/rtp/233.18.204.69:5140": {
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
     "next_try": "2026-12-26T11:27:04Z",
+    "reason": "http 503"
+  },
+  "http://www.wjyu.top:4022/rtp/233.18.204.70:5140": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
     "reason": "http 503"
   },
   "http://www.wjyu.top:4022/rtp/233.18.204.72:5140": {
@@ -61363,6 +61813,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T05:27:04Z",
     "next_try": "2026-12-26T11:27:04Z",
+    "reason": "http 503"
+  },
+  "http://www.wjyu.top:4022/rtp/233.18.204.78:5140": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
     "reason": "http 503"
   },
   "http://www.wjyu.top:4022/rtp/233.18.204.81:5140": {
@@ -61395,6 +61851,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "http://www.wjyu.top:4022/rtp/233.18.204.89:5140": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "http 503"
   },
   "http://www.wjyu.top:4022/rtp/233.18.204.94:5140": {
     "fails": 1,
@@ -63218,6 +63680,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "http://zby.lskk.top/cdnlive.php?mode=play\u0026id=14cc21b7b4bf570db94cd3b91fa9dea6\u0026token=wUJLMUpsYJOdEdkpd5OwyC27t69vzy3W": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"http://zby.lskk.top/cdnlive.php?mode=play\u0026id=14cc21b7b4bf570db94cd3b91fa9dea6\u0026token=wUJLMUpsYJOdEdkpd5OwyC27t69vzy3W\": read tcp 10.1.0.75:35642-\u003e125.64.108.101:80: read: connection reset by peer"
+  },
   "http://zby.lskk.top/cdnlive.php?mode=play\u0026id=3ea54960d444c5950872b58000eeef4b\u0026token=wUJLMUpsYJOdEdkpd5OwyC27t69vzy3W": {
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -63995,6 +64463,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "https://1yp7hc5p.live.sxmty.com/live/hls/bff8529922344209985b6e49baa9555a/efa2543628fc4a7ea93d3d6c975f77dc-1.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://1yp7hc5p.live.sxmty.com/live/hls/bff8529922344209985b6e49baa9555a/efa2543628fc4a7ea93d3d6c975f77dc-1.m3u8\": dial tcp 222.192.186.94:443: i/o timeout (Client.Timeout exceeded while awaiting headers)"
+  },
   "https://2-fss-1.streamhoster.com/pl_122/amlst:200914-2942150/playlist.m3u8": {
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -64054,6 +64528,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "https://31666.hlsplay.aodianyun.com/tv_radio_31666/tv_channel_3566.m3u8?auth_key=4867613167-0-0-7e4d136d59c046f779f0c50461de5fe5\u0026extra_key=ZsnRdSSZsd_55ssIU7GXV9vL2bVgmdCUfbd0zhEWRYtF1fIJa_P34oEH8HVCgRtNY3GLWcIgRP1lO0kocw3d7cCCfJYKu980fDypjkFzkHzqrB4amtUEsglZvsGvzYzoDZyioKwM9H2EUg0PFXBSWFJ1WyLLQNoQey-Q6kSGklw": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://31666.hlsplay.aodianyun.com/tv_radio_31666/tv_channel_3566.m3u8?auth_key=4867613167-0-0-7e4d136d59c046f779f0c50461de5fe5\u0026extra_key=ZsnRdSSZsd_55ssIU7GXV9vL2bVgmdCUfbd0zhEWRYtF1fIJa_P34oEH8HVCgRtNY3GLWcIgRP1lO0kocw3d7cCCfJYKu980fDypjkFzkHzqrB4amtUEsglZvsGvzYzoDZyioKwM9H2EUg0PFXBSWFJ1WyLLQNoQey-Q6kSGklw\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "https://34911-live.hlsplay.aodianyun.com/tv_radio_34911/tv_channel_3061.m3u8?auth_key=3341354210-0-0-4403765caf30b3f24398caae8cc1ee03\u0026extra_key=DeVbGSYOjU7oY8lOhisEqr9ImbBmVd2S0MugLW2nelye1SWEiIjP05u1iYtQ64Kaa_WvZE_yLBl7m5glSEJRGNGOEGm113cFI3BFTB11v9NLOv5WvVwoFqdX09Fq-TgXlw1j-wsGQGVQiBKJ2KFfw4I0k-TSFAJ-z5jXE80lO3s": {
     "fails": 1,
@@ -64162,6 +64642,30 @@
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
+  },
+  "https://59d7d6f47d7fc.streamlock.net/canale2/canale2/playlist.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://59d7d6f47d7fc.streamlock.net/canale2/canale2/playlist.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "https://59d7d6f47d7fc.streamlock.net/pierstyle/pierstyle/playlist.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://59d7d6f47d7fc.streamlock.net/pierstyle/pierstyle/playlist.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "https://59d7d6f47d7fc.streamlock.net/telefoggia/telefoggia/playlist.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "segment not playable"
+  },
+  "https://59d7d6f47d7fc.streamlock.net/telemajg/telemajg/playlist.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "segment not playable"
   },
   "https://59ec5453559f0.streamlock.net/jennyforyou/jennyforyou/playlist.m3u8": {
     "fails": 2,
@@ -67915,6 +68419,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "https://hrtv.118138.xyz/hr/576O6aOf5pif55CD.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "segment not playable"
   },
   "https://hrtv.118138.xyz/hr/57qs5p2l55S15b2x.m3u8": {
     "fails": 1,
@@ -74435,15 +74945,51 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T16:32:56Z"
   },
+  "https://l.cztvcloud.com/channels/lantian/SXcangnan1/720p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://l.cztvcloud.com/channels/lantian/SXcangnan1/720p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "https://l.cztvcloud.com/channels/lantian/SXlongyou1/720p.m3u8": {
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "https://l.cztvcloud.com/channels/lantian/SXputuo1/720p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://l.cztvcloud.com/channels/lantian/SXputuo1/720p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXshangyu1/720p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://l.cztvcloud.com/channels/lantian/SXshangyu1/720p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "https://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8": {
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "https://l.cztvcloud.com/channels/lantian/SXyuyao1/720p.m3u8": {
     "fails": 1,
@@ -74454,6 +75000,24 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXzhuji3/720p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://l.cztvcloud.com/channels/lantian/SXzhuji3/720p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "https://l.cztvcloud.com/channels/lantian/sxchannel04/1080p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://l.cztvcloud.com/channels/lantian/sxchannel04/1080p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "https://l.cztvcloud.com/channels/lantian/sxchannel06/1080p.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://l.cztvcloud.com/channels/lantian/sxchannel06/1080p.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "https://l2fpdktp.live.sxmty.com/live/hls/e4c3b363cc4549788e2d983f403e07db/d99ce1eb686e41b9afc888110bd95aa7.m3u8": {
     "fails": 2,
@@ -74769,6 +75333,12 @@
     "fails": 1,
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
+  },
+  "https://live-fi.tvkaista.net/sub/live.m3u8?src=freetv": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "empty body"
   },
   "https://live-manifest.production-public.tubi.io/live/d906efca-1302-4e29-b0d9-9a1d7a305d69/playlist.m3u8": {
     "fails": 2,
@@ -75785,6 +76355,12 @@
     "last_fail": "2026-12-26T04:32:56Z",
     "next_try": "2026-12-26T10:32:56Z"
   },
+  "https://live.ximalaya.com/radio-first-page-app/live/245/64.m3u8?transcode=ts": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://live.ximalaya.com/radio-first-page-app/live/245/64.m3u8?transcode=ts\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
   "https://live.yjtvw.com:8081/live/smil:yjtv1.smil/playlist.m3u8": {
     "fails": 2,
     "last_fail": "2026-12-26T04:32:56Z",
@@ -75930,6 +76506,12 @@
     "last_fail": "2026-12-26T05:27:04Z",
     "next_try": "2026-12-26T11:27:04Z",
     "reason": "fetch: Get \"https://liveplay.ycrmt.cn/sxgd/lysh.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+  },
+  "https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8": {
+    "fails": 1,
+    "last_fail": "2026-12-26T05:51:47Z",
+    "next_try": "2026-12-26T11:51:47Z",
+    "reason": "fetch: Get \"https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   },
   "https://liveplaysr.dbw.cn/lsdream/6i4bn74/2000/live.m3u8": {
     "fails": 1,
