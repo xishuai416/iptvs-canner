@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26 12:38:46 +08:00",
+  "generated_at": "2026-12-26 12:55:47 +08:00",
   "probe": true,
   "repos": [
     {
@@ -101,18 +101,24 @@
   ],
   "raw_entries": 80010,
   "unique_urls": 36776,
-  "probed": 36776,
-  "skipped_cached": 0,
+  "probed": 21198,
+  "skipped_cached": 15578,
   "all_channels": 22158,
-  "channels": 17170,
-  "changed_repos": [
-    "CCSH/IPTV",
-    "Metruee/IPTV4self",
-    "vbskycn/iptv",
-    "best-fan/iptv-sources",
-    "hujingguang/ChinaIPTV",
-    "kimwang1978/collect-txt"
-  ],
-  "added_channels": 254,
-  "removed_channels": 2404
+  "channels": 16124,
+  "changed_repos": null,
+  "added_channels": 0,
+  "removed_channels": 1046,
+  "failure_reasons": {
+    "empty body": 39,
+    "http 401": 3,
+    "http 403": 88,
+    "http 404": 12,
+    "http 502": 9,
+    "http 503": 3,
+    "network-error": 1120,
+    "not media": 2,
+    "segment not playable": 106,
+    "unknown": 16001,
+    "variant fetch failed": 20
+  }
 }

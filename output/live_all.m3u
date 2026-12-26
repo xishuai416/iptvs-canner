@@ -1,6 +1,6 @@
 #EXTM3U x-tvg-url="https://raw.githubusercontent.com/CCSH/IPTV/main/e.xml.gz"
 #PLAYLIST: IPTV Canner
-#GENERATED_AT: 2026-12-26 12:38:46 +08:00
+#GENERATED_AT: 2026-12-26 12:55:47 +08:00
 #EXTINF:-1 tvg-id="CCTV11.cn" tvg-name="CCTV-11" tvg-logo="https://i.imgur.com/CjOWx7L.png" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",CCTV-11
 http://183.196.25.171:808/hls/11/index.m3u8
 #EXTINF:-1 tvg-id="CCTV12.cn" tvg-name="CCTV-12" tvg-logo="https://i.imgur.com/3yTuiOM.png" x-source="hujingguang/ChinaIPTV" x-latency="0" x-speed="0.0",CCTV-12
