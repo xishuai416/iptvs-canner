@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-26 21:27:10 +08:00",
+  "generated_at": "2026-12-27 06:05:09 +08:00",
   "probe": true,
   "repos": [
     {
       "name": "CCSH/IPTV",
-      "sha": "7ef6a87ca83c7a2207557e2df05fece22aa2fc30",
+      "sha": "b86356f496a56fe419db664fa9b79456d9d5823c",
       "candidate_files": 4,
       "selected_files": 4,
       "files": [
@@ -28,7 +28,7 @@
     },
     {
       "name": "vbskycn/iptv",
-      "sha": "95dadbe0c7e29b2e3e2aaee02ed646df9c2ac0b6",
+      "sha": "9f841335e9af6a2015d7836d868a24b28444abb3",
       "candidate_files": 7,
       "selected_files": 4,
       "files": [
@@ -37,11 +37,11 @@
         "tv/iptv6.m3u",
         "tv/iptv6.txt"
       ],
-      "entries": 674
+      "entries": 694
     },
     {
       "name": "best-fan/iptv-sources",
-      "sha": "fef6d9871c5e5e5cdc34f60485798d363f028c09",
+      "sha": "60a452dd24483bc00bdac8a34eb1ef031911d914",
       "candidate_files": 8,
       "selected_files": 8,
       "files": [
@@ -54,11 +54,11 @@
         "cn_province.m3u8",
         "cn_province_status.m3u8"
       ],
-      "entries": 1644
+      "entries": 1484
     },
     {
       "name": "hujingguang/ChinaIPTV",
-      "sha": "56cd30189ee39cda3f1e621618ce3312abde800b",
+      "sha": "02e56b79a4d9426c9e17344147cf8ae020869597",
       "candidate_files": 15,
       "selected_files": 15,
       "files": [
@@ -78,7 +78,7 @@
         "grouped.m3u8",
         "xxx.m3u8"
       ],
-      "entries": 662
+      "entries": 659
     },
     {
       "name": "kimwang1978/collect-txt",
@@ -91,37 +91,47 @@
       "entries": 7451
     }
   ],
-  "raw_entries": 28209,
-  "unique_urls": 12164,
-  "probed": 6149,
-  "skipped_cached": 6015,
-  "all_channels": 2955,
-  "channels": 1879,
+  "raw_entries": 28066,
+  "unique_urls": 12118,
+  "probed": 10083,
+  "skipped_cached": 2035,
+  "all_channels": 2957,
+  "channels": 1853,
   "changed_repos": [
     "CCSH/IPTV",
     "vbskycn/iptv",
+    "best-fan/iptv-sources",
     "hujingguang/ChinaIPTV"
   ],
-  "added_channels": 111,
-  "removed_channels": 17,
+  "added_channels": 18,
+  "removed_channels": 44,
   "failure_reasons": {
-    "audio-only": 18,
-    "empty body": 106,
-    "http 400": 1,
-    "http 401": 7,
-    "http 403": 144,
-    "http 404": 72,
-    "http 410": 7,
+    "audio-only": 19,
+    "empty body": 453,
+    "http 400": 15,
+    "http 401": 16,
+    "http 403": 349,
+    "http 404": 342,
+    "http 405": 1,
+    "http 406": 19,
+    "http 410": 11,
+    "http 418": 5,
     "http 421": 3,
-    "http 458": 1,
-    "http 502": 6,
-    "http 503": 20,
-    "key-fetch-failed": 23,
-    "network-error": 1260,
-    "not media": 419,
-    "segment not playable": 1337,
-    "unknown": 13936,
-    "variant fetch failed": 199,
-    "vod-loop": 1503
+    "http 429": 17,
+    "http 444": 5,
+    "http 458": 11,
+    "http 500": 40,
+    "http 502": 41,
+    "http 503": 11,
+    "http 511": 2,
+    "http 521": 21,
+    "http 660": 11,
+    "key-fetch-failed": 25,
+    "network-error": 5500,
+    "not media": 1121,
+    "segment not playable": 1468,
+    "unknown": 7911,
+    "variant fetch failed": 211,
+    "vod-loop": 1504
   }
 }
