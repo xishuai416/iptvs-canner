@@ -35,7 +35,7 @@ jobs:
         run: |
           ARCH="${{ github.event.inputs.arch || 'amd64' }}"
           BIN="iptvs-canner-linux-${ARCH}"
-          gh release download v1.1.1 --pattern "$BIN" --dir /tmp/canner
+          gh release download v1.1.2 --pattern "$BIN" --dir /tmp/canner
           chmod +x "/tmp/canner/$BIN"
           "/tmp/canner/$BIN" -h 2>&1 | head -10 || true
           echo "BIN=$BIN" >> "$GITHUB_ENV"
