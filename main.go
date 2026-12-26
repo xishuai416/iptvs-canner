@@ -46,6 +46,7 @@ type Settings struct {
 	EPGURL               string   `json:"epg_url"`
 	ExcludeURLPatterns   []string `json:"exclude_url_patterns"`
 	ExcludeGroupPatterns []string `json:"exclude_group_patterns"`
+	ExcludeNamePatterns  []string `json:"exclude_name_patterns"`
 }
 
 type Entry struct {
@@ -400,7 +401,22 @@ var (
 	bandwidthRe = regexp.MustCompile(`BANDWIDTH=(\d+)`)
 	mapURIRe    = regexp.MustCompile(`#EXT-X-MAP:URI="([^"]+)"`)
 	keyMethodRe = regexp.MustCompile(`#EXT-X-KEY:.*METHOD=([^,\s]+)`)
+	codecsRe    = regexp.MustCompile(`CODECS="([^"]+)"`)
 )
+
+func isAudioOnlyVariant(line string) bool {
+	m := codecsRe.FindStringSubmatch(line)
+	if len(m) < 2 {
+		return false
+	}
+	c := strings.ToLower(m[1])
+	for _, v := range []string{"avc", "hvc", "hev", "vp9", "av1", "mp4v", "mpeg2", "h264", "h265"} {
+		if strings.Contains(c, v) {
+			return false
+		}
+	}
+	return true
+}
 
 func fetchSmall(raw string, client *http.Client, limit int, withRange bool) ([]byte, int, string, time.Duration, error) {
 	req, err := http.NewRequest(http.MethodGet, raw, nil)
@@ -513,17 +529,24 @@ func probeURL(raw string, client *http.Client, probeBytes int) (bool, int, float
 				uri string
 			}
 			var vs []variant
+			audioOnly := true
 			for i, line := range lines {
 				if strings.HasPrefix(line, "#EXT-X-STREAM-INF") && i+1 < len(lines) {
 					bw := 0
 					if m := bandwidthRe.FindStringSubmatch(line); len(m) > 1 {
 						bw, _ = strconv.Atoi(m[1])
 					}
+					if !isAudioOnlyVariant(line) {
+						audioOnly = false
+					}
 					vs = append(vs, variant{bw, strings.TrimSpace(lines[i+1])})
 				}
 			}
 			if len(vs) == 0 {
 				return false, latency, speed, "master without variant"
+			}
+			if audioOnly {
+				return false, latency, speed, "audio-only"
 			}
 			sort.Slice(vs, func(i, j int) bool { return vs[i].bw > vs[j].bw })
 			if len(vs) > 4 {
@@ -544,6 +567,9 @@ func probeURL(raw string, client *http.Client, probeBytes int) (bool, int, float
 		for _, item := range playlists {
 			if isDRM(item.text) {
 				continue
+			}
+			if strings.Contains(item.text, "#EXT-X-ENDLIST") || strings.Contains(item.text, "#EXT-X-PLAYLIST-TYPE:VOD") {
+				return false, latency, speed, "vod-loop"
 			}
 			segs := segmentURIs(item.text)
 			if len(segs) == 0 {
@@ -657,9 +683,10 @@ func runProbeFile(path string, settings Settings, outDir string) error {
 	all := parseText(string(data), "local-probe", filepath.Base(path), 100)
 	badURL := compilePatterns(settings.ExcludeURLPatterns)
 	badGroup := compilePatterns(settings.ExcludeGroupPatterns)
+	badName := compilePatterns(settings.ExcludeNamePatterns)
 	byURL := map[string]Entry{}
 	for _, e := range all {
-		if matchAny(badURL, e.URL) || matchAny(badGroup, e.Group) {
+		if matchAny(badURL, e.URL) || matchAny(badGroup, e.Group) || matchAny(badName, e.Display) {
 			continue
 		}
 		k := urlKey(e.URL)
@@ -888,9 +915,10 @@ func main() {
 
 		badURL := compilePatterns(settings.ExcludeURLPatterns)
 		badGroup := compilePatterns(settings.ExcludeGroupPatterns)
+		badName := compilePatterns(settings.ExcludeNamePatterns)
 		candidates := make([]Entry, 0, len(byURL))
 		for _, e := range byURL {
-			if matchAny(badURL, e.URL) || matchAny(badGroup, e.Group) {
+			if matchAny(badURL, e.URL) || matchAny(badGroup, e.Group) || matchAny(badName, e.Display) {
 				continue
 			}
 			candidates = append(candidates, e)

@@ -41,6 +41,18 @@ func TestIsMediaBytesShortTS(t *testing.T) {
 	}
 }
 
+func TestIsAudioOnlyVariant(t *testing.T) {
+	if !isAudioOnlyVariant(`#EXT-X-STREAM-INF:BANDWIDTH=128000,CODECS="mp4a.40.2"`) {
+		t.Fatal("audio-only variant should be detected")
+	}
+	if isAudioOnlyVariant(`#EXT-X-STREAM-INF:BANDWIDTH=1200000,CODECS="avc1.64001f,mp4a.40.2"`) {
+		t.Fatal("video+audio variant should not be audio-only")
+	}
+	if isAudioOnlyVariant(`#EXT-X-STREAM-INF:BANDWIDTH=1200000`) {
+		t.Fatal("variant without CODECS should not be assumed audio-only")
+	}
+}
+
 func TestNormName(t *testing.T) {
 	if normName("CCTV-1 高清") != "CCTV1" || normName("ＣＣＴＶ５＋") != "CCTV5+" {
 		t.Fatalf("unexpected norm: %s / %s", normName("CCTV-1 高清"), normName("ＣＣＴＶ５＋"))
