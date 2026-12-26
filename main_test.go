@@ -25,6 +25,22 @@ func TestParseTextTXT(t *testing.T) {
 	}
 }
 
+func TestIsMediaBytesShortTS(t *testing.T) {
+	body := make([]byte, 188)
+	body[0] = 0x47
+	// 188-byte buffer: only byte 0 is 0x47, must not panic
+	if isMediaBytes(body, "application/octet-stream") {
+		t.Fatalf("188-byte body without second sync should not be accepted")
+	}
+	// 200-byte buffer with sync at 0 and 188
+	b2 := make([]byte, 200)
+	b2[0] = 0x47
+	b2[188] = 0x47
+	if !isMediaBytes(b2, "application/octet-stream") {
+		t.Fatalf("200-byte TS with two sync bytes should be accepted")
+	}
+}
+
 func TestNormName(t *testing.T) {
 	if normName("CCTV-1 高清") != "CCTV1" || normName("ＣＣＴＶ５＋") != "CCTV5+" {
 		t.Fatalf("unexpected norm: %s / %s", normName("CCTV-1 高清"), normName("ＣＣＴＶ５＋"))

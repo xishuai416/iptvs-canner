@@ -424,8 +424,10 @@ func isMediaBytes(body []byte, ctype string) bool {
 	if len(body) >= 3 && string(body[:3]) == "FLV" {
 		return true
 	}
-	if len(body) >= 188 && body[0] == 0x47 && body[188] == 0x47 && body[376] == 0x47 {
-		return true
+	if len(body) >= 189 && body[0] == 0x47 && body[188] == 0x47 {
+		if len(body) < 377 || body[376] == 0x47 {
+			return true
+		}
 	}
 	if len(body) >= 12 && string(body[4:8]) == "ftyp" {
 		return true
@@ -650,14 +652,17 @@ func runProbeFile(path string, settings Settings, outDir string) error {
 		go func() {
 			defer pw.Done()
 			for e := range jobs {
-				ok, latency, speed, _ := probeURL(e.URL, client, settings.ProbeBytes)
-				if ok {
-					e.Latency = latency
-					e.Speed = speed
-					mu.Lock()
-					alive = append(alive, e)
-					mu.Unlock()
-				}
+				func() {
+					defer func() { _ = recover() }()
+					ok, latency, speed, _ := probeURL(e.URL, client, settings.ProbeBytes)
+					if ok {
+						e.Latency = latency
+						e.Speed = speed
+						mu.Lock()
+						alive = append(alive, e)
+						mu.Unlock()
+					}
+				}()
 			}
 		}()
 	}
@@ -908,26 +913,35 @@ func main() {
 				go func() {
 					defer pw.Done()
 					for e := range jobs {
-						ok, latency, speed, _ := probeURL(e.URL, client, settings.ProbeBytes)
-						k := urlKey(e.URL)
-						mu.Lock()
-						if ok {
-							e.Latency = latency
-							e.Speed = speed
-							alive = append(alive, e)
-							delete(failures, k)
-						} else {
-							rec := failures[k]
-							rec.Fails++
-							rec.LastFail = now.Format(time.RFC3339)
-							hours := 6 * (1 << min(rec.Fails-1, 4)) // 6h,12h,24h,48h,96h
-							if hours > 96 {
-								hours = 96
+						func() {
+							defer func() {
+								if r := recover(); r != nil {
+									mu.Lock()
+									failures[urlKey(e.URL)] = FailRec{Fails: 1, NextTry: time.Now().UTC().Add(6 * time.Hour).Format(time.RFC3339)}
+									mu.Unlock()
+								}
+							}()
+							ok, latency, speed, _ := probeURL(e.URL, client, settings.ProbeBytes)
+							k := urlKey(e.URL)
+							mu.Lock()
+							if ok {
+								e.Latency = latency
+								e.Speed = speed
+								alive = append(alive, e)
+								delete(failures, k)
+							} else {
+								rec := failures[k]
+								rec.Fails++
+								rec.LastFail = now.Format(time.RFC3339)
+								hours := 6 * (1 << min(rec.Fails-1, 4)) // 6h,12h,24h,48h,96h
+								if hours > 96 {
+									hours = 96
+								}
+								rec.NextTry = now.Add(time.Duration(hours) * time.Hour).Format(time.RFC3339)
+								failures[k] = rec
 							}
-							rec.NextTry = now.Add(time.Duration(hours) * time.Hour).Format(time.RFC3339)
-							failures[k] = rec
-						}
-						mu.Unlock()
+							mu.Unlock()
+						}()
 					}
 				}()
 			}
