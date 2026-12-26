@@ -394,44 +394,158 @@ func loadRepo(item RepoConfig, cacheDir string, depth int) RepoResult {
 	return res
 }
 
-func probeURL(raw string, client *http.Client, probeBytes int) (bool, int, float64) {
+var (
+	bandwidthRe = regexp.MustCompile(`BANDWIDTH=(\d+)`)
+	mapURIRe    = regexp.MustCompile(`#EXT-X-MAP:URI="([^"]+)"`)
+	keyMethodRe = regexp.MustCompile(`#EXT-X-KEY:.*METHOD=([^,\s]+)`)
+)
+
+func fetchSmall(raw string, client *http.Client, limit int) ([]byte, int, string, time.Duration, error) {
 	req, err := http.NewRequest(http.MethodGet, raw, nil)
 	if err != nil {
-		return false, 0, 0
+		return nil, 0, "", 0, err
 	}
 	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) IPTV-Canner/1.0")
 	req.Header.Set("Accept", "*/*")
-	req.Header.Set("Range", fmt.Sprintf("bytes=0-%d", probeBytes-1))
 	start := time.Now()
 	resp, err := client.Do(req)
 	if err != nil {
-		return false, 0, 0
+		return nil, 0, "", time.Since(start), err
 	}
 	defer resp.Body.Close()
-	if resp.StatusCode >= 400 {
-		return false, 0, 0
-	}
-	body, _ := io.ReadAll(io.LimitReader(resp.Body, int64(probeBytes)))
-	elapsed := time.Since(start)
+	body, _ := io.ReadAll(io.LimitReader(resp.Body, int64(limit)))
+	return body, resp.StatusCode, strings.ToLower(resp.Header.Get("Content-Type")), time.Since(start), nil
+}
+
+func isMediaBytes(body []byte, ctype string) bool {
 	if len(body) == 0 {
-		return false, 0, 0
+		return false
 	}
-	ctype := strings.ToLower(resp.Header.Get("Content-Type"))
-	head := bytes.TrimSpace(body)
-	ok := false
-	if bytes.HasPrefix(head, []byte("#EXTM3U")) || bytes.Contains(body[:min(len(body), 2048)], []byte("#EXTINF")) {
-		ok = true
-	} else if len(body) >= 3 && string(body[:3]) == "FLV" {
-		ok = true
-	} else if len(body) >= 188 && body[0] == 0x47 && body[188] == 0x47 {
-		ok = true
-	} else if strings.HasPrefix(ctype, "video/") || strings.HasPrefix(ctype, "audio/") ||
-		strings.HasPrefix(ctype, "application/octet-stream") || strings.HasPrefix(ctype, "binary/") {
-		ok = true
+	if len(body) >= 3 && string(body[:3]) == "FLV" {
+		return true
+	}
+	if len(body) >= 188 && body[0] == 0x47 && body[188] == 0x47 && body[376] == 0x47 {
+		return true
+	}
+	if len(body) >= 12 && string(body[4:8]) == "ftyp" {
+		return true
+	}
+	if len(body) >= 2 && body[0] == 0xFF && (body[1]&0xF0) == 0xF0 {
+		return true // ADTS AAC / MP3
+	}
+	if strings.HasPrefix(ctype, "video/") || strings.HasPrefix(ctype, "audio/") {
+		head := strings.ToLower(strings.TrimSpace(string(body[:min(len(body), 128)])))
+		if !strings.HasPrefix(head, "<html") && !strings.HasPrefix(head, "<!doctype") &&
+			!strings.HasPrefix(head, "{") && !strings.HasPrefix(head, "<?xml") {
+			return true
+		}
+	}
+	return false
+}
+
+// probeURL validates not just a 200 response, but that a real playable media
+// segment can be fetched. Returns (ok, latency_ms, speed_kbps, reason).
+func probeURL(raw string, client *http.Client, probeBytes int) (bool, int, float64, string) {
+	body, status, ctype, elapsed, err := fetchSmall(raw, client, probeBytes)
+	if err != nil {
+		return false, 0, 0, "fetch: " + err.Error()
+	}
+	if status >= 400 {
+		return false, 0, 0, fmt.Sprintf("http %d", status)
+	}
+	if len(body) == 0 {
+		return false, 0, 0, "empty body"
 	}
 	latency := int(elapsed.Milliseconds())
 	speed := float64(len(body)*8) / max(elapsed.Seconds(), 0.001) / 1000
-	return ok, latency, speed
+	head := bytes.TrimSpace(body)
+	text := string(body[:min(len(body), 8192)])
+
+	if bytes.HasPrefix(head, []byte("#EXTM3U")) || bytes.Contains(body[:min(len(body), 2048)], []byte("#EXTINF")) {
+		if keyMethodRe.MatchString(text) {
+			m := keyMethodRe.FindStringSubmatch(text)
+			if strings.Contains(strings.ToUpper(m[1]), "SAMPLE-AES") {
+				return false, latency, speed, "DRM/SAMPLE-AES"
+			}
+		}
+		playlist := text
+		base := raw
+		// HLS master playlist: resolve highest-bandwidth variant first
+		if strings.Contains(text, "#EXT-X-STREAM-INF") {
+			lines := strings.Split(text, "\n")
+			bestBW, bestURI := -1, ""
+			for i, line := range lines {
+				if strings.HasPrefix(line, "#EXT-X-STREAM-INF") && i+1 < len(lines) {
+					bw := 0
+					if m := bandwidthRe.FindStringSubmatch(line); len(m) > 1 {
+						bw, _ = strconv.Atoi(m[1])
+					}
+					if bw > bestBW {
+						bestBW = bw
+						bestURI = strings.TrimSpace(lines[i+1])
+					}
+				}
+			}
+			if bestURI == "" {
+				return false, latency, speed, "master without variant"
+			}
+			variant := urllibJoin(base, bestURI)
+			vbody, vstatus, _, _, verr := fetchSmall(variant, client, probeBytes)
+			if verr != nil || vstatus >= 400 || len(vbody) == 0 {
+				return false, latency, speed, "variant fetch failed"
+			}
+			playlist = string(vbody[:min(len(vbody), 8192)])
+			base = variant
+			if keyMethodRe.MatchString(playlist) {
+				m := keyMethodRe.FindStringSubmatch(playlist)
+				if strings.Contains(strings.ToUpper(m[1]), "SAMPLE-AES") {
+					return false, latency, speed, "DRM/SAMPLE-AES"
+				}
+			}
+		}
+		// Prefer EXT-X-MAP init segment if present, otherwise first media segment
+		segURI := ""
+		if m := mapURIRe.FindStringSubmatch(playlist); len(m) > 1 {
+			segURI = m[1]
+		} else {
+			for _, line := range strings.Split(playlist, "\n") {
+				line = strings.TrimSpace(line)
+				if line == "" || strings.HasPrefix(line, "#") {
+					continue
+				}
+				if strings.HasPrefix(line, "http://") || strings.HasPrefix(line, "https://") || !strings.Contains(line, ":") {
+					segURI = line
+					break
+				}
+			}
+		}
+		if segURI == "" {
+			return false, latency, speed, "no media segment"
+		}
+		segURL := urllibJoin(base, segURI)
+		sbody, sstatus, sctype, _, serr := fetchSmall(segURL, client, 4096)
+		if serr != nil || sstatus >= 400 || !isMediaBytes(sbody, sctype) {
+			return false, latency, speed, "segment not playable"
+		}
+		return true, latency, speed, "hls-ok"
+	}
+
+	if !isMediaBytes(body, ctype) {
+		return false, latency, speed, "not media"
+	}
+	return true, latency, speed, "raw-ok"
+}
+
+func urllibJoin(base, ref string) string {
+	u, err := url.Parse(ref)
+	if err != nil {
+		return ref
+	}
+	b, err := url.Parse(base)
+	if err != nil {
+		return ref
+	}
+	return b.ResolveReference(u).String()
 }
 
 func max(a, b float64) float64 {
@@ -536,7 +650,7 @@ func runProbeFile(path string, settings Settings, outDir string) error {
 		go func() {
 			defer pw.Done()
 			for e := range jobs {
-				ok, latency, speed := probeURL(e.URL, client, settings.ProbeBytes)
+				ok, latency, speed, _ := probeURL(e.URL, client, settings.ProbeBytes)
 				if ok {
 					e.Latency = latency
 					e.Speed = speed
@@ -602,6 +716,7 @@ func main() {
 	interval := flag.Float64("interval", 0, "hours between runs (0 = run once, for Docker)")
 	probeFile := flag.String("probe-file", "", "probe an existing M3U/TXT locally and write live_cn.m3u (no git clone)")
 	noFailCache := flag.Bool("no-failcache", false, "ignore failure cooldown cache and probe all URLs")
+	checkURL := flag.String("check-url", "", "diagnose a single stream URL (status, headers, segment)")
 	flag.Parse()
 
 	var rf ReposFile
@@ -624,6 +739,19 @@ func main() {
 	}
 	if *noProbe {
 		settings.Probe = false
+	}
+
+	if *checkURL != "" {
+		client := &http.Client{Timeout: time.Duration(settings.ProbeTimeout) * time.Second}
+		body, status, ctype, elapsed, err := fetchSmall(*checkURL, client, settings.ProbeBytes)
+		fmt.Printf("URL: %s\nHTTP: %d  Content-Type: %s  Time: %v  Err: %v\n", *checkURL, status, ctype, elapsed, err)
+		if len(body) > 0 {
+			preview := string(body[:min(len(body), 400)])
+			fmt.Printf("Body preview:\n%s\n", preview)
+		}
+		ok, latency, speed, reason := probeURL(*checkURL, client, settings.ProbeBytes)
+		fmt.Printf("Probe: ok=%v latency=%dms speed=%.1fKB/s reason=%s\n", ok, latency, speed, reason)
+		return
 	}
 
 	if *probeFile != "" {
@@ -780,7 +908,7 @@ func main() {
 				go func() {
 					defer pw.Done()
 					for e := range jobs {
-						ok, latency, speed := probeURL(e.URL, client, settings.ProbeBytes)
+						ok, latency, speed, _ := probeURL(e.URL, client, settings.ProbeBytes)
 						k := urlKey(e.URL)
 						mu.Lock()
 						if ok {

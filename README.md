@@ -5,6 +5,8 @@
 - `output/live_all.m3u`：**未测速筛选**，保留所有上游去重后的 URL（同频道的多条备用线路也全部保留，全量基准）
 - `output/live.m3u`：**测速筛选后**，每个频道只留一条活着且延迟/速率最优的线路（本地 Docker 带 `-probe` 时生效）
 
+> 测速校验采用「真实可播」标准：对 HLS 会继续拉取主清单指定的最高码率子清单以及**首个媒体分片**并校验 TS/MP4/FLV/AAC 魔数；对裸流不再仅凭 `Content-Type: application/octet-stream` 放行，且会排除 `SAMPLE-AES` DRM 流。这样能过滤掉大量「主清单 200 但子清单/分片实际 404、DNS 失败或返回错误页」的假活源，减少播放器报「功能未实现」。
+
 > 注意：GitHub Actions 与本地 Docker 均默认开启 `-probe` 测速，`live.m3u` 为筛活版，`live_all.m3u` 为未筛选全量版。runner 在境外，筛活结果反映的是 runner 网络；想要最贴近实际观看环境的结果，仍推荐本地 Docker（`docker compose up -d`）。`report.json` 的 `probe` 字段确认本轮是否测速，`channels` 与 `all_channels` 的差值即筛掉的数量。
 
 另附 `live.txt` / `live_all.txt`、`changes.md`、`report.json`，并记录每个仓库的 commit SHA 与频道集合，实现动态增删。
@@ -74,6 +76,8 @@ http://<Docker主机IP>:8080/...   # 也可直接把 ./output/live.m3u 挂到任
 ./iptvs-canner -max-urls 100 -probe                  # 快速试跑
 # 只在本机对已有全量列表测速，生成国内可达的 live_cn.m3u（不 git clone）
 ./iptvs-canner -probe-file output/live_all.m3u -out output
+# 诊断单个链接为什么播放不了（会检查主清单、子清单和第一个媒体分片）
+./iptvs-canner -check-url "https://example.com/live.m3u8"
 
 ```
 
