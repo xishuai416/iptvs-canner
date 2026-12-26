@@ -1,7 +1,7 @@
 {
-  "alive_channels": 677,
-  "alive_urls": 1751,
-  "generated_at": "2026-12-26 13:46:35 +08:00",
-  "probed": 9304,
-  "source": "clean_input.m3u"
+  "alive_channels": 514,
+  "alive_urls": 1884,
+  "generated_at": "2026-12-26 14:55:26 +08:00",
+  "probed": 12167,
+  "source": "live_all_input.m3u"
 }

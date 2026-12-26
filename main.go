@@ -49,6 +49,7 @@ type Settings struct {
 	ExcludeGroupPatterns []string `json:"exclude_group_patterns"`
 	ExcludeNamePatterns  []string `json:"exclude_name_patterns"`
 	FFProbe              bool     `json:"ffprobe"`
+	FFProbeWorkers       int      `json:"ffprobe_workers"`
 	StrictCodecs         bool     `json:"strict_codecs"`
 }
 
@@ -492,6 +493,72 @@ type ffprobeOut struct {
 }
 
 // ffprobeCheck verifies the stream actually decodes to a supported video track.
+func ffWorkers(settings Settings) int {
+	if settings.FFProbeWorkers > 0 {
+		return settings.FFProbeWorkers
+	}
+	w := settings.Workers / 4
+	if w < 16 {
+		w = 16
+	}
+	if w > 48 {
+		w = 48
+	}
+	return w
+}
+
+func probeTimeoutFF(t int) int {
+	if t < 10 {
+		return 10
+	}
+	return t
+}
+
+func ffprobeFilter(entries []Entry, timeoutSec, workers int, failures map[string]FailRec, mu *sync.Mutex) []Entry {
+	if _, err := exec.LookPath("ffprobe"); err != nil {
+		fmt.Println("ffprobe not found, skipping decode validation")
+		return entries
+	}
+	if workers < 1 {
+		workers = 8
+	}
+	now := time.Now().UTC()
+	var out []Entry
+	var omu sync.Mutex
+	sem := make(chan struct{}, workers)
+	var wg sync.WaitGroup
+	for _, e := range entries {
+		wg.Add(1)
+		sem <- struct{}{}
+		go func(item Entry) {
+			defer wg.Done()
+			defer func() { <-sem }()
+			ok, reason := ffprobeCheck(item.URL, timeoutSec)
+			if ok {
+				omu.Lock()
+				out = append(out, item)
+				omu.Unlock()
+				if failures != nil {
+					mu.Lock()
+					delete(failures, urlKey(item.URL))
+					mu.Unlock()
+				}
+			} else if failures != nil {
+				mu.Lock()
+				rec := failures[urlKey(item.URL)]
+				rec.Fails++
+				rec.LastFail = now.Format(time.RFC3339)
+				rec.NextTry = now.Add(6 * time.Hour).Format(time.RFC3339)
+				rec.Reason = reason
+				failures[urlKey(item.URL)] = rec
+				mu.Unlock()
+			}
+		}(e)
+	}
+	wg.Wait()
+	return out
+}
+
 func ffprobeCheck(raw string, timeoutSec int) (bool, string) {
 	if _, err := exec.LookPath("ffprobe"); err != nil {
 		return true, "ffprobe-missing"
@@ -500,6 +567,7 @@ func ffprobeCheck(raw string, timeoutSec int) (bool, string) {
 	defer cancel()
 	us := strconv.Itoa(timeoutSec * 1000000)
 	cmd := exec.CommandContext(ctx, "ffprobe", "-v", "error", "-rw_timeout", us,
+		"-analyzeduration", "3000000", "-probesize", "2000000",
 		"-show_entries", "stream=codec_type,codec_name,profile,width,height",
 		"-of", "json", raw)
 	out, err := cmd.Output()
@@ -790,11 +858,6 @@ func runProbeFile(path string, settings Settings, outDir string) error {
 				func() {
 					defer func() { _ = recover() }()
 					ok, latency, speed, _ := probeURL(e.URL, client, settings.ProbeBytes)
-					if ok && settings.FFProbe {
-						if ffOK, _ := ffprobeCheck(e.URL, settings.ProbeTimeout); !ffOK {
-							ok = false
-						}
-					}
 					if ok {
 						e.Latency = latency
 						e.Speed = speed
@@ -811,6 +874,10 @@ func runProbeFile(path string, settings Settings, outDir string) error {
 	}
 	close(jobs)
 	pw.Wait()
+	if settings.FFProbe && len(alive) > 0 {
+		fmt.Printf("[2b/3] FFProbe decode validation on %d HTTP-alive URLs ...\n", len(alive))
+		alive = ffprobeFilter(alive, probeTimeoutFF(settings.ProbeTimeout), ffWorkers(settings), nil, nil)
+	}
 
 	byChannel := map[string]Entry{}
 	for _, e := range alive {
@@ -1068,11 +1135,6 @@ func main() {
 								}
 							}()
 							ok, latency, speed, reason := probeURL(e.URL, client, settings.ProbeBytes)
-							if ok && settings.FFProbe {
-								if ffOK, ffReason := ffprobeCheck(e.URL, settings.ProbeTimeout); !ffOK {
-									ok, reason = false, ffReason
-								}
-							}
 							k := urlKey(e.URL)
 							mu.Lock()
 							if ok {
@@ -1102,6 +1164,10 @@ func main() {
 			}
 			close(jobs)
 			pw.Wait()
+			if settings.FFProbe && len(alive) > 0 {
+				fmt.Printf("[2b/4] FFProbe decode validation on %d HTTP-alive URLs ...\n", len(alive))
+				alive = ffprobeFilter(alive, probeTimeoutFF(settings.ProbeTimeout), ffWorkers(settings), failures, &mu)
+			}
 			if !*noFailCache {
 				_ = writeJSON(failFile, failures)
 			}

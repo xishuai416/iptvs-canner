@@ -6,6 +6,7 @@
   "probe_bytes": 16384,
   "max_urls": 0,
   "ffprobe": true,
+  "ffprobe_workers": 32,
   "strict_codecs": true,
   "epg_url": "https://raw.githubusercontent.com/CCSH/IPTV/main/e.xml.gz",
   "exclude_url_patterns": [
