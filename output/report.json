@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-26 02:54:09 +08:00",
+  "generated_at": "2026-12-26 12:38:46 +08:00",
   "probe": true,
   "repos": [
     {
       "name": "CCSH/IPTV",
-      "sha": "f6fbb9cd3d61d07e9f95414b5a4c997384a99c9b",
+      "sha": "8ddc988023487e94ffa791ae46f0fca3981be8d1",
       "candidate_files": 12,
       "selected_files": 12,
       "files": [
@@ -21,22 +21,22 @@
         "live_lite.m3u",
         "live_lite.txt"
       ],
-      "entries": 66285
+      "entries": 66733
     },
     {
       "name": "Metruee/IPTV4self",
-      "sha": "28ac474fb150f0465e9fc5c6fb651c2db841be0b",
+      "sha": "918189b2ced2360dd27b22969004ff7e5b98aa08",
       "candidate_files": 2,
       "selected_files": 2,
       "files": [
         "output/cn.m3u",
         "output/iptv.m3u"
       ],
-      "entries": 2847
+      "entries": 2830
     },
     {
       "name": "vbskycn/iptv",
-      "sha": "6d2f5ddf3c6a895768c355b63d684b97749849a0",
+      "sha": "c60184e1c7cc4bfaa8f4213d5d07145442e77ba7",
       "candidate_files": 7,
       "selected_files": 4,
       "files": [
@@ -45,11 +45,11 @@
         "tv/iptv6.m3u",
         "tv/iptv6.txt"
       ],
-      "entries": 736
+      "entries": 691
     },
     {
       "name": "best-fan/iptv-sources",
-      "sha": "e10e9aba1c512d9fdf72fe2a1e2daae799ce24bc",
+      "sha": "fef6d9871c5e5e5cdc34f60485798d363f028c09",
       "candidate_files": 8,
       "selected_files": 8,
       "files": [
@@ -62,11 +62,11 @@
         "cn_province.m3u8",
         "cn_province_status.m3u8"
       ],
-      "entries": 1528
+      "entries": 1644
     },
     {
       "name": "hujingguang/ChinaIPTV",
-      "sha": "59423203418233110ad250f0c736f40ad4b8f6d1",
+      "sha": "de95fe810c9537368e6e3f42f7b2ead43754fb3b",
       "candidate_files": 15,
       "selected_files": 15,
       "files": [
@@ -90,26 +90,29 @@
     },
     {
       "name": "kimwang1978/collect-txt",
-      "sha": "4b11303d747a7255cf65096b8e636506602e377d",
+      "sha": "3fd959bb59b9a85ad466597c139242dda1612007",
       "candidate_files": 1,
       "selected_files": 1,
       "files": [
         "bbxx365_lite.m3u"
       ],
-      "entries": 7527
+      "entries": 7451
     }
   ],
-  "raw_entries": 79584,
-  "unique_urls": 36568,
-  "probed": 36568,
+  "raw_entries": 80010,
+  "unique_urls": 36776,
+  "probed": 36776,
   "skipped_cached": 0,
-  "all_channels": 22137,
-  "channels": 19320,
+  "all_channels": 22158,
+  "channels": 17170,
   "changed_repos": [
     "CCSH/IPTV",
+    "Metruee/IPTV4self",
     "vbskycn/iptv",
-    "hujingguang/ChinaIPTV"
+    "best-fan/iptv-sources",
+    "hujingguang/ChinaIPTV",
+    "kimwang1978/collect-txt"
   ],
-  "added_channels": 445,
-  "removed_channels": 2047
+  "added_channels": 254,
+  "removed_channels": 2404
 }
