@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-27 06:05:09 +08:00",
+  "generated_at": "2026-12-27 13:59:54 +08:00",
   "probe": true,
   "repos": [
     {
       "name": "CCSH/IPTV",
-      "sha": "b86356f496a56fe419db664fa9b79456d9d5823c",
+      "sha": "b573e52b45d7845f1fc0cdc7207cbf220da5fb8e",
       "candidate_files": 4,
       "selected_files": 4,
       "files": [
@@ -13,22 +13,22 @@
         "live_lite.m3u",
         "live_lite.txt"
       ],
-      "entries": 14948
+      "entries": 14910
     },
     {
       "name": "Metruee/IPTV4self",
-      "sha": "918189b2ced2360dd27b22969004ff7e5b98aa08",
+      "sha": "f67c51df480e6e4fa902c98964056cdaf7e42bf8",
       "candidate_files": 2,
       "selected_files": 2,
       "files": [
         "output/cn.m3u",
         "output/iptv.m3u"
       ],
-      "entries": 2830
+      "entries": 2609
     },
     {
       "name": "vbskycn/iptv",
-      "sha": "9f841335e9af6a2015d7836d868a24b28444abb3",
+      "sha": "4ee2de6080f95071d678c1586313aa0865c5aa59",
       "candidate_files": 7,
       "selected_files": 4,
       "files": [
@@ -37,7 +37,7 @@
         "tv/iptv6.m3u",
         "tv/iptv6.txt"
       ],
-      "entries": 694
+      "entries": 704
     },
     {
       "name": "best-fan/iptv-sources",
@@ -58,7 +58,7 @@
     },
     {
       "name": "hujingguang/ChinaIPTV",
-      "sha": "02e56b79a4d9426c9e17344147cf8ae020869597",
+      "sha": "554c5a68dd78ae0f4a95bc5d44dedddc2909d29f",
       "candidate_files": 15,
       "selected_files": 15,
       "files": [
@@ -78,60 +78,61 @@
         "grouped.m3u8",
         "xxx.m3u8"
       ],
-      "entries": 659
+      "entries": 661
     },
     {
       "name": "kimwang1978/collect-txt",
-      "sha": "3fd959bb59b9a85ad466597c139242dda1612007",
+      "sha": "f8572275424707c475dcc8339c0a39df93aa79df",
       "candidate_files": 1,
       "selected_files": 1,
       "files": [
         "bbxx365_lite.m3u"
       ],
-      "entries": 7451
+      "entries": 7441
     }
   ],
-  "raw_entries": 28066,
-  "unique_urls": 12118,
-  "probed": 10083,
-  "skipped_cached": 2035,
-  "all_channels": 2957,
-  "channels": 1853,
+  "raw_entries": 27809,
+  "unique_urls": 12093,
+  "probed": 6115,
+  "skipped_cached": 5978,
+  "all_channels": 2963,
+  "channels": 1879,
   "changed_repos": [
     "CCSH/IPTV",
+    "Metruee/IPTV4self",
     "vbskycn/iptv",
-    "best-fan/iptv-sources",
-    "hujingguang/ChinaIPTV"
+    "hujingguang/ChinaIPTV",
+    "kimwang1978/collect-txt"
   ],
-  "added_channels": 18,
-  "removed_channels": 44,
+  "added_channels": 63,
+  "removed_channels": 37,
   "failure_reasons": {
-    "audio-only": 19,
-    "empty body": 453,
+    "audio-only": 18,
+    "empty body": 404,
     "http 400": 15,
     "http 401": 16,
-    "http 403": 349,
-    "http 404": 342,
+    "http 403": 386,
+    "http 404": 334,
     "http 405": 1,
     "http 406": 19,
-    "http 410": 11,
+    "http 410": 12,
     "http 418": 5,
     "http 421": 3,
     "http 429": 17,
     "http 444": 5,
     "http 458": 11,
     "http 500": 40,
-    "http 502": 41,
-    "http 503": 11,
+    "http 502": 46,
+    "http 503": 3,
     "http 511": 2,
     "http 521": 21,
     "http 660": 11,
-    "key-fetch-failed": 25,
-    "network-error": 5500,
-    "not media": 1121,
-    "segment not playable": 1468,
-    "unknown": 7911,
-    "variant fetch failed": 211,
+    "key-fetch-failed": 22,
+    "network-error": 5447,
+    "not media": 1517,
+    "segment not playable": 1427,
+    "unknown": 7905,
+    "variant fetch failed": 209,
     "vod-loop": 1504
   }
 }
