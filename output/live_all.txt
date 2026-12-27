@@ -1,4 +1,4 @@
-# 更新时间: 2026-12-27 13:59:54 +08:00
+# 更新时间: 2026-12-27 21:37:55 +08:00
 # 由 iptvs-canner 自动合并去重生成
 Beautiful Life TV,https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8
 Bread TV,https://video.bread-tv.com:8091/hls-live24/online/index.m3u8
@@ -724,6 +724,7 @@ Visit-X TV (720p),https://stream.visit-x.tv/vxtv/live/playlist.m3u8
 广州综合,https://stream1.freetv.fun/yan-zhou-zong-he-8.ctv
 广州综合,https://stream1.freetv.fun/yan-zhou-zong-he-9.ctv
 广州综合,https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=48f6c06c32931ed1c2376b21ce91640c&txTime=18d1f31b604
+广州综合,https://tencentplaybusiness.gztv.com/live/zonghes.m3u8
 汕头文旅,http://120.77.205.62:8087/rtp/239.253.43.44:5146
 汕头文旅,http://120.77.205.62:8087/rtp/239.253.43.47:5146
 汕头文旅,http://125.89.163.44:8888/udp/239.77.1.132:5146
@@ -1059,6 +1060,7 @@ Visit-X TV (720p),https://stream.visit-x.tv/vxtv/live/playlist.m3u8
 绍兴新闻综合,https://stream1.freetv.fun/shao-xing-xin-wen-zong-he-4.m3u8
 绍兴新闻综合,https://t.freetv.fun/live/shao-xing-xin-wen-zong-he-2.m3u8
 绍兴新闻综合,https://t.freetv.fun/live/shao-xing-xin-wen-zong-he-3-1.m3u8
+绍兴电视台公共,http://live.shaoxing.com.cn/video/s10001-sxtv2/index.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]
 绍兴电视台公共,http://live.shaoxing.com.cn/video/s10001-sxtv2/index.m3u8?zzhed
 缙云新闻综合,http://l.cztvcloud.com/channels/lantian/SXjinyun1/720p.m3u8?fbl=
 缙云综合,http://l.cztvcloud.com/channels/lantian/SXjinyun1/720p.m3u8?zzhed"
@@ -2569,6 +2571,7 @@ CCTV14,http://124.228.160.201:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1
 东南卫视,http://221.2.36.34:8888/newlive/live/hls/44/live.m3u8
 东方卫视,http://222.71.90.218:8888/newlive/live/hls/19/live.m3u8
 云南卫视,http://221.213.43.82:8888/newlive/live/hls/27/live.m3u8
+云南卫视,http://p2.ioioz.com/xgplayer.php?id=https://hwapi.yntv.net/ew265l/z1z6s5.m3u8
 云南卫视,https://hwapi.yntv.net/ew265l/z1z6s5.m3u8
 兵团卫视,http://39.134.24.162/dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221226214/index.m3u8
 北京卫视,http://39.134.24.162/dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221225796/index.m3u8
@@ -2580,17 +2583,16 @@ CCTV14,http://124.228.160.201:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1
 天津卫视,https://piccpndks.v.kcdnvip.com/audio/tianjin_2/index.m3u8
 安徽卫视,http://221.2.36.34:8888/newlive/live/hls/25/live.m3u8
 山东卫视,http://120.196.232.15:8088/rrs03.hw.gmcc.net/PLTV/651/224/3221226693/1.m3u8
-山西卫视,https://livehhhttps.sxrtv.com/lsdream/q8RVWgs/1000/c2sq5R0.m3u8
 广东卫视,http://221.2.36.34:8888/newlive/live/hls/21/live.m3u8
 广西卫视,http://221.213.43.82:8888/newlive/live/hls/26/live.m3u8
 江苏卫视,http://221.2.36.34:8888/newlive/live/hls/22/live.m3u8
 江西卫视,http://221.2.36.34:8888/newlive/live/hls/48/live.m3u8
 河北卫视,http://183.196.25.171:808/hls/16/index.m3u8
-河南卫视,http://113.96.132.26/tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=70d17ceb671247b3fd96b9af1bb78e61&wsTime=1798362435&wsSession=b426b3b83725a1a2e94ac75a-179834803565810&wsIPSercert=f1ed5e80c31ab65580d88c6bbb451005&wsBindIP=2&wsserid=1168295647829026346
+河南卫视,http://113.96.132.22/tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=3f4283a54f9246ac49daa64ba4e53fc8&wsTime=1798391263&wsSession=dd38bbdd272c0a95a7abed74-179837686365516&wsIPSercert=f1ed5e80c31ab65580d88c6bbb451005&wsBindIP=2&wsserid=1168295652905245675
 河南卫视,http://221.2.36.34:8888/newlive/live/hls/33/live.m3u8
 河南卫视,http://tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=bd4a28f1e3834ff7dc1b079429f3242c&wsTime=1798315431
 浙江卫视,http://hw-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
-浙江卫视,http://zwebl02.cztv.com/live/channel01720Pnew.m3u8?auth_key=1798347980-84d3295bc10871759cd86d7bc4e5f8d3-0-9afbe819f2463d07a37449efa025307c
+浙江卫视,http://zwebl02.cztv.com/live/channel01720Pnew.m3u8?auth_key=1798376809-1d31ee614cb676290840f5f9d32d76eb-0-9babef9a94ef0d3ec5ebd9d7dcebb229
 海南卫视,https://livelyws.chinamcache.com/lyws/zb03.m3u8
 深圳卫视,http://221.2.36.34:8888/newlive/live/hls/28/live.m3u8
 湖北卫视,http://221.2.36.34:8888/newlive/live/hls/34/live.m3u8
@@ -2598,7 +2600,7 @@ CCTV14,http://124.228.160.201:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1
 贵州卫视,http://221.2.36.34:8888/newlive/live/hls/29/live.m3u8
 辽宁卫视,http://120.196.232.21:8088/rrs03.hw.gmcc.net/PLTV/651/224/3221226689/1.m3u8
 重庆卫视,http://221.2.36.34:8888/newlive/live/hls/31/live.m3u8
-重庆卫视,http://p2.ioioz.com/videojs.php?id=https://sjlivecdn9.cbg.cn/202612271306/app_2/_definst_/ls_2.stream/chunklist.m3u8
+重庆卫视,http://p2.ioioz.com/videojs.php?id=https://sjlivecdn9.cbg.cn/202612272107/app_2/_definst_/ls_2.stream/chunklist.m3u8
 陕西卫视,http://stream.snrtv.com/sxbc-star-bgsuU2.m3u8
 陕西卫视,http://stream.snrtv.com/sxbc-star-jkHJNZ.m3u8
 青海卫视,http://221.2.36.34:8888/newlive/live/hls/39/live.m3u8
@@ -2894,7 +2896,6 @@ CCTV14,http://124.228.160.201:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1
 天津卫视,http://198.204.228.26/live/tjwshd.m3u8
 天津卫视,http://204.12.221.218:8181/3m1080p/tjws.m3u8
 天津卫视,http://204.12.221.218:8181/3m1080p/tjwshd.m3u8
-天津卫视,http://222.169.85.8:9901/tsfile/live/0135_1.m3u8?key=txiptv&playlive=1&authid=0
 天津卫视,http://27.129.145.110:4433/hls/29/index.m3u8
 天津卫视,http://36.136.38.87:9901/tsfile/live/0135_1.m3u8?key=txiptv&playlive=1&authid=0
 天津卫视,http://38.75.136.137:98/gslb/dsdqca/tjwshd.m3u8?auth=test20251009
@@ -2958,7 +2959,6 @@ CCTV14,http://124.228.160.201:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1
 安徽卫视,http://38.75.136.137:98/gslb/dsdqbv/ahwshd.m3u8?auth=test20251009
 安徽卫视,http://38.75.136.137:98/gslb/dsdqpub/ahwshd.m3u8?auth=testpub
 安徽卫视,http://61.136.172.236:9901/tsfile/live/0130_1.m3u8
-安徽卫视,http://gmxw.7766.org:808/hls/40/index.m3u8
 安徽卫视,http://kkk.888.3116598.xyz/api.php?n=tttt&id=2NmDaA&tk=FgM0vQMejxvG
 安徽卫视,http://kkk.888.3116598.xyz/api.php?n=tttt&id=8Cx5u9&tk=FgM0vQMejxvG
 安徽卫视,http://kkk.888.3116598.xyz/api.php?n=tttt&id=CRZX5H&tk=FgM0vQMejxvG
@@ -2996,7 +2996,6 @@ CCTV14,http://124.228.160.201:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1
 山东卫视,https://iptv.catvod.com/catvod.php?id=sdws
 山西卫视,http://107.150.60.122/live/sxwshd.m3u8
 山西卫视,http://112.92.129.96:9898/hls/59/index.m3u8
-山西卫视,http://119.39.9.8:9901/tsfile/live/0118_1.m3u8
 山西卫视,http://120.238.84.45:9901/tsfile/live/1071_1.m3u8?key=txiptv&playlive=1&authid=0
 山西卫视,http://120.76.248.139/live/bfgd/4200000109.m3u8
 山西卫视,http://121.199.48.54/live1/sxtv.m3u8?id=sxws&usign=4BWxuh9_gg-smcul3IYEag@@User-Agent=Mozilla/5.0@@
@@ -3031,7 +3030,6 @@ CCTV14,http://124.228.160.201:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1
 广东卫视,http://204.12.221.218:8181/3m1080p/gdws.m3u8
 广东卫视,http://204.12.221.218:8181/3m1080p/gdwshd.m3u8
 广东卫视,http://218.104.239.114:9901/tsfile/live/0125_1.m3u8?key=txiptv&playlive=1&authid=0
-广东卫视,http://222.169.85.8:9901/tsfile/live/0125_1.m3u8?key=txiptv&playlive=1&authid=0
 广东卫视,http://222.90.21.30:9901/hls/22/index.m3u8
 广东卫视,http://36.136.38.87:9901/tsfile/live/0125_1.m3u8?key=txiptv&playlive=1&authid=0
 广东卫视,http://38.75.136.137:98/gslb/dsdqpub/gdwshd.m3u8?auth=testpub
@@ -3237,14 +3235,13 @@ CCTV14,http://124.228.160.201:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1
 浙江卫视,http://38.75.136.137:98/gslb/dsdqbv/zjwshd.m3u8?auth=test20251009
 浙江卫视,http://38.75.136.137:98/gslb/dsdqca/zjwshd.m3u8?auth=test20251009
 浙江卫视,http://38.75.136.137:98/gslb/dsdqpub/zjwshd.m3u8?auth=testpub
-浙江卫视,http://ali-m-l.cztv.com:80/channels/lantian/channel001/1080p.m3u8
 浙江卫视,http://ali-vl.cztv.com/channels/lantian/channel001/360p.m3u8
 浙江卫视,http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8
 浙江卫视,http://kkk.888.3116598.xyz/api.php?n=tttt&id=ER7NWB&tk=FgM0vQMejxvG
 浙江卫视,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225612/index.m3u8
 浙江卫视,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226339/index.m3u8
 浙江卫视,http://sagrad.org:8181/3m1080p/zjws.m3u8
-浙江卫视,https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
+浙江卫视,https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8?
 浙江卫视,https://ali-xwl.cztv.com/live/channel011080Plxw.m3u8
 浙江卫视,https://ali-xwl.cztv.com/live/channel011080Pnew.m3u8
 浙江卫视,https://ali-xwl.cztv.com/live/channel01720Pnew.m3u8
@@ -3382,7 +3379,6 @@ CCTV14,http://124.228.160.201:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1
 甘肃卫视,http://192.151.150.154/live/gswshd.m3u8
 甘肃卫视,http://198.204.228.26/live/gswshd.m3u8
 甘肃卫视,http://204.12.221.218:8181/3m1080p/gsws.m3u8
-甘肃卫视,http://218.13.170.98:9901/tsfile/live/0141_1.m3u8
 甘肃卫视,http://38.75.136.137:98/gslb/dsdqpub/gswshd.m3u8?auth=testpub
 甘肃卫视,http://58.57.40.22:9901/tsfile/live/1056_1.m3u8
 甘肃卫视,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd
@@ -3399,7 +3395,6 @@ CCTV14,http://124.228.160.201:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1
 西藏卫视,http://107.150.60.122/live/xzws.m3u8
 西藏卫视,http://111.230.238.223:1905/u/hukQA3yBfGka2ir5SWppdiN0/relay/xizang-satellite.m3u8
 西藏卫视,http://112.123.243.37:50085/tsfile/live/0141_1.m3u8?key=txiptv&playlive=0&authid=0
-西藏卫视,http://112.27.5.218:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0
 西藏卫视,http://112.99.193.34:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0
 西藏卫视,http://120.238.84.45:9901/tsfile/live/1077_1.m3u8?key=txiptv&playlive=1&authid=0
 西藏卫视,http://120.76.248.139/live/bfgd/4200000121.m3u8
@@ -5059,7 +5054,6 @@ VOA美国之音,https://voa-ingest.akamaized.net/hls/live/2033878/tvmc08/playlis
 常熟民生,http://3gvod.zjgonline.com.cn:1935/live/_definst_/shehuishenghuo_app/chunklist.m3u8
 平湖民生休闲,http://l.cztvcloud.com/channels/lantian/SXpinghu2/720p.m3u8
 广元公共,https://m3u8.channel.dzsm.com/nmip-media/channellive/channel101257/playlist.m3u8
-广州综合,https://tencentplaybusiness.gztv.com/live/zonghes.m3u8
 广西国际,https://hlscdn.liangtv.cn/live/0234c48e0bc24fe1b41b9999a253e581/1075ee38e04f490690f6a36a16e09c79.m3u8
 庆元综合,http://l.cztvcloud.com/channels/lantian/SXqingyuan1/720p.m3u8
 开化国家公园,http://l.cztvcloud.com/channels/lantian/SXkaihua2/720p.m3u8
@@ -5082,8 +5076,6 @@ VOA美国之音,https://voa-ingest.akamaized.net/hls/live/2033878/tvmc08/playlis
 浙江钱江,http://l.cztvcloud.com/channels/lantian/SXyuyao2/720p.m3u8
 甘孜综合,http://tv.drs.ganzitv.com:8100/channellive/gztv.flv
 番禺综合,http://video.epaper.pybtv.cn:8080/live/rtmp_live_demo.flv
-绍兴公共,http://live.shaoxing.com.cn/video/s10001-sxtv2/index.m3u8
-绍兴电视台公共,http://live.shaoxing.com.cn/video/s10001-sxtv2/index.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]
 缙云综合,http://l.cztvcloud.com/channels/lantian/SXjinyun1/720p.m3u8?zzhed?
 荥阳综合,http://tvpull.dxhmt.cn:9081/tv/10182-1.m3u8
 荥阳综合,http://tvpull.dxhmt.cn:9081/tv/10182-1.m3u8?wsSecret=df15530a0abec41b14bca00fc96270d1&wsTime=1654956569
@@ -5152,7 +5144,6 @@ CCTV-13 新闻,http://39.134.24.162/dbiptv.sn.chinamobile.com/PLTV/88888890/224/
 CCTV-14 少儿,http://120.196.232.27:8088/rrs03.hw.gmcc.net/PLTV/651/224/3221226645/1.m3u8
 CCTV-15 音乐,http://39.134.24.162/dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221225785/index.m3u8
 CCTV-16 4K,http://39.134.24.162/dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221226921/index.m3u8
-CCTV-16 4K,https://piccpndks.v.kcdnvip.com/audio/cctv16_2/index.m3u8
 CCTV-17 农业农村,http://120.196.232.43:8088/rrs03.hw.gmcc.net/PLTV/651/224/3221226727/1.m3u8
 CCTV-2 财经,http://39.134.24.162/dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221226224/index.m3u8
 CCTV-3 综艺,http://120.196.232.50:8088/rrs03.hw.gmcc.net/PLTV/651/224/3221226720/1.m3u8
@@ -5243,7 +5234,6 @@ CCTV11,https://piccpndali.v.myalicdn.com/audio/cctv11_2.m3u8
 CCTV12,http://107.150.60.122/live/cctv12hd.m3u8
 CCTV12,http://112.123.243.37:50085/tsfile/live/0013_1.m3u8?key=txiptv&playlive=0&authid=0
 CCTV12,http://120.76.248.139/live/bfgd/4200000131.m3u8
-CCTV12,http://124.165.251.82:85/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV12,http://124.228.160.201:9901/tsfile/live/0012_2.m3u8?key=txiptv&playlive=1&authid=0
 CCTV12,http://173.208.234.146/live/cctv12.m3u8
 CCTV12,http://183.129.255.66:8480/hls/13/index.m3u8
@@ -5345,7 +5335,6 @@ CCTV16,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv16hd
 CCTV16,http://74.91.26.218:82/live/cctv16hd.m3u8
 CCTV16,http://cdn5.163189.xyz/163189/cctv16
 CCTV16,http://cdn5.163189.xyz/163189/cctv16-2
-CCTV16,http://gmxw.7766.org:808/hls/169/index.m3u8
 CCTV16,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226100/index.m3u8
 CCTV16,https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/709272.m3u8
 CCTV16,https://cdn.qd.je/163189.php?id=cctv16
@@ -5413,7 +5402,6 @@ CCTV3,http://173.208.234.146/live/cctv3.m3u8
 CCTV3,http://192.151.150.154/live/cctv3hd.m3u8
 CCTV3,http://198.204.228.26/live/cctv3hd.m3u8
 CCTV3,http://204.12.221.218:8181/3m1080p/cctv3.m3u8
-CCTV3,http://222.169.85.8:9901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV3,http://38.75.136.137:98/gslb/dsdqbv/cctv3hd.m3u8?auth=test20251009
 CCTV3,http://38.75.136.137:98/gslb/dsdqca/cctv3hd.m3u8?auth=test20251009
 CCTV3,http://38.75.136.137:98/gslb/dsdqca/scwshd.m3u8?auth=test20251009
@@ -5483,7 +5471,6 @@ CCTV5,http://59.172.112.202:8000/hls/5/index.m3u8
 CCTV5,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv5hd
 CCTV5,http://69.30.245.50/live/cctv5.m3u8
 CCTV5,http://74.91.26.218:82/live/cctv5hd.m3u8
-CCTV5,http://gmxw.7766.org:808/hls/93/index.m3u8
 CCTV5,http://kkk.888.3116598.xyz/api.php?n=tttt&id=1A4eT4&tk=FgM0vQMejxvG
 CCTV5,http://kkk.888.3116598.xyz/api.php?n=tttt&id=rXZ2Ua&tk=FgM0vQMejxvG
 CCTV5,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226019/index.m3u8
@@ -5565,7 +5552,6 @@ CCTV7,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3
 CCTV7,https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8
 CCTV8,http://107.150.60.122/live/cctv8hd.m3u8
 CCTV8,http://122.136.195.178:8085/hls/8/index.m3u8
-CCTV8,http://124.165.251.82:85/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV8,http://124.228.160.201:9901/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV8,http://173.208.212.130:8181/1080p/cctv8.m3u8
 CCTV8,http://173.208.212.130:8181/720p/cctv8.m3u8
@@ -5583,7 +5569,6 @@ CCTV8,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv8hd
 CCTV8,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv8k
 CCTV8,http://69.30.245.50/live/cctv8.m3u8
 CCTV8,http://74.91.26.218:82/live/cctv8hd.m3u8
-CCTV8,http://gmxw.7766.org:808/hls/96/index.m3u8
 CCTV8,http://kkk.888.3116598.xyz/api.php?n=tttt&id=7mQsA2&tk=FgM0vQMejxvG
 CCTV8,http://kkk.888.3116598.xyz/api.php?n=tttt&id=RaUW6p&tk=FgM0vQMejxvG
 CCTV8,http://kkk.888.3116598.xyz/api.php?n=tttt&id=SAvka7&tk=FgM0vQMejxvG
@@ -7044,6 +7029,7 @@ USA Today,https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00731-gannettcoinc-usatod
 留学世界,http://hw-m-l.cztv.com/channels/lantian/channel09/1080p.m3u8
 绍兴文化影视频道,http://live.shaoxing.com.cn/video/s10001-sxtv3/index.m3u8
 绍兴新闻综合频道,http://live.shaoxing.com.cn/video/s10001-sxtv1/index.m3u8
+绍兴电视台公共频道,http://live.shaoxing.com.cn/video/s10001-sxtv2/index.m3u8
 苍南新闻综合频道,http://l.cztvcloud.com/channels/lantian/SXcangnan1/720p.m3u8
 衢江新闻综合频道,http://l.cztvcloud.com/channels/lantian/SXqujiang1/720p.m3u8
 浙江频道,#genre#
@@ -7991,26 +7977,26 @@ ViuTV,https://hrtv.118138.xyz/hr/VklVVFY.m3u8
 湖南卫视,http://113.207.84.196/session/d8b2230e-9333-11ee-a43e-525400dfb345$h1.0$live.cbncdn.cn/pj9p9p/__cl/cg:live/__c/hunanHD/__op/default/__f/5/v4M/index.m3u8
 湖南卫视,http://120.196.232.43:8088/rrs03.hw.gmcc.net/PLTV/651/224/3221226698/1.m3u8
 湖南卫视快乐垂钓频道,http://phonetx.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPWRiYWFiYmYwMDg4ZDFlOWZmYjJmZmQ0Y2M3YjVjNzY3JmVzPTE3MDE1MDk2MzImdXVpZD0wYTVhOGRhN2I5MzdlNWM5ZjIwZmMyYzNiMTUxYjg3MC02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/KLCDMPP360.m3u8
-湖南国际频道,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4Mzc2NDUzJnV1aWQ9YzY5OThiMTJmZTYwNGFjNmE4OTg1YWY0MjVjMzcyNzEmcz1mZGJmNWE5MTY1YzhjZTA0NDNkYmU5N2RiMTExMWE3ZCZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNGJMPP360.m3u8
+湖南国际频道,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4NDA1MjUzJnV1aWQ9NGFiYTQxNGE2YWViNDljYjg3NmNjMzNjZTY3NzM3ZWEmcz0wMWVhZTg0MWZhNzIzYzU2ODBlMzRiNGNjYzA3MmRkOSZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNGJMPP360.m3u8
 湖南国际频道,http://phonetx.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTczZTAxMWZmOTRkNjUzYWM0NzFkNTAzZTk2NjVmMDNjJmVzPTE3MDE3ODM2NzAmdXVpZD0wZmUzMmQ4Y2NkN2IxYmFmNjUyNGQ2MWFhM2I1MjU3YS02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/HNGJMPP360.m3u8
 湖南国际频道,http://phonews.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPWUyZjcwMTBiOTgyYzg4MDJlM2U1NDIwYjc5MTQ2NzRkJmVzPTE3MDE5NjA1MTYmdXVpZD1kYTVmYTcwMzg3Nzc2NmI2Njk1MDE5OWYyNWU5NzMxNy02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD13c19waG9uZTM,/HNGJMPP360.m3u8
-湖南娱乐频道,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4Mzc2NDIwJnV1aWQ9NjgwMTQxMmEwNDM0NDMxYmE2YzliYjE3N2Y4MmI4NjUmcz04ZDAwYzMzZTUxOTI5ZTk5Y2Q4ZDNkZTM2NDQ5ZmY2NSZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNYLMPP360.m3u8
+湖南娱乐频道,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4NDA1MjIwJnV1aWQ9ODcxNTgyYTIwYjc3NGY2NjhiNTliMzVkZDVjZmJmOTUmcz1lYjg3M2U2NzAxODdjZmMzMmMwMjkwZmUwZDAyYzAwNSZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNYLMPP360.m3u8
 湖南娱乐频道,http://phoneqq.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPTQ4MGMxYzE2Njc3MTQyNjVmMjdkMWM2ODdiZjI5ZmUzJmVzPTE3MDE5NDc4MTEmdXVpZD1hY2YyZjkwMzYxMjYyNjc3NDBjZDViZjM3ZDAwMjgyNy02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD1xcV9waG9uZV9saXZl/HNYLMPP360.m3u8
 湖南娱乐频道,http://phonews.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPWFhMjgzODgxMWI0MTI3YmJkYTA0ZDhlNGU3NmNlMTU4JmVzPTE3MDE3NzE5NTYmdXVpZD0wY2RjYTFiNWI2ZTAxNDk5YTZlNTllM2I5NzJjMmY3Yy02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD13c19waG9uZTM,/HNYLMPP360.m3u8
 湖南快乐购,http://phonews.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPTRmMjU4N2QyNjMwYTU4NTg3MjhmYzAyZDAyZGFkNzNmJmVzPTE3MDE1MjA2MzYmdXVpZD0yNDk5NjgyNzlmOWJhMjljZDI0ZGM5N2ZkNzMzODhlYi02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD13c19waG9uZTM,/KLGMPP360.m3u8
-湖南爱晚,http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODM3NjQwNCZ1dWlkPTc3ZDY3NTNhYWQzNDQ0MjZhZjVjZTM5NGFkMDViZjNmJnM9NTEzYjQxMzI4MTgwYTg5ODVjMjIxOTI2Y2MyMWMwY2ImdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/HNGGMPP360.m3u8
+湖南爱晚,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4NDA1MjA0JnV1aWQ9YTZmZWMwZjM1MTIxNDE1YTg1NWIyMThiYzgzZmU3MjAmcz1hM2E1MzdlMzY0ODlmNDY3NDk2NDJjYmU0NTE2YTU5YSZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNGGMPP360.m3u8
 湖南爱晚,http://phoneqq.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPWE1YmZhMDBlYjc4Mjc0MDg1NjBkZjdhYTdiODY3MTc2JmVzPTE3MDE3NzEzNjEmdXVpZD01ZDk3ZGIxYjNmN2QxZTY0NjQ1OWIwZjAxZDk0MzNlZS02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD1xcV9waG9uZV9saXZl/HNGGMPP360.m3u8
 湖南爱晚,http://phonetx.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPWVhYTliMDYzZTRlOTc2ZDQ2MzdmZmRmMThmOGYwN2ZiJmVzPTE3MDE5NDQ5MDkmdXVpZD0wMTZlNTZmMTE2OWJmODhkOTQ1Y2FiYmI2ZmI3NDNlZS02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/HNGGMPP360.m3u8
 湖南电视剧,http://222.240.82.92:9901/tsfile/live/1002_1.m3u8
-湖南电视剧,http://phonehw.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9mZiZjZG5leF9pZD1od19waG9uZSZlcz0xNzk4Mzc2NDYxJnV1aWQ9MzI2YmVjYWEyOTM0NDkwNjhhMjFiMjNiODdhYTg2MTUmcz0zY2QwODMzNjJhN2JiYmVlOTQ5MjU4ZWQ2YWI3NTE0MiZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNDSJMPP360.m3u8
+湖南电视剧,http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9mZiZjZG5leF9pZD1xcV9waG9uZV9saXZlJmVzPTE3OTg0MDUyNjEmdXVpZD1lOGNlNTMzYjVhMzE0NTgwOTY0NDcwYTdiNDIyMDIwOCZzPWMyNGVkM2QzMThlMjhlM2I5NWM0NWYwNzJhZDI2MDgyJnVpZD0mbmR2PWlvcy02LjUuMCZ2PTImYXM9MCZfY2FyQ29kZT0w/HNDSJMPP360.m3u8
 湖南电视剧,http://phonetx.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPWY3Zjg5MzNmYmMzZjE2ZGYyMWY1OTFhY2Q2ZWM4MzA3JmVzPTE3MDE5NDI3NDEmdXVpZD02MTYyMjIxZTViYjZiYWMwMWQ2N2VlNWUwYjRiOTUxYy02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/HNDSJMPP360.m3u8
 湖南电视剧频道,http://phonews.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPTUxZWFkYTM5YTlmNWI0Njk0MTdkM2NhZGNjOTU1ZmM2JmVzPTE3MDE3Njg4MDImdXVpZD01ZTkwNjU0ZWZmYjBlNGMxNTMwNzEwMGRlNmFjNWI2NC02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD13c19waG9uZTM,/HNDSJMPP360.m3u8
 湖南经视,http://222.240.82.92:9901/tsfile/live/1000_1.m3u8
-湖南经视,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4Mzc2NDI4JnV1aWQ9NjM5ZDI3MWM5MmE0NDdlMDlhYzkxNWE3MTRkODU0ODUmcz0xOWE2NDhlY2RkNWI0MzZmNjNjMWZkYzdkNjhjZmFmNyZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNJSMPP360.m3u8
+湖南经视,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4NDA1MjI4JnV1aWQ9N2Y0ZmQwNWFjNjAwNGM0NmIxNDBiMzE2OWE2ODc2MTMmcz0wMWVmZTFhYTExN2RiODNhNzc4YTEwZTU0OTQ2ZWM1YyZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNJSMPP360.m3u8
 湖南经视,http://phonehw.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTY4MmYyNzFmNmU1ODBmNzhmZjQwMzNhODM5NjgwN2JlJmVzPTE3MDE3NzA3MTEmdXVpZD05N2VkZjk5Yjc4ZjE1YzMxZmQ0Y2Y1ZWE1N2Y5MjhlNS02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD1od19waG9uZQ,,/HNJSMPP360.m3u8
 湖南经视,http://phonews.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPWRjOTQ2ZDJjMzRiOTA4M2YxOWZjYTJhNDhiY2MwMDMxJmVzPTE3MDE5NDkzNTMmdXVpZD00MjI1YTVhMTNmYjY5ZTRiYzgxMjMzMDdjMDA0NTE5NC02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD13c19waG9uZTM,/HNJSMPP360.m3u8
 湖南都市,http://222.240.82.92:9901/tsfile/live/1001_1.m3u8
-湖南都市,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4Mzc2NDEyJnV1aWQ9OWI1MTZhNjAxODk5NDBhOWE0ZGQwYjkzNWQyMmMxYWImcz1iYTE4Y2QzZjczYzEyY2ZiNjJhY2VlMjljN2I4ZWUwOCZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNDSMPP360.m3u8
+湖南都市,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4NDA1MjEyJnV1aWQ9MDBhOTc2MmVmNDY2NDVjYzgyMWMyMmRlMzcyZDk1ZGImcz0zMzI1YmU3N2JiMmZhMGJkMWZlZTZiYjFkOGEwNjJkYiZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNDSMPP360.m3u8
 湖南都市,http://phonehw.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPWE3ZjQ5NWVhZTAwZWNmYWE1NzAyYmZiYWQyMTNkOTA1JmVzPTE3MDE5NDI0ODgmdXVpZD0yYmMzY2IxNWZjYTA0MDQzNTkwZWU1ZWM0N2U0NGE4OS02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD1od19waG9uZQ,,/HNDSMPP360.m3u8
 湖南都市,http://phonetx.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTFlYWVjZGFkOWI3NzVlNTJhODhmZmJkMzQyODFjYmQyJmVzPTE3MDE3Njk1MDgmdXVpZD02YWFhN2YzOGMxNDM3ZmFmMWQ1NzQwMWM5ZmMyYjAzOS02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/HNDSMPP360.m3u8
 湘潭公共都市频道,http://live.hnxttv.com:9601/live/dspd/800K/tzwj_video.m3u8
@@ -8018,14 +8004,14 @@ ViuTV,https://hrtv.118138.xyz/hr/VklVVFY.m3u8
 茶频道,http://phonews.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTRlOThmNGVkNmRjZTljZDU0NTI5N2M2OWFkOTljZjA1JmVzPTE3MDE1MDE4ODImdXVpZD03OWI0ZWM3ZTE0MzU3ZmRkMjg1YmU5OTM3NGNhMmRjZi02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD13c19waG9uZTM,/CPDMPP360.m3u8
 金鹰卡通,http://120.196.232.54:8088/rrs03.hw.gmcc.net/PLTV/651/224/3221226674/1.m3u8
 金鹰卡通,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4MzI5MzQ1JnV1aWQ9ZGYxMTgzMjVmMzdjNDZiZGEzNjJlMDNjMzkyYjU1NjAmcz0zMjM1OTlhNDQ0ZmVlYmY1ZmMxMDc2OTg4ZTJkYTA5OCZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/JYKTMPP360.m3u8
-金鹰卡通,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4Mzc2NDQ1JnV1aWQ9YjFiY2NiZmE0MTc4NDAzYjk4YWY4ZmI2MmJhZTlkMmImcz1iMmFhYTYwMmU2NmRhNmEzOGJjNDVhNTRhZTU0NDEzMiZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/JYKTMPP360.m3u8
+金鹰卡通,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4NDA1MjQ1JnV1aWQ9Nzc3ZTU1NDY2ZWZkNDY1ZThhZGRkNWVkN2QyZmU0NWQmcz1hOGQ2Y2YzZTlhMzZjNGUzN2UwMWRjOGI5ZGJiMDcwMCZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/JYKTMPP360.m3u8
 金鹰卡通,http://phonetx.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTUyNTM2ZDYwZDZhZDYzMjU0ODE1ZmY0ZTMwMjYwYjFiJmVzPTE3MDE5NDIwMzkmdXVpZD1mZjM5MjAzNWRlZWJjMGYzOTExMWY1NDBhN2NkYThmMy02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/JYKTMPP360.m3u8
 金鹰卡通,http://phonews.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTUxMjAxMjYzNzZmNjU0OThkYjIxOGQ1NTMwZTRiZTFkJmVzPTE3MDE3NjkwNjYmdXVpZD1lNjIwNTI1ZTFiZWM4ZDc3NDQ0MDE4YzljNzZkYzA4OS02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD13c19waG9uZTM,/JYKTMPP360.m3u8
 金鹰纪实频道,https://phoneqq.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPWFlMTMzM2UwMGY3MTAzNjdkZDMzY2QxZGJkYTI3M2MxJmVzPTE3MDE5MzU5NjcmdXVpZD1lMzY0YWY5MjgzODNjYWNiNDBlOGM3MWI0NGMyYWVhMi02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD1xcV9waG9uZV9saXZl/JYJSMPP360.m3u8
 金鹰纪实频道,https://phonews.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPWI3YzRiZDViZjRiYjU0OGZhYmU1MDdmZmI1ZDdkYWY4JmVzPTE3MDE3ODQ3MTMmdXVpZD00ZmU2ZTkwZTUyNDI1NDgyMWMwZDk2NGZkMjg1NDY0NC02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD13c19waG9uZTM,/JYJSMPP360.m3u8
 长沙女性频道,http://phonetx.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTMwMzk3YmIyMTFiYjU2ZjliMmU5YzIwYjAwZThiMGViJmVzPTE3MDE1MDU4NTMmdXVpZD1lN2UyZWY5MTg0Yjc3OGEzNzk2YzU1M2ExNTliM2QwYi02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/CSNXMPP360.m3u8
 长沙政法频道,http://phonetx.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPTNiNmVhYThjZWEzZmM3NTBmNGRlY2M2YmI2YWViYjdhJmVzPTE3MDE1Mjk5MDEmdXVpZD1hMDkwMTcwNmE5YmY0YTdkMmUwMzg2NGMxYzQzY2M3ZC02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/CSZFMPP360.m3u8
-长沙新闻频道,http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODM3NjQ2OSZ1dWlkPWRiNWExOTMwYzcwYzQ2OGNhYzA3ZTMxYmVkNjBhMDg4JnM9NGJiMWFjZThjNDAwMjVmNDJmMjFlNTMwMWRiYTZkNmYmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/CSXWMPP360.m3u8
+长沙新闻频道,http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4NDA1MjY5JnV1aWQ9MjdhNTAwMTQwYmM2NDVjZDg5NWJiMjJjMjE1MDZmMDMmcz0wNmUwMzZmODM0OTE2NTk0OTM5NzlmNzA0M2IwZGVkYiZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/CSXWMPP360.m3u8
 长沙新闻频道,http://phoneqq.qing.mgtv.com/nn_live/nn_x64/cWlkPSZzPTk0NWE4MmNkNmE4MTNhNjA5MjQ0YjJjZmUxZDg3NjdmJmVzPTE3MDE5MzY3NjYmdXVpZD0xZTg1NDI0Njg0YzZiMTMzY2Y0ZmNhMDY1MjI4ZTVlNi02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD1xcV9waG9uZV9saXZl/CSXWMPP360.m3u8
 长沙新闻频道,http://phonetx.qing.mgtv.com/nn_live/nn_x64/dWlwPTEwMy43MS43MC4xMDMmcWlkPSZzPTI5YTg2M2FhNTczOThhZjEwMTZkNWY3MmI1ZTc5MzNmJmVzPTE3MDE1MjU2MzgmdXVpZD05YzJkNWFkNjY1ZGZmMzUwMWU5YzI3YzkzY2QzMjQ4YS02NzQ3NDY2NyZ2PTImYXM9MCZjZG5leF9pZD10eF9waG9uZV9saXZl/CSXWMPP360.m3u8
 湖南频道,#genre#
@@ -9377,6 +9363,7 @@ CCTV4K,http://107.150.52.50:82/live/cctv4k.m3u8
 天津卫视,http://183.11.239.36:808/hls/42/index.m3u8
 天津卫视,http://221.7.175.154:8445/tsfile/live/0135_1.m3u8?key=txiptv&playlive=1&authid=0
 天津卫视,http://222.169.85.8:9901/tsfile/live/0135_1.m3u8
+天津卫视,http://222.169.85.8:9901/tsfile/live/0135_1.m3u8?key=txiptv&playlive=1&authid=0
 天津卫视,http://23.237.228.134/live8/tianjing.m3u8
 天津卫视,http://27.39.122.2:9901/tsfile/live/1069_1.m3u8?key=txiptv&playlive=1&authid=0
 天津卫视,http://api.kkitv.itv888.cn:8080/hls/z2lkdkrb4w/index.m3u8
@@ -9479,6 +9466,7 @@ CCTV4K,http://107.150.52.50:82/live/cctv4k.m3u8
 山东教育卫视,http://60.168.105.165:5008/609154353
 山东教育卫视,http://test1.live.sdetv.com.cn/live/dianshizhibo/playlist.m3u8
 山西卫视,http://112.27.235.94:8000/hls/45/index.m3u8
+山西卫视,http://119.39.9.8:9901/tsfile/live/0118_1.m3u8
 山西卫视,http://123.130.84.106:8154/tsfile/live/0118_1.m3u8
 山西卫视,http://123.130.84.106:8154/tsfile/live/0118_1.m3u8?key=txiptv&playlive=1&authid=0
 山西卫视,http://153.0.171.163:9901/tsfile/live/0118_1.m3u8?key=txiptv&playlive=1&authid=0
@@ -9512,6 +9500,7 @@ CCTV4K,http://107.150.52.50:82/live/cctv4k.m3u8
 广东卫视,http://221.7.175.154:8445/tsfile/live/0125_1.m3u8?key=txiptv&playlive=1&authid=0
 广东卫视,http://222.134.19.49:8090/608831231
 广东卫视,http://222.169.85.8:9901/tsfile/live/0125_1.m3u8
+广东卫视,http://222.169.85.8:9901/tsfile/live/0125_1.m3u8?key=txiptv&playlive=1&authid=0
 广东卫视,http://23.237.228.134/live6/guangdong.m3u8
 广东卫视,http://39.165.39.49:85/tsfile/live/1131_1.m3u8?key=txiptv&playlive=1&authid=0
 广东卫视,http://42.94.210.22:7788/608831231
@@ -9895,6 +9884,7 @@ CCTV4K,http://107.150.52.50:82/live/cctv4k.m3u8
 浙江卫视,http://45.192.97.170:8880/play/5907.m3u8
 浙江卫视,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=zjwshd
 浙江卫视,http://a.xiongnas.top:8888/rtp/239.3.1.137:8036
+浙江卫视,http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
 浙江卫视,http://ali-xwl.cztv.com/live/channel01720Plxw.m3u8
 浙江卫视,http://alist.guangyuan.site:8188/rtp/239.77.0.89:5146
 浙江卫视,http://api.kkitv.itv888.cn:8080/hls/urjqjvyf41q/index.m3u8
@@ -10172,6 +10162,7 @@ CCTV4K,http://107.150.52.50:82/live/cctv4k.m3u8
 湖南卫视4K,http://123.118.55.165:45237/tsfile/live/1006_1.m3u8?key=txiptv&playlive=1&authid=0
 甘肃卫视,http://119.39.9.8:9901/tsfile/live/0141_1.m3u8?key=txiptv&playlive=0&authid=0
 甘肃卫视,http://123.130.84.106:8154/tsfile/live/0141_1.m3u8?key=txiptv&playlive=1&authid=0
+甘肃卫视,http://218.13.170.98:9901/tsfile/live/0141_1.m3u8
 甘肃卫视,http://58.56.162.102:4466/newlive/live/hls/46/live.m3u8
 甘肃卫视,http://bztv.tvbus.cc:8081/cdnlive/gsws.m3u8
 甘肃卫视,http://cssbyd.imwork.net:8082/hls/48/index.m3u8
@@ -10653,6 +10644,7 @@ CCTV12,http://120.237.39.10:9901/tsfile/live/1027_1.m3u8?key=txiptv&playlive=1&d
 CCTV12,http://120.40.39.246:352/newlive/live/hls/13/live.m3u8
 CCTV12,http://123.118.53.84:45237/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV12,http://123.118.55.165:45237/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
+CCTV12,http://124.165.251.82:85/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV12,http://124.90.45.52:9901/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV12,http://139.214.181.174:9901/tsfile/live/1062_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV12,http://153.0.171.163:9901/tsfile/live/1011_1.m3u8?key=txiptv&playlive=1&authid=0
@@ -10957,6 +10949,7 @@ CCTV16,http://bztv.tvbus.cc:8081/cdnlive/cctv16.m3u8
 CCTV16,http://drive.mxmy.net:8888/udp/239.3.1.184:8001
 CCTV16,http://ds3622.guangyuan.site:8188/rtp/239.77.0.165:5146
 CCTV16,http://emby.xlangnan.cn:10316/rtp/239.254.200.61:6344
+CCTV16,http://gmxw.7766.org:808/hls/169/index.m3u8
 CCTV16,http://hiliu.myds.me:18088/rtp/239.69.1.247:11124
 CCTV16,http://home.amucn.net:8800/rtp/239.49.8.31:8000
 CCTV16,http://home.yulei.online:9999/rtp/226.0.2.169:9264
@@ -11153,6 +11146,7 @@ CCTV3,http://183.129.255.66:8480/hls/3/index.m3u8
 CCTV3,http://221.7.175.154:8445/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV3,http://222.134.19.49:8090/624878271
 CCTV3,http://222.169.85.8:9901/tsfile/live/0003_1.m3u8
+CCTV3,http://222.169.85.8:9901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV3,http://222.223.41.27:8888/hls/3/index.m3u8
 CCTV3,http://223.78.65.165:9901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV3,http://27.129.145.110:4433/hls/3/index.m3u8
@@ -11373,6 +11367,7 @@ CCTV5,http://ds3622.guangyuan.site:8188/rtp/239.77.0.170:5146
 CCTV5,http://emby.xlangnan.cn:10316/rtp/239.254.201.153:7206
 CCTV5,http://esxi.juzhijian.com:8822/rtp/239.16.20.53:10530
 CCTV5,http://fuxin.yunjifei.top:999/tsfile/live/0005_1.m3u8?key=txiptv
+CCTV5,http://gmxw.7766.org:808/hls/93/index.m3u8
 CCTV5,http://hiliu.myds.me:18088/rtp/239.69.1.123:10376
 CCTV5,http://home.amucn.net:8800/rtp/239.49.8.75:8000
 CCTV5,http://home.scanflove.com:7788/rtp/235.254.198.54:1492
@@ -11647,6 +11642,7 @@ CCTV8,http://120.40.39.246:352/newlive/live/hls/9/live.m3u8
 CCTV8,http://123.118.55.165:45237/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV8,http://123.130.84.106:8154/tsfile/live/0008_1.m3u8
 CCTV8,http://124.116.183.146:9901/tsfile/live/0008_1.m3u8
+CCTV8,http://124.165.251.82:85/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV8,http://124.90.45.52:9901/tsfile/live/1018_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV8,http://153.0.171.163:9901/tsfile/live/1007_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV8,http://182.140.125.47:808/hls/8/index.m3u8
@@ -11675,6 +11671,7 @@ CCTV8,http://ds3622.guangyuan.site:8188/rtp/239.77.0.172:5146
 CCTV8,http://emby.xlangnan.cn:10316/rtp/239.254.201.155:7208
 CCTV8,http://esxi.juzhijian.com:8822/rtp/239.16.20.8:10080
 CCTV8,http://fuxin.yunjifei.top:999/tsfile/live/0008_1.m3u8?key=txiptv
+CCTV8,http://gmxw.7766.org:808/hls/96/index.m3u8
 CCTV8,http://hiliu.myds.me:18088/rtp/239.69.1.125:10388
 CCTV8,http://home.amucn.net:8800/rtp/239.49.8.77:8000
 CCTV8,http://joyznm.i234.me:20000/rtp/239.3.1.175:8001

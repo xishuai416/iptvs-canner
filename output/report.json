@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-27 13:59:54 +08:00",
+  "generated_at": "2026-12-27 21:37:55 +08:00",
   "probe": true,
   "repos": [
     {
       "name": "CCSH/IPTV",
-      "sha": "b573e52b45d7845f1fc0cdc7207cbf220da5fb8e",
+      "sha": "9892eac9dd0a523cab100fc32d4c31cd6d71119e",
       "candidate_files": 4,
       "selected_files": 4,
       "files": [
@@ -28,7 +28,7 @@
     },
     {
       "name": "vbskycn/iptv",
-      "sha": "4ee2de6080f95071d678c1586313aa0865c5aa59",
+      "sha": "30bbf5057d315d41c578c35ccc398cd8a6bbcb33",
       "candidate_files": 7,
       "selected_files": 4,
       "files": [
@@ -37,7 +37,7 @@
         "tv/iptv6.m3u",
         "tv/iptv6.txt"
       ],
-      "entries": 704
+      "entries": 684
     },
     {
       "name": "best-fan/iptv-sources",
@@ -58,7 +58,7 @@
     },
     {
       "name": "hujingguang/ChinaIPTV",
-      "sha": "554c5a68dd78ae0f4a95bc5d44dedddc2909d29f",
+      "sha": "df8b68605cd7caa7d493c043cb180109aa4c07dc",
       "candidate_files": 15,
       "selected_files": 15,
       "files": [
@@ -78,11 +78,11 @@
         "grouped.m3u8",
         "xxx.m3u8"
       ],
-      "entries": 661
+      "entries": 659
     },
     {
       "name": "kimwang1978/collect-txt",
-      "sha": "f8572275424707c475dcc8339c0a39df93aa79df",
+      "sha": "b859e31c27cb62f1f2c6f860dcb218b67d87e983",
       "candidate_files": 1,
       "selected_files": 1,
       "files": [
@@ -91,48 +91,48 @@
       "entries": 7441
     }
   ],
-  "raw_entries": 27809,
-  "unique_urls": 12093,
-  "probed": 6115,
-  "skipped_cached": 5978,
-  "all_channels": 2963,
-  "channels": 1879,
+  "raw_entries": 27787,
+  "unique_urls": 12090,
+  "probed": 4629,
+  "skipped_cached": 7461,
+  "all_channels": 2964,
+  "channels": 1854,
   "changed_repos": [
     "CCSH/IPTV",
-    "Metruee/IPTV4self",
     "vbskycn/iptv",
     "hujingguang/ChinaIPTV",
     "kimwang1978/collect-txt"
   ],
-  "added_channels": 63,
-  "removed_channels": 37,
+  "added_channels": 20,
+  "removed_channels": 45,
   "failure_reasons": {
     "audio-only": 18,
-    "empty body": 404,
+    "empty body": 501,
     "http 400": 15,
     "http 401": 16,
-    "http 403": 386,
-    "http 404": 334,
+    "http 403": 389,
+    "http 404": 333,
     "http 405": 1,
     "http 406": 19,
-    "http 410": 12,
+    "http 410": 16,
     "http 418": 5,
     "http 421": 3,
     "http 429": 17,
     "http 444": 5,
     "http 458": 11,
     "http 500": 40,
-    "http 502": 46,
-    "http 503": 3,
+    "http 502": 42,
+    "http 503": 21,
     "http 511": 2,
+    "http 520": 7,
     "http 521": 21,
     "http 660": 11,
     "key-fetch-failed": 22,
-    "network-error": 5447,
-    "not media": 1517,
-    "segment not playable": 1427,
+    "network-error": 5583,
+    "not media": 1522,
+    "segment not playable": 1428,
     "unknown": 7905,
-    "variant fetch failed": 209,
-    "vod-loop": 1504
+    "variant fetch failed": 218,
+    "vod-loop": 1505
   }
 }
