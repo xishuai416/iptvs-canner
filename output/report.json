@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-31 14:49:22 +08:00",
+  "generated_at": "2027-01-01 03:59:41 +08:00",
   "probe": true,
   "repos": [
     {
       "name": "CCSH/IPTV",
-      "sha": "148d0f6c9f540459269de3d6b09c2f5dcc112ade",
+      "sha": "b88059793377913b28a62babcae7cbf08987a772",
       "candidate_files": 4,
       "selected_files": 4,
       "files": [
@@ -28,7 +28,7 @@
     },
     {
       "name": "vbskycn/iptv",
-      "sha": "40bbbfc640b3fcda6bfcb83bc6006cdd3cf8c540",
+      "sha": "f331a339da63ea0a40ff91c2071e5b137092799d",
       "candidate_files": 7,
       "selected_files": 4,
       "files": [
@@ -37,7 +37,7 @@
         "tv/iptv6.m3u",
         "tv/iptv6.txt"
       ],
-      "entries": 710
+      "entries": 618
     },
     {
       "name": "best-fan/iptv-sources",
@@ -58,7 +58,7 @@
     },
     {
       "name": "hujingguang/ChinaIPTV",
-      "sha": "a30c2bec722a65fc81a12878d99959b9f7060cd8",
+      "sha": "edf4872006661adfddb979f93b91a8a8f7a7abca",
       "candidate_files": 15,
       "selected_files": 15,
       "files": [
@@ -78,7 +78,7 @@
         "grouped.m3u8",
         "xxx.m3u8"
       ],
-      "entries": 659
+      "entries": 661
     },
     {
       "name": "kimwang1978/collect-txt",
@@ -91,50 +91,47 @@
       "entries": 7450
     }
   ],
-  "raw_entries": 27825,
-  "unique_urls": 12089,
-  "probed": 4662,
-  "skipped_cached": 7427,
-  "all_channels": 2953,
-  "channels": 1839,
+  "raw_entries": 27735,
+  "unique_urls": 12088,
+  "probed": 4690,
+  "skipped_cached": 7398,
+  "all_channels": 2952,
+  "channels": 1844,
   "changed_repos": [
     "CCSH/IPTV",
-    "Metruee/IPTV4self",
     "vbskycn/iptv",
-    "best-fan/iptv-sources",
-    "hujingguang/ChinaIPTV",
-    "kimwang1978/collect-txt"
+    "hujingguang/ChinaIPTV"
   ],
-  "added_channels": 33,
-  "removed_channels": 46,
+  "added_channels": 38,
+  "removed_channels": 33,
   "failure_reasons": {
     "audio-only": 18,
-    "empty body": 461,
+    "empty body": 435,
     "http 400": 9,
-    "http 401": 20,
+    "http 401": 21,
     "http 403": 570,
-    "http 404": 349,
+    "http 404": 360,
     "http 405": 1,
     "http 406": 19,
-    "http 410": 33,
+    "http 410": 36,
     "http 418": 5,
     "http 421": 3,
     "http 429": 10,
     "http 444": 5,
-    "http 458": 12,
+    "http 458": 11,
     "http 500": 75,
-    "http 502": 41,
-    "http 503": 7,
+    "http 502": 42,
+    "http 503": 4,
     "http 511": 1,
     "http 512": 1,
     "http 521": 21,
     "http 660": 11,
-    "key-fetch-failed": 26,
-    "network-error": 5668,
-    "not media": 3098,
-    "segment not playable": 1486,
+    "key-fetch-failed": 27,
+    "network-error": 5697,
+    "not media": 3099,
+    "segment not playable": 1439,
     "unknown": 7888,
-    "variant fetch failed": 163,
+    "variant fetch failed": 164,
     "vod-loop": 1512
   }
 }
